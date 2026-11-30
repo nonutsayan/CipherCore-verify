@@ -6767,8 +6767,10 @@ function loginAsOfficer() {
 </script>
 
   <!-- =====================================================================
-       STATIC MODALS (OUTSIDE DYNAMIC TABS, RIGHT BEFORE 
-<!-- Launch Video Modal -->
+       STATIC MODALS (OUTSIDE DYNAMIC TABS, RIGHT BEFORE CLOSING BODY)
+       ===================================================================== -->
+
+  <!-- Launch Video Modal -->
 <div id="launchVideoModal" class="modal-backdrop" style="display:none;" onclick="if(event.target===this)window.closeLaunchVideoModal()">
   <div class="modal-container card-surface max-w-[960px] w-[95%] p-5 space-y-4 shadow-2xl border border-line rounded-[8px] flex flex-col" onclick="event.stopPropagation()">
     <div class="flex items-center justify-between border-b border-line pb-3">
@@ -6821,9 +6823,6 @@ document.addEventListener('keydown', function(e) {
   }
 });
 </script>
-
-</body>)
-       ===================================================================== -->
 
   <!-- 1. AI COMPUTER VISION INFRASTRUCTURE AUDIT MODAL -->
     <!-- 1. AI COMPUTER VISION INFRASTRUCTURE AUDIT MODAL -->
