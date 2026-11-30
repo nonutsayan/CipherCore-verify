@@ -479,10 +479,9 @@ footer{position:relative;z-index:1;background:var(--bg-2);border-top:1px solid v
             <article class="card">
               <span class="note">Engine 3 of 4 · Infrastructure Vision</span>
               <h3>APH infrastructure audit</h3>
-              <p>Autonomous spatial and physical infrastructure auditor enforcing AICTE Approval Process Handbook (APH 2024–27) Chapter II norms. YOLOv8x computer vision model inspects laboratory workstation counts (1:1 terminal-to-intake norm), computing carpet density (≥1.20 sq.m/terminal), barrier-free access ramps, fire safety equipment, and geofenced coordinates.</p>
+              <p>Autonomous spatial and physical infrastructure auditor enforcing AICTE Approval Process Handbook (APH 2024–27) Chapter II norms. YOLOv8x computer vision model inspects laboratory workstation counts (1:4 terminal-to-intake norm under APH Appendix 4), computing carpet density (≥1.20 sq.m/terminal), barrier-free access ramps, fire safety equipment, and geofenced coordinates.</p>
               <div class="tags"><span>APH 2024-27 Chapter II</span><span>YOLOv8x Workstation Detection</span><span>Carpet Area Density (≥1.20 m²)</span><span>Geofence HUD (18.52° N)</span></div>
-              <div style="margin-top: 14px;"><button type="button" onclick="window.openCvEvidenceModal(\'APP-2026-101\', \'Computer Center / Lab\')" class="btn btn-sm" style="display:inline-flex; align-items:center; gap:6px; cursor:pointer;"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/></svg><span>View CV Evidence Inspection</span></button></div>
-              <div style="margin-top: 14px;"><button type="button" onclick="window.openCvEvidenceModal(\'APP-2026-101\', \'Computer Center / Lab\')" class="btn btn-sm" style="display:inline-flex; align-items:center; gap:6px; cursor:pointer;"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/></svg><span>View CV Evidence Inspection</span></button></div>
+              <div style="margin-top: 14px;"><button type="button" onclick="window.openCvEvidenceModal('APP-2026-101', 'Computer Center / Lab')" class="btn btn-sm" style="display:inline-flex; align-items:center; gap:6px; cursor:pointer;"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/></svg><span>View CV Evidence Inspection</span></button></div>
             </article>
           </div>
           <div class="step" data-label="Decision gate" data-layout="row" data-beam="ok">
@@ -585,7 +584,7 @@ footer{position:relative;z-index:1;background:var(--bg-2);border-top:1px solid v
             <span class="n">04</span>
             <div>
               <strong>Faculty Roster &amp; Form 16 / PAN List</strong>
-              <span>Certified cadre-wise teaching faculty roster with Principal/Director appointment. Cross-referenced for 1:15 / 1:20 teacher-student ratio, AICTE qualification norms, and duplicate PAN fraud across multiple colleges.</span>
+              <span>Certified cadre-wise teaching faculty roster with Principal/Director appointment. Cross-referenced for 1:20 faculty-to-student ratio, AICTE qualification norms, and duplicate PAN fraud across multiple colleges.</span>
               <div class="tags" style="margin-top:6px;"><span style="font-size:0.68rem;">APH Section 2.1.4</span><span style="font-size:0.68rem;">Cadre Ratio 1:2:6</span><span style="font-size:0.68rem;">PAN Duplication Filter</span></div>
             </div>
           </li>
@@ -623,25 +622,25 @@ footer{position:relative;z-index:1;background:var(--bg-2);border-top:1px solid v
             <div class="tiles">
               <div class="tile"><b>6</b><span>Total</span></div>
               <div class="tile ok"><b>3</b><span>Verified</span></div>
-              <div class="tile warn"><b>2</b><span>Deficiencies</span></div>
-              <div class="tile flag"><b>1</b><span>Immediate review</span></div>
+              <div class="tile warn"><b>2</b><span>Needs Review</span></div>
+              <div class="tile flag"><b>1</b><span>Incomplete</span></div>
             </div>
             <div class="tabs" id="tabs" role="group" aria-label="Filter applications">
               <button class="tab" type="button" data-f="all" aria-pressed="true">All</button>
               <button class="tab" type="button" data-f="ok" aria-pressed="false">Verified</button>
-              <button class="tab" type="button" data-f="warn" aria-pressed="false">Deficiencies</button>
-              <button class="tab" type="button" data-f="flag" aria-pressed="false">Immediate review</button>
+              <button class="tab" type="button" data-f="warn" aria-pressed="false">Needs Review</button>
+              <button class="tab" type="button" data-f="flag" aria-pressed="false">Incomplete</button>
             </div>
             <div class="tbl-wrap">
               <table>
                 <thead><tr><th>Institution</th><th>Documents</th><th>Flags</th><th>Status</th></tr></thead>
                 <tbody id="rows">
-                  <tr data-s="ok"><td>Veermata Technical Campus, Mumbai (APP-102)</td><td>6 / 6</td><td>0</td><td><span class="pill ok">Verified</span></td></tr>
-                  <tr data-s="warn"><td>Apex Institute of Technology, Pune (APP-101)</td><td>6 / 6</td><td>2</td><td><span class="pill warn">Deficient</span></td></tr>
-                  <tr data-s="ok"><td>Konkan Coastal Polytechnic, Ratnagiri (APP-105)</td><td>6 / 6</td><td>0</td><td><span class="pill ok">Verified</span></td></tr>
-                  <tr data-s="flag"><td>Sahyadri Institute of Management, Nashik (APP-104)</td><td>5 / 6</td><td>3</td><td><span class="pill flag">Immediate review</span></td></tr>
-                  <tr data-s="warn"><td>Deccan College of Engineering, Nagpur (APP-103)</td><td>6 / 6</td><td>1</td><td><span class="pill warn">Deficient</span></td></tr>
-                  <tr data-s="ok"><td>Government College of Engineering, Karad (APP-106)</td><td>6 / 6</td><td>0</td><td><span class="pill ok">Verified</span></td></tr>
+                  <tr data-s="ok"><td>Veermata Technical Campus, Mumbai (APP-2026-102)</td><td>6 / 6</td><td>0</td><td><span class="pill ok">Verified</span></td></tr>
+                  <tr data-s="warn"><td>Apex Institute of Technology, Pune (APP-2026-101)</td><td>6 / 6</td><td>9</td><td><span class="pill warn">Needs Review</span></td></tr>
+                  <tr data-s="ok"><td>Konkan Coastal Polytechnic, Ratnagiri (APP-2026-105)</td><td>6 / 6</td><td>0</td><td><span class="pill ok">Verified</span></td></tr>
+                  <tr data-s="flag"><td>Sahyadri Institute of Management, Nashik (APP-2026-104)</td><td>5 / 6</td><td>3</td><td><span class="pill flag">Incomplete</span></td></tr>
+                  <tr data-s="warn"><td>Deccan College of Engineering, Nagpur (APP-2026-103)</td><td>6 / 6</td><td>4</td><td><span class="pill warn">Needs Review</span></td></tr>
+                  <tr data-s="ok"><td>Government College of Engineering, Karad (APP-2026-106)</td><td>6 / 6</td><td>0</td><td><span class="pill ok">Verified</span></td></tr>
                 </tbody>
               </table>
             </div>
@@ -1436,7 +1435,7 @@ const PORTAL_URL = 'portal.html';
           <h3 class="text-sm font-bold text-main">AI Computer Vision Infrastructure Audit | APH 2024-27 Norm Validation</h3>
         </div>
         <div class="flex items-center gap-2">
-          <span class="tag-neutral text-[10px] font-semibold">Apex Institute (AP-2026-101) - Lab 03</span>
+          <span class="tag-neutral text-[10px] font-semibold">Apex Institute (APP-2026-101) - Lab 03</span>
           <button onclick="window.closeCvEvidenceModal()" class="btn-close" title="Close Modal">&times;</button>
         </div>
       </div>
@@ -2480,7 +2479,7 @@ try {
     <div class="flex items-center justify-between border-b border-line pb-3">
       <div class="flex items-center gap-2">
         <span class="px-2 py-0.5 rounded text-[10px] font-bold font-mono bg-sky-500/10 text-sky-500 border border-sky-500/30">AICTE SIH 26261</span>
-        <h3 class="text-sm font-bold text-main" style="color:var(--fg,#f8fafc);">CipherCore Verify — Official Launch Video (20s)</h3>
+        <h3 class="text-sm font-bold text-main" style="color:var(--fg,#f8fafc);">CipherCore Verify — Official Launch Video (42s)</h3>
       </div>
       <button onclick="window.closeLaunchVideoModal()" class="btn-close" title="Close Modal">&times;</button>
     </div>

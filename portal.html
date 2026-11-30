@@ -1122,7 +1122,7 @@ html, body { overflow-x: clip; }
             <div>
               <h3 class="text-sm font-bold text-main">1. OCR &amp; Forensic Tamper Check</h3>
               <p class="text-xs text-sub mt-1 leading-relaxed">
-                Extracts machine-readable text layers, compares font encodings, and identifies post-issuance raster overlays. Cross-compares document dates, institutional names, and land acreage across all uploaded PDFs to catch doctored scans.
+                Powered by Google Cloud Vision OCR (DOCUMENT_TEXT_DETECTION) and Gemini 1.5 Pro. Extracts text layers, validates PKCS#7 ByteRanges, runs Error Level Analysis (ELA), and cross-triangulates institutional names, survey numbers, and land acreage across all uploaded PDFs.
               </p>
               <div class="pt-2">
                 <button onclick="window.openForensicDiffModal('APP-2026-101', 'Land Deed')" class="btn-primary py-1.5 px-3 text-xs flex items-center gap-1.5" style="border-radius:4px;">
@@ -1170,7 +1170,7 @@ html, body { overflow-x: clip; }
             <div>
               <h3 class="text-sm font-bold text-main">3. APH Infrastructure Audit</h3>
               <p class="text-xs text-sub mt-1 leading-relaxed">
-                Evaluates institutional capacity against AICTE Approval Process Handbook (APH 2024-27) norms. Validates contiguous land area (Rural vs Metro), computer terminal density (1:1 per intake), and barrier-free ramp standards.
+                Evaluates institutional capacity against AICTE Approval Process Handbook (APH 2024-27) norms. Validates contiguous land area (Rural vs Metro), computer terminal density (1:4 terminal-to-intake norm under APH Appendix 4, YOLOv8x audit), and barrier-free ramp standards.
               </p>
               <div class="pt-2">
                 <button onclick="window.openCvEvidenceModal('APP-2026-101', 'Computer Center / Lab')" class="btn-primary py-1.5 px-3 text-xs flex items-center gap-1.5" style="border-radius:4px;">
@@ -2307,7 +2307,7 @@ html, body { overflow-x: clip; }
 // =========================================================================
 
 // ---------------------------------------------------------------------
-    // 1. EVALUATOR DEMO DATASET (5 SYNTHETIC COLLEGES FOR SIH EVALUATION)
+    // 1. EVALUATOR DEMO DATASET (6 SYNTHETIC COLLEGES FOR SIH EVALUATION)
     // ---------------------------------------------------------------------
     const APPLICATIONS_DEMO_DATA = [
       {
@@ -2317,12 +2317,12 @@ html, body { overflow-x: clip; }
         submittedDate: '2026-10-18',
         status: 'Needs Review',
         documents: [
-          { name: 'Fire Safety Certificate', uploaded: 'Yes (PDF)', expiry: '2024-12-31', status: 'Expired', refId: 'MFS-PUN-2023-4419' },
-          { name: 'Land Ownership Deed', uploaded: 'Yes (PDF)', expiry: 'Permanent', status: 'Valid', refId: 'DL-REV-MH-4419' },
-          { name: 'University Affiliation Letter', uploaded: 'Yes (PDF)', expiry: '2027-06-30', status: 'Valid', refId: 'SPPU-AFF-2026-91' },
-          { name: 'Faculty Roster & PAN List', uploaded: 'Yes (PDF)', expiry: '2027-05-31', status: 'Valid', refId: 'FAC-2026-101' },
-          { name: 'Approved Building Plan', uploaded: 'Yes (PDF)', expiry: 'Permanent', status: 'Valid', refId: 'PMC-BP-2021-88' },
-          { name: 'Fee Payment Receipt', uploaded: 'Yes (PDF)', expiry: '2027-03-31', status: 'Valid', refId: 'TER-2026-99281A' }
+          { name: 'Fire Safety Certificate', uploaded: 'Yes (PDF)', expiry: '2029-01-09', status: 'Valid', refId: 'NOC/MFS/2026/8841' },
+          { name: 'Land Ownership Deed', uploaded: 'Yes (PDF)', expiry: 'Permanent', status: 'Altered', refId: 'DEED-REV-MH-4419' },
+          { name: 'University Affiliation Letter', uploaded: 'Yes (PDF)', expiry: '2027-06-30', status: 'Mismatch', refId: 'SPPU/AFF/2026/1042' },
+          { name: 'Faculty Roster & PAN List', uploaded: 'Yes (PDF)', expiry: '2027-05-31', status: 'Flagged', refId: 'FAC-2026-ROSTER-04' },
+          { name: 'Approved Building Plan', uploaded: 'Yes (PDF)', expiry: 'Permanent', status: 'Deficient', refId: 'PMC/BP/SANCTION/2021-992' },
+          { name: 'Fee Payment Receipt', uploaded: 'Yes (PDF)', expiry: '2027-03-31', status: 'Valid', refId: 'BHARATKOSH-UTR-99214710' }
         ],
         ocrChecks: [
           {
@@ -2333,38 +2333,45 @@ html, body { overflow-x: clip; }
             note: 'Consistent across all 6 uploaded PDFs.'
           },
           {
-            field: 'Fire NOC Expiry Date',
-            formValue: '2027-12-31',
-            extractedValue: '2024-12-31 (QR Payload)',
+            field: 'Contiguous Land Area & Survey No',
+            formValue: '5.20 Acres (Survey 42/B)',
+            extractedValue: '2.10 Acres (DigiLocker CTS Survey 42/A)',
             status: 'Mismatch',
-            note: 'Warning: Visible text on page 1 reads 2027-12-31, but the embedded QR code and PDF metadata show expiry on 2024-12-31.'
-          },
-          {
-            field: 'Contiguous Land Area',
-            formValue: '2.50 Acres',
-            extractedValue: '1.80 Acres (Land Deed #DL-REV-MH-4419)',
-            status: 'Mismatch',
-            note: 'Warning: Application form claims 2.50 acres, whereas the uploaded revenue land deed states 1.80 acres.'
+            note: 'Warning: Submitted deed claims 5.20 Acres on Survey 42/B with font raster overlay (ELA: 88.4%), while DigiLocker CTS confirms 2.10 Acres on Survey 42/A (-3.10 Acres deficit).'
           },
           {
             field: 'Approved CSE Intake Requested',
             formValue: '180 Seats',
-            extractedValue: '180 Seats (University NOC)',
-            status: 'Matched',
-            note: 'Matches University Affiliation Letter.'
+            extractedValue: '120 Seats (SPPU Order)',
+            status: 'Mismatch',
+            note: 'Warning: SPPU affiliation order validates 120 sanctioned seats vs 180 requested intake.'
+          },
+          {
+            field: 'Faculty Roster & PAN Duplication',
+            formValue: '28 Unique Faculty (1:20 FSR)',
+            extractedValue: '2 Duplicate PANs Found (ABCDE1234F, PQRSK5678L)',
+            status: 'Mismatch',
+            note: 'Warning: Two faculty PAN records appear on concurrent institutional payroll rosters.'
+          },
+          {
+            field: 'Instructional Built-up Area',
+            formValue: '4,200 sq.m (APH 2024-27 Norm)',
+            extractedValue: '3,880 sq.m (PMC Sanction)',
+            status: 'Mismatch',
+            note: 'Warning: Municipal building plan indicates 320 sq.m instructional area shortfall.'
           }
         ],
         authorityChecks: [
-          { source: 'State Fire Portal', refId: 'MFS-PUN-2023-4419', timestamp: '2026-10-25 02:10', status: 'Expired' },
-          { source: 'Land Registry (DigiLocker)', refId: 'DL-REV-MH-4419', timestamp: '2026-10-25 02:10', status: 'Mismatch' },
-          { source: 'University Affiliation Portal', refId: 'SPPU-AFF-2026-91', timestamp: '2026-10-25 02:11', status: 'Verified' },
+          { source: 'State Fire Portal', refId: 'NOC/MFS/2026/8841', timestamp: '2026-10-25 02:10', status: 'Verified' },
+          { source: 'Land Registry (DigiLocker)', refId: 'DEED-REV-MH-4419', timestamp: '2026-10-25 02:10', status: 'Mismatch' },
+          { source: 'University Affiliation Portal', refId: 'SPPU/AFF/2026/1042', timestamp: '2026-10-25 02:11', status: 'Mismatch' },
           { source: 'Digital Signature Verification', refId: 'DSC-CLASS3-9920', timestamp: '2026-10-25 02:11', status: 'Verified' }
         ],
         infraChecks: [
-          { item: 'Computer Workstations', requirement: '180 Terminals', submitted: '132 Terminals (Lab Count)', status: 'Gap Flagged' },
+          { item: 'Computer Workstations (CCF Lab-3)', requirement: '150 Terminals (1:4 APH Norm)', submitted: '142 Terminals (YOLOv8x Audit, -8 Units)', status: 'Gap Flagged' },
           { item: 'Laboratory Area', requirement: '1,200 Sq.m (8 Labs)', submitted: '1,240 Sq.m (8 Labs)', status: 'Compliant' },
           { item: 'Barrier-Free Ramp / Lift', requirement: '1:12 Slope Ramp + Lift', submitted: 'Ramp & Lift Verified', status: 'Compliant' },
-          { item: 'Building Geo-Coordinates', requirement: '18.5204 N, 73.8567 E', submitted: '18.5205 N, 73.8566 E', status: 'Compliant' }
+          { item: 'Building Geo-Coordinates', requirement: '18.5204 N, 73.8567 E', submitted: '18.5204 N, 73.8567 E (±0.8m)', status: 'Compliant' }
         ]
       },
       {
@@ -2648,7 +2655,7 @@ html, body { overflow-x: clip; }
     ];
 
     // ---------------------------------------------------------------------
-    // 2. THREE SAMPLE TEST DOCUMENTS FOR VIEW 3 (DOCUMENT CHECKER)
+    // 2. SIX SAMPLE TEST DOCUMENTS FOR VIEW 3 (DOCUMENT CHECKER)
     // ---------------------------------------------------------------------
     const sampleDocumentsData = {
       'SAMPLE-1': {
@@ -2808,7 +2815,7 @@ html, body { overflow-x: clip; }
     window.rulesList = rulesList;
 
     const sessionAuditLog = [
-      { timestamp: '2026-10-25 02:30:12', actor: 'System Engine', target: 'APP-2026-101', event: 'OCR & Authority Mismatch Flagged', details: 'Fire NOC expired (2024-12-31) and Land Area mismatch (2.50 vs 1.80 Acres).' },
+      { timestamp: '2026-10-25 02:30:12', actor: 'System Engine', target: 'APP-2026-101', event: 'OCR & Authority Mismatch Flagged', details: 'Land Deed mismatch (5.20 vs 2.10 Acres, ELA 88.4%) and CCF Lab-3 deficit (142 vs 150 units).' },
       { timestamp: '2026-10-25 02:25:40', actor: 'System Engine', target: 'APP-2026-104', event: 'Missing Document Flagged', details: 'University Affiliation Letter not uploaded (5/6 Docs).' },
       { timestamp: '2026-10-25 02:18:05', actor: 'Dr. Arvind Kumar', target: 'APP-2026-102', event: 'Official Decision: Verified', details: 'All 6 documents and infrastructure checks verified.' },
       { timestamp: '2026-10-25 02:10:00', actor: 'System Engine', target: 'APP-2026-105', event: 'Automated Check Passed', details: '6/6 documents valid and verified with issuing authorities.' }
@@ -3722,7 +3729,7 @@ function loginAsOfficer() {
         // Institution Signatory: ONLY show Apex Institute of Technology (AP-2026-101 / APP-2026-101)
         return applicationsData.filter(app => app.id === 'APP-2026-101' || app.institution.toLowerCase().includes('apex'));
       }
-      // AICTE Scrutiny Officer: display ALL 5 institutions
+      // AICTE Scrutiny Officer: display ALL 6 institutions
       return applicationsData;
     }
 
@@ -4260,7 +4267,7 @@ function loginAsOfficer() {
             'Parsed multi-page document structure with zero syntactic violations',
             'Institutional applicant submission accepted for automated cross-document triangulation'
           ],
-          aiInterpretation: 'Uploaded document meets statutory formatting and structure requirements for AICTE APH 2026-27 validation.',
+          aiInterpretation: 'Uploaded document meets statutory formatting and structure requirements for AICTE APH 2024-27 validation (AY 2026-27).',
           requiredFieldsChecklist: [
             { field: 'Document Authenticity Seal', present: true, value: 'Verified' },
             { field: 'Institutional Title Matching', present: true, value: 'Matches Applicant Profile' },
@@ -4514,7 +4521,7 @@ function loginAsOfficer() {
                   ${escapeHtml(doc.geminiAnalysis.aiInterpretation || '')}
                 </div>
                 <div class="pt-1 text-[10px] text-tertiary">
-                  Evaluated against AICTE APH 2026-27 statutory mandate.
+                  Evaluated against AICTE APH 2024-27 statutory mandate (AY 2026-27).
                 </div>
               </div>
 
@@ -4864,7 +4871,7 @@ function loginAsOfficer() {
         targetBlock.payload = {
           ...(targetBlock.payload || targetBlock.payloadData),
           apexStatus: 'Verified (FORCED OVERRIDE)',
-          acreageReported: '2.50 Acres (MUTATED)',
+          acreageReported: '5.20 Acres (MUTATED)',
           tamperExploit: 'UNAUTHORIZED_OFFLINE_PAYLOAD_ALTERATION',
           regulatoryViolation: 'CRITICAL_SECURITY_BREACH'
         };
@@ -4898,22 +4905,22 @@ function loginAsOfficer() {
       if (cipherBlockchain.chain.length <= 1) {
         // Trigger A: Ingest Dossiers Block #1
         await cipherBlockchain.addBlock('APP-2026-BATCH-INGEST', 'INGEST_DOSSIERS', 'AICTE_INGESTION_GATEWAY', {
-          action: 'Ingested 5 Institutional Application Dossiers',
+          action: 'Ingested 6 Institutional Application Dossiers',
           batchId: 'BATCH-SIH2026-AY2627',
-          institutions: ['APP-2026-101', 'APP-2026-102', 'APP-2026-103', 'APP-2026-104', 'APP-2026-105'],
-          count: 5,
+          institutions: ['APP-2026-101', 'APP-2026-102', 'APP-2026-103', 'APP-2026-104', 'APP-2026-105', 'APP-2026-106'],
+          count: 6,
           apexStatus: 'Needs Review',
-          acreageReported: '1.80 Acres'
+          acreageReported: '2.10 Acres (DigiLocker CTS Verified)'
         });
 
         // Authority Match Block #2
         await cipherBlockchain.addBlock('FIRE-PORTAL-MH', 'AUTHORITY_MATCH', 'AICTE_GATEWAY_DAEMON', {
           title: 'State Fire Services API Validation',
           targetInstitution: 'Apex Institute of Technology (APP-2026-101)',
-          refId: 'MFS-PUN-2023-4419',
-          verifiedStatus: 'EXPIRED_REVOKED',
+          refId: 'NOC/MFS/2026/8841',
+          verifiedStatus: 'VALID_ACTIVE',
           issuingAuthority: 'Maharashtra Fire Services Gateway',
-          expiryDate: '2024-12-31'
+          expiryDate: '2029-01-09'
         });
 
         // Anomaly Flagged Block #3
@@ -4929,7 +4936,7 @@ function loginAsOfficer() {
         await cipherBlockchain.addBlock('APP-2026-101', 'DECISION_RECORDED', 'Dr. Arvind Kumar (AICTE Scrutiny Officer)', {
           title: 'Officer Dr. Arvind Kumar recorded decision on APP-2026-101',
           officialDecision: 'Needs Review',
-          statutoryAction: 'Hearing notice issued for Land Deed alteration & Fire NOC expiry',
+          statutoryAction: 'Deficiency notice issued for Land Deed alteration (5.20 vs 2.10 Acres) & CCF Lab-3 deficit (142 vs 150 units)',
           officerSignoff: true,
           decisionTimestamp: '2026-10-25 02:30:12 UTC'
         });
@@ -6508,7 +6515,7 @@ function loginAsOfficer() {
             'Authorized occupant capacity: 1,450 persons across 3 instructional blocks',
             'Full compliance with National Building Code (NBC) 2016 Part 4 verified'
           ],
-          aiInterpretation: 'Statutory prerequisite for AICTE Approval Process Handbook (APH) 2026-27 is fully satisfied. Certificate is active and valid for 3 years.',
+          aiInterpretation: 'Statutory prerequisite for AICTE Approval Process Handbook (APH 2024-27) for AY 2026-27 is fully satisfied. Certificate is active and valid for 3 years.',
           requiredFieldsChecklist: [
             { field: 'Issuing Authority Designation', present: true, value: 'Chief Fire Officer, Pune Division' },
             { field: 'Site Plot & Address Verification', present: true, value: 'Survey No. 42/B, Hinjawadi Phase 2, Pune' },
@@ -6776,7 +6783,7 @@ function loginAsOfficer() {
     <div class="flex items-center justify-between border-b border-line pb-3">
       <div class="flex items-center gap-2">
         <span class="px-2 py-0.5 rounded text-[10px] font-bold font-mono bg-sky-500/10 text-sky-500 border border-sky-500/30">AICTE SIH 26261</span>
-        <h3 class="text-sm font-bold text-main" style="color:var(--fg,#f8fafc);">CipherCore Verify — Official Launch Video (20s)</h3>
+        <h3 class="text-sm font-bold text-main" style="color:var(--fg,#f8fafc);">CipherCore Verify — Official Launch Video (42s)</h3>
       </div>
       <button onclick="window.closeLaunchVideoModal()" class="btn-close" title="Close Modal">&times;</button>
     </div>
@@ -6836,7 +6843,7 @@ document.addEventListener('keydown', function(e) {
           <h3 class="text-sm font-bold text-main">AI Computer Vision Infrastructure Audit | APH 2024-27 Norm Validation</h3>
         </div>
         <div class="flex items-center gap-2">
-          <span class="tag-neutral text-[10px] font-semibold">Apex Institute (AP-2026-101) - Lab 03</span>
+          <span class="tag-neutral text-[10px] font-semibold">Apex Institute (APP-2026-101) - Lab 03</span>
           <button onclick="window.closeCvEvidenceModal()" class="btn-close" title="Close Modal">&times;</button>
         </div>
       </div>
@@ -7508,7 +7515,7 @@ document.addEventListener('keydown', function(e) {
       </div>
 
       <div class="flex items-center justify-between pt-2 border-t border-line">
-        <div class="text-[11px] text-sub font-mono">AICTE APH 2026-27 Compliant Ingestion Engine</div>
+        <div class="text-[11px] text-sub font-mono">AICTE APH 2024-27 Compliant Ingestion Engine</div>
         <div class="flex items-center gap-2">
           <button onclick="switchMainView('checker'); closeGoogleServicesModal();" class="btn-primary py-1 px-3 text-xs">
             Open Standalone Document Checker
