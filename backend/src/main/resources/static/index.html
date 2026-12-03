@@ -6,7 +6,7 @@
   <meta name="claude:viewport-fit-sides" content="cover">
   <title>CipherCore Verify · Autonomous Regulatory Scrutiny &amp; Decision-Support Platform</title>
   <meta name="description" content="AI-assisted decision-support platform for scrutiny of Extension of Approval (EoA) applications from technical institutions under Smart India Hackathon 2026.">
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' fill='none' stroke='%235AD1F5' stroke-width='2'%3E%3Cpath d='M16 3l11 6.5v13L16 29 5 22.5v-13z'/%3E%3Cpath d='M10.5 16.5l4 4 7-8'/%3E%3C/svg%3E" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' fill='none' stroke='%231B365D' stroke-width='2'%3E%3Cpath d='M16 3l11 6.5v13L16 29 5 22.5v-13z'/%3E%3Cpath d='M10.5 16.5l4 4 7-8'/%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@500;700&family=Public+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -23,17 +23,17 @@ html, body { overflow-x: clip; }
    They fan out, line up under a scan beam, get one flagged, and collapse into a signed seal as the reader scrolls.
    Two pinned stages (engines, workflow) drive the scene. Dark-first, light supported. */
 :root{
-  --bg:#0A0F16; --bg-2:#0E1520; --nav-bg:rgba(10,15,22,.78);
-  --surface:rgba(17,27,41,.68); --line:rgba(170,200,235,.16);
-  --fg:#E9EFF7; --muted:#9AAABF;
-  --accent:#5AD1F5; --accent-text:#5AD1F5; --cta:#5AD1F5; --cta-ink:#04141C;
-  --ok:#4ADE9A; --warn:#F5B84A; --flag:#FF6B4A; --violet:#A99BFF;
-  --chip:rgba(90,209,245,.12); --spot:rgba(90,209,245,.13);
-  --gl-add:1; --gl-dust:#7C8FA8;
+  --bg:#111317; --bg-2:#171A20; --nav-bg:rgba(17,19,23,.86);
+  --surface:rgba(24,28,35,.82); --line:rgba(203,213,225,.14);
+  --fg:#EEF1F5; --muted:#9BA5B4;
+  --accent:#5B8FD9; --accent-text:#7BA7E8; --cta:#2D5A9E; --cta-ink:#FFFFFF;
+  --ok:#5EA87A; --warn:#D4A14C; --flag:#D66B6B; --violet:#8A99AD;
+  --chip:rgba(91,143,217,.12); --spot:rgba(91,143,217,.10);
+  --gl-add:1; --gl-dust:#7A8594;
   --shadow:0 28px 60px -30px rgba(0,0,0,.75);
-  --modal-backdrop-bg: rgba(10, 15, 22, 0.85);
-  --btn-primary-bg: #0284c7;
-  --btn-primary-hover: #38bdf8;
+  --modal-backdrop-bg: rgba(17, 19, 23, 0.85);
+  --btn-primary-bg: #2D5A9E;
+  --btn-primary-hover: #3B6FC0;
   --btn-primary-text: #f8fafc;
   --font-display:'Familjen Grotesk','Public Sans',system-ui,sans-serif;
   --font-body:'Public Sans',system-ui,-apple-system,'Segoe UI',sans-serif;
@@ -43,44 +43,48 @@ html, body { overflow-x: clip; }
 }
 @media (prefers-color-scheme: light){
   :root:not([data-theme="dark"]){
-    --bg:#EDF2F7; --bg-2:#E1E9F1; --nav-bg:rgba(237,242,247,.82);
-    --surface:rgba(255,255,255,.76); --line:rgba(11,22,34,.15);
-    --fg:#0B1622; --muted:#46586B;
-    --accent:#0A78A0; --accent-text:#0A6F94; --cta:#12A6D6; --cta-ink:#031219;
-    --ok:#0B8A56; --warn:#9A6200; --flag:#C23A1C; --violet:#5B46D6;
-    --chip:rgba(10,120,160,.1); --spot:rgba(10,120,160,.1);
+    --bg:#F5F7FA; --bg-2:#EBF0F5; --nav-bg:rgba(245,247,250,.90);
+    --surface:rgba(255,255,255,.90); --line:rgba(15,23,42,.13);
+    --fg:#0F172A; --muted:#475569;
+    --accent:#1B365D; --accent-text:#1B365D; --cta:#1B365D; --cta-ink:#FFFFFF;
+    --ok:#166534; --warn:#92400E; --flag:#991B1B; --violet:#334155;
+    --chip:rgba(27,54,93,.08); --spot:rgba(27,54,93,.08);
     --gl-add:0; --gl-dust:#7F90A5;
-    --shadow:0 26px 50px -30px rgba(11,22,34,.4);
+    --shadow:0 20px 44px -26px rgba(15,23,42,.22);
     --modal-backdrop-bg: rgba(15, 23, 42, 0.72);
-    --btn-primary-bg: #0284c7;
-    --btn-primary-hover: #0369a1;
+    --btn-primary-bg: #1B365D;
+    --btn-primary-hover: #132847;
     --btn-primary-text: #f8fafc;
     color-scheme:light;
   }
 }
 :root[data-theme="light"]{
-  --bg:#EDF2F7; --bg-2:#E1E9F1; --nav-bg:rgba(237,242,247,.82);
-  --surface:rgba(255,255,255,.76); --line:rgba(11,22,34,.15);
-  --fg:#0B1622; --muted:#46586B;
-  --accent:#0A78A0; --accent-text:#0A6F94; --cta:#12A6D6; --cta-ink:#031219;
-  --ok:#0B8A56; --warn:#9A6200; --flag:#C23A1C; --violet:#5B46D6;
-  --chip:rgba(10,120,160,.1); --spot:rgba(10,120,160,.1);
+  --bg:#F5F7FA; --bg-2:#EBF0F5; --nav-bg:rgba(245,247,250,.90);
+  --surface:rgba(255,255,255,.90); --line:rgba(15,23,42,.13);
+  --fg:#0F172A; --muted:#475569;
+  --accent:#1B365D; --accent-text:#1B365D; --cta:#1B365D; --cta-ink:#FFFFFF;
+  --ok:#166534; --warn:#92400E; --flag:#991B1B; --violet:#334155;
+  --chip:rgba(27,54,93,.08); --spot:rgba(27,54,93,.08);
   --gl-add:0; --gl-dust:#7F90A5;
-  --shadow:0 26px 50px -30px rgba(11,22,34,.4);
+  --shadow:0 20px 44px -26px rgba(15,23,42,.22);
+  --modal-backdrop-bg: rgba(15, 23, 42, 0.72);
+  --btn-primary-bg: #1B365D;
+  --btn-primary-hover: #132847;
+  --btn-primary-text: #f8fafc;
   color-scheme:light;
 }
 :root[data-theme="dark"]{
-  --bg:#0A0F16; --bg-2:#0E1520; --nav-bg:rgba(10,15,22,.78);
-  --surface:rgba(17,27,41,.68); --line:rgba(170,200,235,.16);
-  --fg:#E9EFF7; --muted:#9AAABF;
-  --accent:#5AD1F5; --accent-text:#5AD1F5; --cta:#5AD1F5; --cta-ink:#04141C;
-  --ok:#4ADE9A; --warn:#F5B84A; --flag:#FF6B4A; --violet:#A99BFF;
-  --chip:rgba(90,209,245,.12); --spot:rgba(90,209,245,.13);
-  --gl-add:1; --gl-dust:#7C8FA8;
+  --bg:#111317; --bg-2:#171A20; --nav-bg:rgba(17,19,23,.86);
+  --surface:rgba(24,28,35,.82); --line:rgba(203,213,225,.14);
+  --fg:#EEF1F5; --muted:#9BA5B4;
+  --accent:#5B8FD9; --accent-text:#7BA7E8; --cta:#2D5A9E; --cta-ink:#FFFFFF;
+  --ok:#5EA87A; --warn:#D4A14C; --flag:#D66B6B; --violet:#8A99AD;
+  --chip:rgba(91,143,217,.12); --spot:rgba(91,143,217,.10);
+  --gl-add:1; --gl-dust:#7A8594;
   --shadow:0 28px 60px -30px rgba(0,0,0,.75);
-  --modal-backdrop-bg: rgba(10, 15, 22, 0.85);
-  --btn-primary-bg: #0284c7;
-  --btn-primary-hover: #38bdf8;
+  --modal-backdrop-bg: rgba(17, 19, 23, 0.85);
+  --btn-primary-bg: #2D5A9E;
+  --btn-primary-hover: #3B6FC0;
   --btn-primary-text: #f8fafc;
   color-scheme:dark;
 }
@@ -1247,11 +1251,11 @@ const PORTAL_URL = 'portal.html';
   function readTheme(){
     var cs = getComputedStyle(root);
     function g(n, f){ return (cs.getPropertyValue(n) || f).trim() || f; }
-    colA.set(g('--accent', '#5AD1F5'));
-    colOk.set(g('--ok', '#4ADE9A'));
-    colWarn.set(g('--warn', '#F5B84A'));
-    colFlag.set(g('--flag', '#FF6B4A'));
-    colV.set(g('--violet', '#A99BFF'));
+    colA.set(g('--accent', '#5B8FD9'));
+    colOk.set(g('--ok', '#5EA87A'));
+    colWarn.set(g('--warn', '#D4A14C'));
+    colFlag.set(g('--flag', '#D66B6B'));
+    colV.set(g('--violet', '#8A99AD'));
     dust.set(g('--gl-dust', '#7C8FA8'));
     var nb = parseFloat(g('--gl-add', '1')) > .5;
     if(nb !== addBlend || !readTheme.done){
@@ -1629,8 +1633,8 @@ const PORTAL_URL = 'portal.html';
             <canvas id="cvInspectionCanvas" width="800" height="450" class="w-full h-auto max-h-[440px] block bg-slate-950" aria-hidden="true"></canvas>
             
             <!-- Live Model Inference Pill -->
-            <div class="absolute top-2.5 left-2.5 px-2 py-0.5 rounded bg-black/80 text-emerald-400 font-mono text-[10px] border border-emerald-500/40 flex items-center gap-1.5 shadow">
-              <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
+            <div class="absolute top-2.5 left-2.5 px-2 py-0.5 rounded bg-slate-900/90 text-slate-100 font-mono text-[10px] border border-slate-600 flex items-center gap-1.5 shadow">
+              <span class="w-1.5 h-1.5 rounded-full bg-slate-300"></span>
               <span>SIMULATED INFERENCE SCENARIO: YOLOv8 Benchmark Model (142 Active / 8 Vacant)</span>
             </div>
             
@@ -1789,27 +1793,27 @@ const PORTAL_URL = 'portal.html';
       </div>
 
       <!-- VIEW 1: Split View Body -->
-      <div id="forensicViewSplit" class="grid grid-cols-1 md:grid-cols-2 gap-4 flex-1 overflow-y-auto">
+      <div id="forensicViewSplit" class="grid grid-cols-1 md:grid-cols-2 gap-4 shrink-0">
         <!-- Left Box: Institution Submitted Land Deed -->
-        <div class="p-3.5 rounded border-2 border-red-300 bg-red-50/20 space-y-2.5">
-          <div class="flex items-center justify-between border-b border-red-200 pb-2">
+        <div class="p-3.5 rounded border border-line border-l-4 border-l-amber-700 subtle-surface space-y-2.5">
+          <div class="flex items-center justify-between border-b border-line pb-2">
             <div>
-              <span class="text-xs font-bold text-red-900 dark:text-red-300 block">Submitted Land Deed</span>
-              <span class="text-[10px] text-red-700 dark:text-red-400 font-mono">SYNTH_LAND_DEED_PUNE_ALTERED.pdf</span>
+              <span class="text-xs font-bold text-main block">Submitted Land Deed</span>
+              <span class="text-[10px] text-sub font-mono">SYNTH_LAND_DEED_PUNE_ALTERED.pdf</span>
             </div>
-            <span class="px-2 py-0.5 rounded text-[10px] font-bold bg-amber-100 text-amber-800 border border-amber-300">Potential Discontinuity Flagged</span>
+            <span class="px-2 py-0.5 rounded text-[10px] font-bold bg-amber-100 text-amber-900 border border-amber-300">Discontinuity Flagged</span>
           </div>
 
-          <!-- Document Snippet Mock -->
-          <div class="p-3 rounded bg-white dark:bg-slate-900 border border-red-200 text-xs font-mono space-y-2 shadow-inner">
-            <div class="text-[10px] text-slate-500  font-bold ">Deed Extract (Page 1):</div>
-            <div class="p-2 rounded border border-slate-200 bg-slate-50 dark:bg-slate-800 text-slate-800 dark:text-slate-200 text-[11px] leading-relaxed">
+          <!-- Document Snippet -->
+          <div class="p-3 rounded card-surface border border-line text-xs font-mono space-y-2 shadow-sm">
+            <div class="text-[10px] text-sub font-bold">Deed Extract (Page 1):</div>
+            <div class="p-2 rounded border border-line subtle-surface text-main text-[11px] leading-relaxed">
               This Indenture made on 12th January 2021 between Pune District Revenue Authority and Apex Institute of Technology...
             </div>
             <!-- Discrepancy Highlight Box -->
-            <div class="p-2.5 rounded border-2 border-red-500 bg-red-100/70 dark:bg-red-950/40 text-red-950 dark:text-red-200 font-bold text-xs space-y-1">
-              <div class="flex items-center justify-between text-[10px]   text-red-800 dark:text-red-300">
-                <span>Altered Field Highlighted:</span>
+            <div class="p-2.5 rounded border border-line border-l-4 border-l-red-700 subtle-surface text-main font-bold text-xs space-y-1">
+              <div class="flex items-center justify-between text-[10px] text-sub">
+                <span>Declared Field Highlighted:</span>
                 <span class="font-mono">Font: Helvetica-Bold (Raster Overlay)</span>
               </div>
               <div class="text-sm">Survey No: 42/B (Contiguous Land Area: 5.20 Acres Claimed)</div>
@@ -1817,36 +1821,36 @@ const PORTAL_URL = 'portal.html';
           </div>
 
           <!-- Callout -->
-          <div class="p-2.5 rounded bg-red-100/60 dark:bg-red-950/30 border border-red-300 text-red-900 dark:text-red-300 text-xs flex items-start gap-2">
-            <svg class="w-4 h-4 text-red-600 shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <div class="p-2.5 rounded subtle-surface border border-line border-l-4 border-l-red-700 text-main text-xs flex items-start gap-2">
+            <svg class="w-4 h-4 text-red-700 shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
               <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
             </svg>
-            <div class="text-[11px] leading-relaxed">
-              <strong>Finding ID: FIND-2026-DOC-02-ELA</strong> (ELA 88.4% Variance Index). Method: Error Level Analysis & Pixel Residual Variance. Classification: Potential Inconsistency / Discontinuity Detected. Status: DEMO_SIMULATED / MANUAL_REVIEW_REQUIRED.
+            <div class="text-[11px] leading-relaxed text-sub">
+              <strong class="text-main">Finding ID: FIND-2026-DOC-02-ELA</strong> (ELA 88.4% Variance Index). Method: Error Level Analysis &amp; Pixel Residual Variance. Status: DEMO_SIMULATED / MANUAL_REVIEW_REQUIRED.
             </div>
           </div>
         </div>
 
         <!-- Right Box: DigiLocker / State Revenue Department Record -->
-        <div class="p-3.5 rounded border-2 border-emerald-300 bg-emerald-50/20 space-y-2.5">
-          <div class="flex items-center justify-between border-b border-emerald-200 pb-2">
+        <div class="p-3.5 rounded border border-line border-l-4 border-l-emerald-700 subtle-surface space-y-2.5">
+          <div class="flex items-center justify-between border-b border-line pb-2">
             <div>
-              <span class="text-xs font-bold text-emerald-900 dark:text-emerald-300 block">DigiLocker / State Registry Schema</span>
-              <span class="text-[10px] text-emerald-700 dark:text-emerald-400 font-mono">DEMO_SIMULATED Reference Benchmark</span>
+              <span class="text-xs font-bold text-main block">DigiLocker / State Registry Schema</span>
+              <span class="text-[10px] text-sub font-mono">DEMO_SIMULATED Reference Benchmark</span>
             </div>
-            <span class="px-2 py-0.5 rounded text-[10px] font-bold bg-sky-100 text-sky-800 border border-sky-300">DEMO_SIMULATED Reference</span>
+            <span class="px-2 py-0.5 rounded text-[10px] font-bold bg-slate-100 text-slate-800 border border-slate-300">Reference Baseline</span>
           </div>
 
-          <!-- Document Snippet Mock -->
-          <div class="p-3 rounded bg-white dark:bg-slate-900 border border-emerald-200 text-xs font-mono space-y-2 shadow-inner">
-            <div class="text-[10px] text-slate-500  font-bold ">Synthetic Registry Benchmark (State Land Schema Model):</div>
-            <div class="p-2 rounded border border-slate-200 bg-slate-50 dark:bg-slate-800 text-slate-800 dark:text-slate-200 text-[11px] leading-relaxed">
+          <!-- Document Snippet -->
+          <div class="p-3 rounded card-surface border border-line text-xs font-mono space-y-2 shadow-sm">
+            <div class="text-[10px] text-sub font-bold">Registry Benchmark (State Land Schema Model):</div>
+            <div class="p-2 rounded border border-line subtle-surface text-main text-[11px] leading-relaxed">
               Government of Maharashtra, Revenue Department CTS Record No: 2021-MH-PUN-091218, Registered Holder: Apex Educational Trust...
             </div>
             <!-- Official Clean Record -->
-            <div class="p-2.5 rounded border-2 border-emerald-500 bg-emerald-100/70 dark:bg-emerald-950/40 text-emerald-950 dark:text-emerald-200 font-bold text-xs space-y-1">
-              <div class="flex items-center justify-between text-[10px]   text-emerald-800 dark:text-emerald-300">
-                <span>Synthetic Baseline Record:</span>
+            <div class="p-2.5 rounded border border-line border-l-4 border-l-emerald-700 subtle-surface text-main font-bold text-xs space-y-1">
+              <div class="flex items-center justify-between text-[10px] text-sub">
+                <span>Baseline Record:</span>
                 <span class="font-mono">Schema: Standard Municipal Survey Model</span>
               </div>
               <div class="text-sm">Survey No: 42/A (Contiguous Land Area: 2.10 Acres Actual)</div>
@@ -1854,12 +1858,12 @@ const PORTAL_URL = 'portal.html';
           </div>
 
           <!-- Callout -->
-          <div class="p-2.5 rounded bg-emerald-100/60 dark:bg-emerald-950/30 border border-emerald-300 text-emerald-900 dark:text-emerald-300 text-xs flex items-start gap-2">
-            <svg class="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <div class="p-2.5 rounded subtle-surface border border-line border-l-4 border-l-emerald-700 text-main text-xs flex items-start gap-2">
+            <svg class="w-4 h-4 text-emerald-700 shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
               <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
             </svg>
-            <div class="text-[11px] leading-relaxed">
-              <strong>DEMO_SIMULATED Reference Baseline</strong> | Schema Model: Maharashtra Land Records (Survey 42/A benchmark: 2.10 Acres). Live government API connection is not active.
+            <div class="text-[11px] leading-relaxed text-sub">
+              <strong class="text-main">DEMO_SIMULATED Reference Baseline</strong> | Maharashtra Land Records (Survey 42/A benchmark: 2.10 Acres). Live government API connection is not active.
             </div>
           </div>
         </div>
