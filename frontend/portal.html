@@ -408,7 +408,23 @@ html, body { overflow-x: clip; }
       }
     }
 
-    @media (max-width: 420px) {
+    button, a, select, input, tr[onclick] {
+      touch-action: manipulation;
+    }
+
+    @media (max-width: 767px) {
+      .modal-backdrop, #cvEvidenceModal, #cvInspectionModal, #forensicDiffModal, #reportModal, #aicteScrutinyReportModal, #officialDecisionModal, #uploadDossierModal, #authModal, #googleServicesModal, #googleOcrBoxesModal {
+        backdrop-filter: none !important;
+        -webkit-backdrop-filter: none !important;
+        padding: 8px !important;
+      }
+      .modal-container {
+        overscroll-behavior: contain;
+        -webkit-overflow-scrolling: touch;
+      }
+    }
+
+    @media (max-width: 480px) {
       .header-inner {
         padding: 0 8px;
         gap: 6px;
@@ -416,14 +432,32 @@ html, body { overflow-x: clip; }
       .header-actions {
         gap: 4px;
       }
-      .btn-signout span {
-        display: none;
+      .btn-landing, .theme-toggle {
+        width: 30px;
+        height: 30px;
       }
-      .btn-signout {
-        padding: 4px 8px;
+      #googleServicesBtnPub {
+        padding: 4px 7px;
+        font-size: 11px;
+      }
+      #publicHeader .btn-primary {
+        padding: 5px 9px;
+        font-size: 11px;
+      }
+      .user-badge {
+        height: 30px;
+        padding: 2px 6px;
       }
       .user-badge-name {
-        max-width: 60px;
+        max-width: 58px;
+        font-size: 11px;
+      }
+      .btn-signout {
+        height: 30px;
+        padding: 4px 7px;
+      }
+      .btn-signout span {
+        display: none;
       }
     }
 
@@ -830,9 +864,9 @@ html, body { overflow-x: clip; }
           </svg>
         </div>
         <div class="flex items-center gap-1.5 leading-none">
-          <span class="text-[15px] font-bold tracking-tight text-main">CipherCore</span>
-          <span class="text-slate-400 font-light">|</span>
-          <span class="text-[15px] font-medium tracking-tight text-main">Verify</span>
+          <span class="text-[14px] sm:text-[15px] font-bold tracking-tight text-main">CipherCore</span>
+          <span class="text-slate-400 font-light hidden sm:inline">|</span>
+          <span class="text-[15px] font-medium tracking-tight text-main hidden sm:inline">Verify</span>
         </div>
         
       </button>
@@ -891,9 +925,9 @@ html, body { overflow-x: clip; }
           </svg>
         </div>
         <div class="flex items-center gap-1.5 leading-none">
-          <span class="text-[15px] font-bold tracking-tight text-main">CipherCore</span>
-          <span class="text-slate-400 font-light">|</span>
-          <span class="text-[15px] font-medium tracking-tight text-main">Verify</span>
+          <span class="text-[14px] sm:text-[15px] font-bold tracking-tight text-main">CipherCore</span>
+          <span class="text-slate-400 font-light hidden sm:inline">|</span>
+          <span class="text-[15px] font-medium tracking-tight text-main hidden sm:inline">Verify</span>
         </div>
         
       </button>
@@ -2954,6 +2988,7 @@ html, body { overflow-x: clip; }
       const m = document.getElementById('authModal');
       if (m) {
         m.classList.remove('hidden');
+        m.classList.add('active');
         m.style.display = 'flex';
         document.body.style.overflow = 'hidden';
         const closeBtn = document.getElementById('authModalCloseBtn');
@@ -3090,8 +3125,9 @@ html, body { overflow-x: clip; }
       let backendBase = document.getElementById('backendUrlInput')?.value?.trim() || 'http://localhost:8080';
       if (backendBase.endsWith('/api')) backendBase = backendBase.slice(0, -4);
 
-      // Attempt live backend authentication
+      // Attempt live backend authentication only if backend is reachable
       try {
+        if (window.__cipherBackendOffline) throw new Error('offline-fast-fallback');
         const controller = (typeof AbortController !== 'undefined') ? new AbortController() : null;
         const timeoutId = controller ? setTimeout(() => controller.abort(), 3500) : null;
 
@@ -3210,9 +3246,13 @@ html, body { overflow-x: clip; }
     function initGoogleIdentityServices() {
       const container = document.getElementById('googleGsiContainer');
       if (!container) return;
+      const clientId = window.ciphercoreGoogleClientId;
+      if (!clientId || clientId === 'ciphercore-evaluator-client-id') {
+        container.innerHTML = '<div class="text-[10px] font-mono text-sub text-center">Local evaluator OAuth active (configure GOOGLE_CLIENT_ID on Spring Boot for live GSI popup)</div>';
+        return;
+      }
       if (typeof window !== 'undefined' && window.google?.accounts?.id) {
         try {
-          const clientId = window.ciphercoreGoogleClientId || 'ciphercore-evaluator-client-id';
           window.google.accounts.id.initialize({
             client_id: clientId,
             callback: handleGoogleCredentialResponse,
@@ -3302,6 +3342,13 @@ function loginAsOfficer() {
         };
         saveUserSession(googleSession);
         showToastBanner('Signed in via Google OAuth as AICTE Scrutiny Officer');
+        return;
+      }
+
+      if (isStaticHost) {
+        dot.className = 'w-2 h-2 rounded-full bg-slate-400';
+        text.className = 'text-sub font-medium';
+        text.textContent = 'Client Engine Ready';
         return;
       }
 
@@ -4771,8 +4818,8 @@ function loginAsOfficer() {
         }
         this.persist();
 
-        // Optional sync with Spring Boot Consortium PoA backend if running
-        if (!window.location.hostname.includes('github.io')) {
+        // Optional sync with Spring Boot Consortium PoA backend if online
+        if (!window.__cipherBackendOffline && !window.location.hostname.includes('github.io')) {
           try {
             let backendBase = document.getElementById('backendUrlInput')?.value?.trim() || 'http://localhost:8080';
             if (backendBase.endsWith('/api')) backendBase = backendBase.slice(0, -4);
@@ -6219,11 +6266,12 @@ function loginAsOfficer() {
     });
 
     async function detectRuntimeMode() {
+      const isStaticHost = window.location.hostname.includes('github.io') || (window.location.port !== '8080' && window.location.port !== '3000');
+      window.__cipherBackendOffline = isStaticHost;
       const badge = document.getElementById('runtimeModeBadge');
       const dot = document.getElementById('runtimeModeDot');
       const text = document.getElementById('runtimeModeText');
       if (!badge || !dot || !text) return;
-
       const isGitHubPages = window.location.hostname.includes('github.io');
       if (isGitHubPages) {
         dot.className = 'w-2 h-2 rounded-full bg-sky-500';
@@ -6242,13 +6290,16 @@ function loginAsOfficer() {
         const res = await fetch(`${backendBase}/api/health`, { signal: ctrl.signal });
         clearTimeout(timeout);
         if (res.ok) {
+          window.__cipherBackendOffline = false;
           dot.className = 'w-2 h-2 rounded-full bg-emerald-500 animate-pulse';
           text.className = 'text-emerald-700 font-bold';
           text.textContent = 'Backend: Port 8080 Active';
           badge.title = 'Connected to Spring Boot Java Backend (REST API Active)';
           return;
         }
-      } catch (e) {}
+      } catch (e) {
+        window.__cipherBackendOffline = true;
+      }
 
       if (isGitHubPages) {
         dot.className = 'w-2 h-2 rounded-full bg-sky-500';
@@ -6375,6 +6426,7 @@ function loginAsOfficer() {
       const statusBadge = document.getElementById('googleServicesStatusBadge');
 
       try {
+        if (window.__cipherBackendOffline) throw new Error('offline-fast-fallback');
         const ctrl = new AbortController();
         const timeout = setTimeout(() => ctrl.abort(), 1800);
         const res = await fetch(backendBase + '/api/integrations/google/status', { signal: ctrl.signal });
@@ -6788,7 +6840,7 @@ function loginAsOfficer() {
       <button onclick="window.closeLaunchVideoModal()" class="btn-close" title="Close Modal">&times;</button>
     </div>
     <div class="relative w-full rounded-md overflow-hidden bg-black" style="aspect-ratio: 16/9; max-height: 540px;">
-      <video id="launchVideoPlayer" controls playsinline preload="auto" style="width:100%; height:100%; object-fit:contain;" poster="assets/video/brag.jpg" src="assets/video/brag.mp4">
+      <video id="launchVideoPlayer" controls playsinline preload="none" style="width:100%; height:100%; object-fit:contain;" poster="assets/video/brag.jpg" src="assets/video/brag.mp4">
         Your browser does not support the video tag.
       </video>
     </div>

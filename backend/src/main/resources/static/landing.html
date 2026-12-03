@@ -97,6 +97,8 @@ img,svg{max-width:100%}
 main{position:relative;z-index:1;overflow-x:clip}
 
 .nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:50;background:var(--nav-bg);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+button,a,select,input,[tabindex]{touch-action:manipulation}
+@media (max-width:767px){.nav{-webkit-backdrop-filter:none;backdrop-filter:none;background:var(--bg)}}
 .nav-in{height:60px;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:0 16px;overflow:visible !important;white-space:nowrap}
 .header-actions{display:flex;align-items:center;gap:8px;flex-shrink:0;margin-left:auto}
 .user-badge{height:32px;max-height:32px;padding:3px 8px;border:1px solid var(--line);background-color:var(--surface);border-radius:4px;gap:6px;display:inline-flex;align-items:center;flex-shrink:0}
@@ -309,12 +311,128 @@ footer{position:relative;z-index:1;background:var(--bg-2);border-top:1px solid v
     }
 
     .modal-container {
-      background: var(--surface);
+      background: var(--bg-2, #0E1520);
       color: var(--fg);
       border: 1px solid var(--line);
       border-radius: 6px;
       font-family: var(--font-body);
+      width: 95%;
+      max-width: 1060px;
+      max-height: 90vh;
+      overflow-y: auto;
+      overscroll-behavior: contain;
+      -webkit-overflow-scrolling: touch;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      box-shadow: 0 24px 50px -12px rgba(0, 0, 0, 0.55);
     }
+    #launchVideoModal .modal-container { max-width: 960px; }
+    @media (max-width: 767px) {
+      .modal-backdrop.active, #cvEvidenceModal.active, #forensicDiffModal.active, #launchVideoModal.active {
+        backdrop-filter: none !important;
+        -webkit-backdrop-filter: none !important;
+        padding: 8px !important;
+      }
+      .modal-container { padding: 14px; max-height: 94vh; gap: 10px; }
+    }
+    .modal-backdrop .hidden { display: none !important; }
+    .modal-backdrop .flex { display: flex; }
+    .modal-backdrop .inline-flex { display: inline-flex; }
+    .modal-backdrop .flex-col { flex-direction: column; }
+    .modal-backdrop .flex-wrap { flex-wrap: wrap; }
+    .modal-backdrop .flex-1 { flex: 1 1 0%; min-height: 0; }
+    .modal-backdrop .shrink-0 { flex-shrink: 0; }
+    .modal-backdrop .items-center { align-items: center; }
+    .modal-backdrop .items-start { align-items: flex-start; }
+    .modal-backdrop .justify-between { justify-content: space-between; }
+    .modal-backdrop .justify-center { justify-content: center; }
+    .modal-backdrop .grid { display: grid; }
+    .modal-backdrop .grid-cols-1 { grid-template-columns: minmax(0, 1fr); }
+    @media (min-width: 640px) {
+      .modal-backdrop .sm\:grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (min-width: 768px) {
+      .modal-backdrop .md\:grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (min-width: 1024px) {
+      .modal-backdrop .lg\:grid-cols-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+      .modal-backdrop .lg\:grid-cols-12 { grid-template-columns: repeat(12, minmax(0, 1fr)); }
+      .modal-backdrop .lg\:col-span-8 { grid-column: span 8 / span 8; }
+      .modal-backdrop .lg\:col-span-4 { grid-column: span 4 / span 4; }
+    }
+    .modal-backdrop .gap-1\.5 { gap: 6px; }
+    .modal-backdrop .gap-2 { gap: 8px; }
+    .modal-backdrop .gap-3 { gap: 12px; }
+    .modal-backdrop .gap-4 { gap: 16px; }
+    .modal-backdrop .space-y-1 > * + * { margin-top: 4px; }
+    .modal-backdrop .space-y-1\.5 > * + * { margin-top: 6px; }
+    .modal-backdrop .space-y-2 > * + * { margin-top: 8px; }
+    .modal-backdrop .space-y-2\.5 > * + * { margin-top: 10px; }
+    .modal-backdrop .space-y-3 > * + * { margin-top: 12px; }
+    .modal-backdrop .space-y-4 > * + * { margin-top: 16px; }
+    .modal-backdrop .p-2 { padding: 8px; }
+    .modal-backdrop .p-2\.5 { padding: 10px; }
+    .modal-backdrop .p-3 { padding: 12px; }
+    .modal-backdrop .p-3\.5 { padding: 14px; }
+    .modal-backdrop .pb-1\.5 { padding-bottom: 6px; }
+    .modal-backdrop .pb-2 { padding-bottom: 8px; }
+    .modal-backdrop .pb-3 { padding-bottom: 12px; }
+    .modal-backdrop .pt-1 { padding-top: 4px; }
+    .modal-backdrop .pt-2 { padding-top: 8px; }
+    .modal-backdrop .px-1\.5 { padding-left: 6px; padding-right: 6px; }
+    .modal-backdrop .px-2 { padding-left: 8px; padding-right: 8px; }
+    .modal-backdrop .px-2\.5 { padding-left: 10px; padding-right: 10px; }
+    .modal-backdrop .px-3 { padding-left: 12px; padding-right: 12px; }
+    .modal-backdrop .py-0\.5 { padding-top: 2px; padding-bottom: 2px; }
+    .modal-backdrop .py-1 { padding-top: 4px; padding-bottom: 4px; }
+    .modal-backdrop .py-2 { padding-top: 8px; padding-bottom: 8px; }
+    .modal-backdrop .py-2\.5 { padding-top: 10px; padding-bottom: 10px; }
+    .modal-backdrop .w-full { width: 100%; }
+    .modal-backdrop .h-auto { height: auto; }
+    .modal-backdrop .block { display: block; }
+    .modal-backdrop .inline-block { display: inline-block; }
+    .modal-backdrop .relative { position: relative; }
+    .modal-backdrop .absolute { position: absolute; }
+    .modal-backdrop .top-2\.5 { top: 10px; }
+    .modal-backdrop .left-2\.5 { left: 10px; }
+    .modal-backdrop .right-2\.5 { right: 10px; }
+    .modal-backdrop .rounded { border-radius: 4px; }
+    .modal-backdrop .rounded-md { border-radius: 6px; }
+    .modal-backdrop .border { border: 1px solid var(--line); }
+    .modal-backdrop .border-2 { border: 2px solid var(--line); }
+    .modal-backdrop .border-b { border-bottom: 1px solid var(--line); }
+    .modal-backdrop .border-t { border-top: 1px solid var(--line); }
+    .modal-backdrop .overflow-hidden { overflow: hidden; }
+    .modal-backdrop .overflow-y-auto { overflow-y: auto; }
+    .modal-backdrop .font-mono { font-family: var(--font-mono); }
+    .modal-backdrop .font-bold { font-weight: 700; }
+    .modal-backdrop .font-semibold { font-weight: 600; }
+    .modal-backdrop .text-xs { font-size: 12px; line-height: 1.45; }
+    .modal-backdrop .text-sm { font-size: 14px; line-height: 1.4; }
+    .modal-backdrop .text-\[10px\] { font-size: 10px; line-height: 1.35; }
+    .modal-backdrop .text-\[11px\] { font-size: 11px; line-height: 1.4; }
+    .modal-backdrop .text-main { color: var(--fg); }
+    .modal-backdrop .text-sub { color: var(--muted); }
+    .modal-backdrop .break-all { word-break: break-all; }
+    .modal-backdrop .bg-sky-600 { background-color: #0284c7; color: #f8fafc; }
+    .modal-backdrop .bg-slate-950 { background-color: #020617; }
+    .modal-backdrop .border-red-300, .modal-backdrop .border-red-500 { border-color: rgba(248, 113, 113, 0.55); }
+    .modal-backdrop .border-emerald-300, .modal-backdrop .border-emerald-500 { border-color: rgba(74, 222, 154, 0.55); }
+    .modal-backdrop .border-amber-300 { border-color: rgba(245, 184, 74, 0.55); }
+    .modal-backdrop .bg-red-100, .modal-backdrop .bg-red-100\/70, .modal-backdrop .bg-red-100\/60, .modal-backdrop .bg-red-50\/20, .modal-backdrop .bg-red-50\/40 { background-color: rgba(239, 68, 68, 0.12); color: var(--fg); }
+    .modal-backdrop .bg-emerald-100, .modal-backdrop .bg-emerald-100\/70, .modal-backdrop .bg-emerald-100\/60, .modal-backdrop .bg-emerald-50\/20, .modal-backdrop .bg-emerald-50\/40 { background-color: rgba(16, 185, 129, 0.12); color: var(--fg); }
+    .modal-backdrop .bg-amber-100, .modal-backdrop .bg-amber-50\/60, .modal-backdrop .bg-amber-50\/70 { background-color: rgba(245, 158, 11, 0.12); color: var(--fg); }
+    .modal-backdrop .bg-sky-100, .modal-backdrop .bg-sky-500\/10 { background-color: rgba(14, 165, 233, 0.14); color: var(--accent-text); }
+    .modal-backdrop .w-4 { width: 16px; height: 16px; }
+    .modal-backdrop .w-3\.5 { width: 14px; height: 14px; }
+    .modal-backdrop .w-2\.5 { width: 10px; height: 10px; }
+    .modal-backdrop .w-1\.5 { width: 6px; height: 6px; }
+    .modal-backdrop button { border: 1px solid var(--line); cursor: pointer; font-family: inherit; }
+    .modal-backdrop select { background: var(--bg-2); color: var(--fg); border: 1px solid var(--line); border-radius: 4px; padding: 4px 8px; }
+    .modal-backdrop table { width: 100%; border-collapse: collapse; }
+    .modal-backdrop th, .modal-backdrop td { padding: 8px 10px; border-bottom: 1px solid var(--line); text-align: left; }
 
     .card-surface { background: var(--surface); }
     .subtle-surface { background: var(--bg-2); }
@@ -863,12 +981,13 @@ const PORTAL_URL = 'portal.html';
   var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   var renderer;
 
+  var isMobileInit = window.innerWidth < 860;
   try {
-    renderer = new T.WebGLRenderer({canvas:canvas, antialias:true, alpha:true, powerPreference:'low-power'});
+    renderer = new T.WebGLRenderer({canvas:canvas, antialias:!isMobileInit, alpha:true, powerPreference:'low-power'});
   } catch(e) {
     return;
   }
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, isMobileInit ? 1.25 : 1.75));
   renderer.setClearColor(0x000000, 0);
 
   var scene = new T.Scene();
@@ -1169,10 +1288,15 @@ const PORTAL_URL = 'portal.html';
 
   if(document.fonts && document.fonts.ready){
     document.fonts.ready.then(function(){
-      sheets.forEach(function(s, k){
-        paint(s.cv, DOCS[k], k);
-        s.tex.needsUpdate = true;
-      });
+      var idxPaint = 0;
+      function paintNext(){
+        if(idxPaint >= sheets.length) return;
+        var k = idxPaint++;
+        paint(sheets[k].cv, DOCS[k], k);
+        sheets[k].tex.needsUpdate = true;
+        requestAnimationFrame(paintNext);
+      }
+      requestAnimationFrame(paintNext);
     });
   }
 
@@ -1299,8 +1423,18 @@ const PORTAL_URL = 'portal.html';
   var tgt = {x:1, s:1, o:1};
   var halfW = 4, mobile = false;
   var beamCol = new T.Color();
+  var cachedLayout = 'fan', cachedBeam = 'a', lastOpacityStr = '';
+  var pickScheduled = false;
+
+  function syncActiveStep(){
+    var st = active ? active.querySelector('.step.on') : null;
+    cachedLayout = (st && st.dataset.layout) || (active && active.dataset.layout) || 'fan';
+    if(!L[cachedLayout]) cachedLayout = 'fan';
+    cachedBeam = (st && st.dataset.beam) || 'a';
+  }
 
   function pick(){
+    pickScheduled = false;
     var mid = window.innerHeight * .5;
     for(var q = 0; q < secs.length; q++){
       var b = secs[q].getBoundingClientRect();
@@ -1313,20 +1447,32 @@ const PORTAL_URL = 'portal.html';
     tgt.x = +d.x;
     tgt.s = +d.s;
     tgt.o = +d.o;
+    syncActiveStep();
+  }
+
+  function schedulePick(){
+    if(!pickScheduled){
+      pickScheduled = true;
+      requestAnimationFrame(pick);
+    }
   }
 
   function size(){
     var w = window.innerWidth, h = window.innerHeight;
+    mobile = w < 860;
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, mobile ? 1.25 : 1.75));
     renderer.setSize(w, h, false);
     cam.aspect = w / h;
     cam.updateProjectionMatrix();
     halfW = Math.tan(cam.fov * Math.PI / 360) * cam.position.z * cam.aspect;
-    mobile = w < 860;
     pick();
   }
   size();
-  window.addEventListener('resize', size);
-  window.addEventListener('scroll', pick, {passive:true});
+  window.addEventListener('resize', size, {passive:true});
+  window.addEventListener('scroll', schedulePick, {passive:true});
+  try {
+    new MutationObserver(syncActiveStep).observe(document.body, {subtree:true, attributes:true, attributeFilter:['class']});
+  } catch(e){}
 
   var mx = 0, my = 0;
   window.addEventListener('pointermove', function(e){
@@ -1336,16 +1482,27 @@ const PORTAL_URL = 'portal.html';
 
   function lerp(a, b, k){ return a + (b - a) * k; }
   var t0 = performance.now();
+  var modalOpenCheckTimer = 0, isModalOpenCached = false;
 
   function frame(now){
+    if(document.hidden){
+      requestAnimationFrame(frame);
+      return;
+    }
+    if(now - modalOpenCheckTimer > 200){
+      modalOpenCheckTimer = now;
+      isModalOpenCached = !!document.querySelector('.modal-backdrop.active');
+    }
+    if(isModalOpenCached){
+      requestAnimationFrame(frame);
+      return;
+    }
     var t = (now - t0) / 1000;
     var k = reduce ? 1 : .07;
     var sy = window.scrollY || 0;
-    var st = active.querySelector('.step.on');
-    var layout = (st && st.dataset.layout) || active.dataset.layout || 'fan';
-    var beamKey = (st && st.dataset.beam) || 'a';
+    var layout = cachedLayout;
+    var beamKey = cachedBeam;
     var hot = window.__hot;
-    if(!L[layout]) layout = 'fan';
 
     cur.x = lerp(cur.x, tgt.x, k);
     cur.s = lerp(cur.s, tgt.s, k);
@@ -1353,7 +1510,11 @@ const PORTAL_URL = 'portal.html';
     group.position.x = mobile ? 0 : cur.x * halfW * .5;
     var sc = cur.s * (mobile ? .78 : 1);
     group.scale.set(sc, sc, sc);
-    canvas.style.opacity = (cur.o * (mobile ? .5 : 1)).toFixed(3);
+    var nextOp = (cur.o * (mobile ? .5 : 1)).toFixed(3);
+    if(nextOp !== lastOpacityStr){
+      lastOpacityStr = nextOp;
+      canvas.style.opacity = nextOp;
+    }
     group.rotation.y = (reduce ? 0 : mx * .25) + Math.sin(sy * .0006) * .1;
     group.rotation.x = reduce ? 0 : my * .15;
     dots.rotation.y = reduce ? 0 : t * .015;
@@ -2484,7 +2645,7 @@ try {
       <button onclick="window.closeLaunchVideoModal()" class="btn-close" title="Close Modal">&times;</button>
     </div>
     <div class="relative w-full rounded-md overflow-hidden bg-black" style="aspect-ratio: 16/9; max-height: 540px;">
-      <video id="launchVideoPlayer" controls playsinline preload="auto" style="width:100%; height:100%; object-fit:contain;" poster="assets/video/brag.jpg" src="assets/video/brag.mp4">
+      <video id="launchVideoPlayer" controls playsinline preload="none" style="width:100%; height:100%; object-fit:contain;" poster="assets/video/brag.jpg" src="assets/video/brag.mp4">
         Your browser does not support the video tag.
       </video>
     </div>
