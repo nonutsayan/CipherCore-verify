@@ -1,15 +1,15 @@
-# CipherCore Verify — Regulatory Intelligence & Blockchain Notarization Engine
+# CipherCore Verify — AICTE Regulatory Scrutiny & Document Forensics Engine
 
 <div align="center">
 
-[![Smart India Hackathon 2026](https://img.shields.io/badge/SIH-2026_Grand_Finale-00F0FF?style=for-the-badge&logo=target&logoColor=white)](https://nonutsayan.github.io/CipherCore-verify/)
-[![Problem Statement SIH26261](https://img.shields.io/badge/AICTE-Problem_SIH26261-00FF88?style=for-the-badge&logo=shield&logoColor=black)](https://nonutsayan.github.io/CipherCore-verify/)
+[![Smart India Hackathon 2026](https://img.shields.io/badge/SIH-2026-00F0FF?style=for-the-badge&logo=target&logoColor=white)](https://nonutsayan.github.io/CipherCore-verify/)
+[![Problem Statement SIH26261](https://img.shields.io/badge/AICTE-SIH26261-00FF88?style=for-the-badge&logo=shield&logoColor=black)](https://nonutsayan.github.io/CipherCore-verify/)
 [![Live Deployment](https://img.shields.io/badge/Live_Demo-GitHub_Pages-38BDF8?style=for-the-badge&logo=github&logoColor=white)](https://nonutsayan.github.io/CipherCore-verify/)
 [![License Apache-2.0](https://img.shields.io/badge/License-Apache_2.0-F59E0B?style=for-the-badge)](LICENSE)
 
-**AI-Powered Comprehensive Institutional Verification, Forensic Document Authentication & Regulatory Automation Engine**
+**AI-Assisted Institutional Scrutiny, Client/Server Byte Forensics & Audit Hash-Chain Prototype**
 
-[Live Web Application](https://nonutsayan.github.io/CipherCore-verify/) • [Cyber Command Portal](https://nonutsayan.github.io/CipherCore-verify/portal.html) • [SIH Jury Master Video (2m 42s)](assets/video/sih_jury_showcase.mp4) • [Architecture Report](docs/ROOT_CAUSE_AND_REPORT_GENERATOR_IMPLEMENTATION_REPORT.md)
+[Live Landing Page](https://nonutsayan.github.io/CipherCore-verify/) • [Verification Portal](https://nonutsayan.github.io/CipherCore-verify/portal.html) • [Walkthrough Video (42s)](assets/video/brag.mp4) • [Architecture Report](docs/ROOT_CAUSE_AND_REPORT_GENERATOR_IMPLEMENTATION_REPORT.md)
 
 </div>
 
@@ -17,168 +17,97 @@
 
 ## 1. Executive Summary
 
-**CipherCore Verify** is a high-performance, zero-trust regulatory decision-support infrastructure engineered for the **All India Council for Technical Education (AICTE)** under **Smart India Hackathon 2026 Problem Statement SIH26261**.
+**CipherCore Verify** is a regulatory decision-support prototype built for the **All India Council for Technical Education (AICTE)** under **Smart India Hackathon 2026 (Problem Statement SIH26261)**.
 
-The platform automates the scrutiny of engineering, management, and technical institution approval applications across India by uniting:
-1. **Multi-Vector Cryptographic Ingestion**: 100% client-side WebAssembly byte-level extraction with bitwise Shannon entropy validation ($7.98\text{ bits/byte}$) and zero raw data egress.
-2. **Forensic Error Level Analysis (ELA)**: Magenta compression variance heatmap exposing statutory land deed and NOC document tampering ($88.4\%$ discrepancy detection).
-3. **Computer Vision Facility Audit**: YOLOv8-powered neural workstation detection ($99.4\%$ confidence), spatial floor carpet density validation ($1.32\text{ m}^2 \ge 1.20\text{ m}^2$ APH norms), and EXIF GPS geofence verification.
-4. **Authority Gateway Cross-Checking**: Live API attestation against sovereign DigiLocker, State Fire Services, and University Affiliation registries.
-5. **Consortium Proof-of-Authority (PoA) Blockchain Ledger**: Immutable SHA-256 block notarization with Class 3 Digital Signature Certificate (DSC) stamping by statutory regulatory officers.
+### Core Capabilities
+1. **Real Browser Byte-Stream & PDF `/ByteRange` Inspector**: Computes real Web Crypto SHA-256 digests, checks file magic headers (`%PDF-`, JPEG/PNG/WebP), inspects PDF `/ByteRange` signature boundaries, `startxref` revision counts, active `/JavaScript` markers, and post-`%%EOF` trailing bytes before falling back when Spring Boot `:8080` is offline.
+2. **Dynamic Side-by-Side Forensic Diff & ELA Screening**: Compares submitted statutory claims against reference benchmarks (e.g., Land Survey `42/B` vs `42/A` in `APP-2026-101`, expired affiliations in `APP-2026-103`, missing files in `APP-2026-104`, or clean matches in `APP-2026-102`/`105`/`106`).
+3. **Computer Vision Facility Audit Modal (`YOLOv8x` Prototype)**: Interactive 3-tier APH 2024-27 ratio audit (`1:4` statutory baseline vs self-declared batch seats) with lazy-loaded lab photography, bounding box toggles, thermal heatmap, and EXIF GPS geofence checks.
+4. **Tamper-Evident SHA-256 Hash-Chain Audit Ledger**: Prototype sequential SHA-256 chain recording document ingestions, anomaly flags, and officer decisions (`localStorage` on static host; Spring Boot H2 database when backend `:8080` is active).
+5. **Hybrid Full-Stack Architecture**:
+   - **Static Client Sandbox (GitHub Pages)**: Zero-backend mode with 6 fixture institutions (`APP-2026-101`..`106`), RBAC jury sandbox accounts, and real binary byte validation.
+   - **Local Spring Boot + Python Backend (`localhost:8080` / `:3000`)**: BouncyCastle PKCS#7 verification, Google Cloud Vision / Gemini integration endpoints, H2 persistence, and `backend/report_generator.py` PDF/JSON generation.
 
 ---
 
-## 2. Quick Start & Execution
+## 2. Quick Start
 
 ### Prerequisites
-- **Node.js**: v18.0.0 or higher
-- **Java**: JDK 17 or JDK 21 (for Spring Boot backend)
-- **Maven**: 3.8+ (for backend compilation)
-- **Python**: 3.9+ (for Report Generator service)
+- **Node.js** 18+ (local proxy server & regression checks)
+- **Java 17/21 + Maven 3.8+** *(optional — full backend API on port `8080`)*
+- **Python 3.9+** *(optional — `backend/report_generator.py` PDF/JSON generation & mirror sync)*
 
----
-
-### Step 1: Clone and Enter Repository
+### Run Locally
 ```bash
 git clone https://github.com/nonutsayan/CipherCore-verify.git
 cd CipherCore-verify
-```
 
-### Step 2: Start the Web Proxy Server (Port 3000)
-```bash
+# Start Node frontend & proxy server (Port 3000)
 npm start
-# or: node server.js
+# Open http://localhost:3000 and http://localhost:3000/portal.html
 ```
-- Open **[http://localhost:3000](http://localhost:3000)** in any modern browser.
-- Direct Cyber Command Portal: **[http://localhost:3000/portal.html](http://localhost:3000/portal.html)**.
 
-### Step 3 (Optional): Start the Spring Boot Backend (Port 8080)
+### Optional Spring Boot Backend (Port 8080)
 ```bash
 cd backend
 mvn spring-boot:run
+# Swagger UI: http://localhost:8080/swagger-ui.html
+# H2 Console: http://localhost:8080/h2-console
 ```
-- Embedded H2 Console: **[http://localhost:8080/h2-console](http://localhost:8080/h2-console)** (`jdbc:h2:file:./data/ciphercore_db`, User: `sa`, Password: *empty*).
-- OpenAPI / Swagger UI: **[http://localhost:8080/swagger-ui.html](http://localhost:8080/swagger-ui.html)**.
 
-### Step 4: Run Automated Verification Tests
+### Verification & Packaging Commands
 ```bash
-npm test
-# Verifies live endpoints, modal controllers, and forensic engines
+npm run test:header   # Header layout & sign-out regression checks
+npm test              # Live GitHub Pages deployment checks
+npm run sync          # Sync root index.html, portal.html & lab photo across mirrors
+npm run package       # Build clean distribution archive (aicte-sih-portal.zip)
 ```
 
 ---
 
-## 3. Organized Project Directory Structure
+## 3. Repository Structure
 
 ```text
 CipherCore-verify/
-├── index.html                   # Live Landing Page (Hero, 3D Document Fan, Architecture Overview)
-├── portal.html                  # Cyber Command Verification Portal (MailScope Slide-Over Drawer UI)
-├── server.js                    # Node.js Static Server & Reverse Proxy (Port 3000)
-├── package.json                 # Standard npm manifest (start, test, sync, package)
-├── LICENSE                      # Apache-2.0 Open Source License
-├── README.md                    # Master Project Documentation & Evaluation Guide
-├── PRODUCT.md                   # Complete Product Requirements & Specification
-├── DESIGN.md                    # Design System, Palette Tokens & Typography Standards
+├── index.html                   # Landing page (3D document hero, interactive demo modals, launch video)
+├── portal.html                  # Cyber Command Portal (Queue, Inspection, Document Checker, Audit Log)
+├── lab_facility_photo.jpg       # Lazy-loaded computing lab photo used by CV audit canvas
+├── three.min.js                 # Three.js runtime for landing page scene
+├── server.js                    # Node.js static server & reverse proxy (:3000 -> :8080)
+├── package.json                 # npm commands (start, test, test:header, sync, package)
+├── package_project.py           # Distribution zip packager
+├── README.md                    # Documentation & jury walkthrough guide
+├── PRODUCT.md                   # Product requirements & regulatory scope
+├── DESIGN.md                    # Color tokens, typography & layout guidelines
+├── LICENSE                      # Apache-2.0 License
+├── .env.example                 # Environment configuration template (Google Cloud / OAuth keys)
 │
-├── frontend/                    # Dedicated Frontend Mirror for Node Server
-│   ├── index.html               # Frontend landing page mirror
-│   ├── portal.html              # Frontend portal mirror
-│   ├── css/                     # Modular Stylesheets
-│   │   ├── mailscope-theme.css  # Dark carbon-obsidian theme & glassmorphism
-│   │   ├── drawer-engine.css    # Right slide-over drawer with spring physics
-│   │   └── cyber-components.css # Tables, metrics badges, modal backdrops
-│   ├── js/                      # Modular Frontend Controllers
-│   │   ├── app.js               # Master application router & 127 backend integration routines
-│   │   ├── drawer.js            # Universal Slide-Over Drawer Controller
-│   │   ├── blockchain-viz.js    # 2D PoA 7-validator consensus orbital ring
-│   │   └── three-core.js        # Three.js 3D Intelligence Core
-│   └── assets/                  # Frontend static assets, reports & video mirrors
+├── assets/
+│   ├── video/                   # Launch & SIH walkthrough videos + posters
+│   └── reports/                 # Pre-rendered sample AICTE scrutiny PDFs & JSON outputs
 │
-├── backend/                     # Spring Boot Java 21 Backend
-│   ├── pom.xml                  # Maven dependencies & build configuration
-│   ├── report_generator.py      # AICTE Scrutiny PDF/JSON Report Generator
-│   ├── data/                    # Persistent embedded H2 Database
-│   ├── uploads/                 # Generated audit reports & certificates
-│   └── src/main/java/           # Spring Boot REST APIs, Services & Blockchain Models
-│
-├── assets/                      # Production Media & Static Resources
-│   ├── video/                   # Full HD Walkthrough Videos & Poster Frames
-│   │   ├── sih_jury_showcase.mp4 # 162s SIH Grand Finale Master Cut (Neural VO)
-│   │   ├── sih_jury_showcase.jpg # High-resolution poster frame
-│   │   ├── brag.mp4             # 42s SaaS Product Walkthrough Video
-│   │   └── brag.jpg             # Walkthrough poster frame
-│   └── reports/                 # Sample pre-rendered AICTE scrutiny reports
-│
-├── css/                         # Root stylesheets (GitHub Pages direct resolution)
-├── js/                          # Root JavaScript controllers (GitHub Pages direct resolution)
-├── docs/                        # Technical Architecture, Audit Reports & Analysis
-│   ├── ROOT_CAUSE_AND_REPORT_GENERATOR_IMPLEMENTATION_REPORT.md
-│   ├── TAB_FREEZE_DEBUG_LOG.md
-│   └── TAB_FREEZE_ROOT_CAUSE_REPORT.md
-│
-├── scripts/                     # Automated Testing, Sync & Verification Utilities
-│   ├── sync_all_mirrors.py      # Automated mirror synchronization across root, frontend & backend
-│   ├── verify_live_pages.js     # Live HTTP/DOM regression test suite
-│   ├── test_header_signout.js   # Header flexbox & navigation hardening test
-│   └── generate_report_pdf.py   # PDF generation utility
-│
-├── brag-sih-jury/               # SIH Grand Finale Video Production Workspace (Hyperframes)
-│   ├── brag.mp4                 # Master 162-second walkthrough video
-│   ├── composition/             # Hyperframes timeline composition source & audio layers
-│   └── brag-plan.md             # Complete 6-act storyboard specification
-│
-├── archive/                     # Preserved Historical Development Scripts & Snippets
-│   ├── scratch_scripts/         # 90 development, inspection & patch scripts
-│   └── snippets/                # Historical component snippets & backup drafts
-│
-└── tools/                       # Development & Tunneling Utilities
-    └── bin/                     # Local binaries (cloudflared)
+├── frontend/                    # Mirrored static bundle served by server.js
+├── backend/                     # Spring Boot Java API + Python report_generator.py
+├── docs/                        # Implementation & debugging reports
+└── scripts/
+    ├── sync_all_mirrors.py      # Syncs index.html, portal.html & assets across mirrors
+    ├── verify_live_pages.js     # Verifies live GitHub Pages deployment assertions
+    ├── test_header_signout.js   # Verifies portal/landing header flexbox invariants
+    └── generate_report_pdf.py   # Technical documentation PDF builder
 ```
 
 ---
 
-## 4. Live Application Endpoints & Test Matrix
+## 4. SIH Jury Evaluation Guide
 
-| Component | Live URL / Endpoint | Protocol / Port | Purpose |
-| :--- | :--- | :--- | :--- |
-| **Production Web Portal** | [https://nonutsayan.github.io/CipherCore-verify/](https://nonutsayan.github.io/CipherCore-verify/) | HTTPS | Live GitHub Pages Production Host |
-| **Cyber Command Centre** | [https://nonutsayan.github.io/CipherCore-verify/portal.html](https://nonutsayan.github.io/CipherCore-verify/portal.html) | HTTPS | Institutional Dossier Queue & Inspection Drawer |
-| **Local Proxy Server** | `http://localhost:3000` | HTTP :3000 | Node.js proxy server with integrated report generator |
-| **Spring Boot Backend** | `http://localhost:8080` | HTTP :8080 | Embedded Spring Boot static resource mirror |
-| **Swagger / OpenAPI** | `http://localhost:8080/swagger-ui.html` | HTTP :8080 | Interactive REST API documentation |
-| **Consortium PoA Stats**| `GET /api/blockchain/stats` | JSON REST | 7 Nodes, 0.0 Gwei, 2.0s block time |
-| **Audit Integrity API** | `GET /api/audit/integrity` | JSON REST | SHA-256 hash-chain verification (`valid: true`) |
-| **Report Generation** | `GET /api/reports/generate?appId=APP-2026-101` | PDF Stream | Generates official statutory scrutiny certificate |
+1. **Open Portal**: Visit [`https://nonutsayan.github.io/CipherCore-verify/portal.html`](https://nonutsayan.github.io/CipherCore-verify/portal.html) and click **SIH Jury Sandbox Account** (*Scrutiny Officer* / *Applicant* / *Admin*) to test RBAC views.
+2. **Inspect Multiple Institutions**:
+   - **`APP-2026-101` (Apex Institute of Technology, Pune)**: `Needs Review` — opens Land Deed forensic diff (`5.20 Acres` on `42/B` vs `2.10 Acres` on `42/A`, ELA `88.4%`) and Computing Lab CV audit (`142/150` terminals, `1.37 m²/unit` vs APH `1:4` ratio `45` units).
+   - **`APP-2026-102` (Veermata Technical Campus, Mumbai)**: `Verified` — modals dynamically render clean green compliance (`260` terminals, zero discrepancies).
+   - **`APP-2026-103`..`106`**: Dynamic inspection dossiers covering expired affiliations, missing uploads, and GPS coordinate drift.
+3. **Upload Arbitrary Files in Tab 3 (`Document & Signature Check`)**:
+   - Upload any `.txt`, image, unsigned `.pdf`, or modified `.pdf` to observe real browser magic-header, SHA-256, and PDF `/ByteRange` inspection (never hardcoding fake trusted seals).
 
 ---
 
-## 5. Walkthrough Demonstration Videos
-
-The project includes two high-definition demonstration videos rendered with Hyperframes:
-
-1. **SIH Grand Finale Master Cut (2m 42s)** — [`assets/video/sih_jury_showcase.mp4`](assets/video/sih_jury_showcase.mp4)
-   - Authoritative studio neural voiceover (*Microsoft Christopher Neural*).
-   - 6-act deep dive: Enclave boot, staggered physics, multi-vector file parsing, 3-tier validation sequence, single-bit adversarial tamper breach refusal, and architectural wrap-up.
-2. **SaaS Product Walkthrough (42s)** — [`assets/video/brag.mp4`](assets/video/brag.mp4)
-   - Fast-paced product walkthrough featuring the 3D statutory document fan, operations queue, ELA diff, YOLOv8 lab scan, and Class 3 DSC blockchain notarization.
-
----
-
-## 6. SIH Evaluation Jury Verification Guide
-
-### Test Application Dossier: `APP-2026-101` (Pune Institute of Advanced Technology)
-1. **Open Verification Portal**: Navigate to `portal.html` or click **"Enter Verification Portal"** on the landing page.
-2. **Inspect Case Drawer**: Click row `APP-2026-101` in the institutional queue. The right-side cyber drawer slides out smoothly (`cubic-bezier(0.22, 1, 0.36, 1)`).
-3. **Forensic ELA Tamper Diff**: Under the *Forensic Anomalies* section, click **"Inspect Forensic ELA Variance"**. The modal renders the submitted land deed side-by-side with the DigiLocker sovereign copy, highlighting an **88.4% tamper discrepancy** on Survey Plot #402/A.
-4. **Computer Vision Lab Facility Audit**: Click **"Inspect Computer Vision Evidence"**. View the YOLOv8 object detection overlay locking onto PC terminals ($99.4\%$ confidence), density calculations ($1.32\text{ m}^2 / \text{workstation}$), and GPS coordinates ($18.5204^\circ\text{ N}, 73.8567^\circ\text{ E}$).
-5. **Human Decision Gate & Blockchain Stamping**: Regulatory Officer Dr. Arvind Kumar reviews statutory findings, confirms DSC Class 3 signing, and commits the decision to PoA Block `#104,289`.
-6. **Download Statutory Scrutiny Report**: Click **"Export AICTE Scrutiny Report (PDF)"** to trigger the embedded report generator.
-
----
-
-## 7. License
-
-This project is licensed under the **Apache License 2.0** — see the [LICENSE](LICENSE) file for details.
-
-*Developed with pride for the Smart India Hackathon (SIH 2026) · Problem Statement SIH26261 · AICTE Regulatory Automation.*
+*Built for Smart India Hackathon 2026 · Problem Statement SIH26261 · Apache-2.0 License*

@@ -20,7 +20,7 @@ npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
 
-# Python caches & temporary test scripts
+# Python caches & temporary scripts
 __pycache__/
 *.py[cod]
 *$py.class
@@ -34,21 +34,26 @@ tools/
 *.tmp
 *.log
 
-# Hyperframes temporary run artifacts
+# Hyperframes / Remotion scratch build caches (finished MP4s live in assets/video/)
 **/.hyperframes/artifacts/
+brag-output/
+brag-sih-jury/
 
-# OS & Editor generated files
+# OS, IDE & AI Assistant Caches
 .DS_Store
 Thumbs.db
 *.swp
 *.swo
 .idea/
+.vscode/
 *.iml
 *.exe
-
-# Impeccable clone cache
+.agent/
+.agents/
+.gemini/
 .impeccable/*
 !.impeccable/config.json
+skills-lock.json
 
 # Credentials, API keys, and environment secrets (NEVER COMMIT)
 .env
