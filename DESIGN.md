@@ -1,112 +1,58 @@
 ---
-name: CipherCore Regulatory Design System
-description: High-contrast regulatory design system for AICTE Decision-Support Portal. Strictly 4px/6px rectangular geometry, solid blue accents, neutral surfaces.
+name: CipherCore Verify Design System
+description: Obsidian Dark & Light Paper design tokens, typography hierarchy, and interactive geometry for CipherCore Verify (SIH 2026 · PS SIH26261).
 colors:
-  # Base Surfaces
-  bg-page: "#f8fafc"
-  bg-card: "#ffffff"
-  bg-subtle: "#f1f5f9"
-  bg-dark: "#0f172a"
-  bg-dark-card: "#1e293b"
-  backdrop-overlay: "rgba(0, 0, 0, 0.75)"
-  backdrop-dark: "rgba(0, 0, 0, 0.88)"
+  # Obsidian Dark Mode (Default)
+  bg-void: "#000000"
+  bg-page: "#050505"
+  bg-secondary: "#0a0a0c"
+  surface-card: "rgba(18, 18, 21, 0.84)"
+  surface-glass: "rgba(26, 26, 24, 0.72)"
+  surface-solid: "#121215"
+  ink-primary: "#f4eee2"
+  ink-muted: "#a1a1aa"
+  ink-subtle: "#6b7280"
 
-  # Borders & Separators
-  border-color: "#e2e8f0"
-  border-dark: "#334155"
+  # Light Paper Mode ([data-theme="light"])
+  light-bg-page: "#f8fafc"
+  light-bg-secondary: "#f1f5f9"
+  light-surface: "#ffffff"
+  light-ink-primary: "#0f172a"
+  light-ink-muted: "#475569"
+  light-accent: "#c2410c"
+  light-cta: "#b23a0a"
 
-  # Regulatory Primary Accent
-  primary: "#0284c7"
-  primary-hover: "#0369a1"
-  primary-light: "#e0f2fe"
-  primary-border: "#bae6fd"
-
-  # Status Indicators
-  status-valid: "#16a34a"
-  status-valid-bg: "#dcfce7"
-  status-valid-border: "#86efac"
-  status-warning: "#d97706"
-  status-warning-bg: "#fef3c7"
-  status-warning-border: "#fde68a"
-  status-danger: "#dc2626"
-  status-danger-bg: "#fee2e2"
-  status-danger-border: "#fca5a5"
-  tamper-red-subtle: "rgba(185, 28, 28, 0.2)"
-  tamper-border-subtle: "rgba(248, 113, 113, 0.4)"
-
-  # Text Content
-  text-main: "#0f172a"
-  text-sub: "#475569"
-  text-muted: "#64748b"
-  text-light: "#f8fafc"
-  text-dark-sub: "#94a3b8"
-
-rounded:
-  none: "0px"
-  sm: "4px"
-  base: "5px"
-  md: "6px"
+  # Brand & Semantic Tokens (Obsidian Mode)
+  accent: "#ff7b00"
+  accent-hi: "#ffb000"
+  cta-primary: "#ff6a00"
+  cta-ink: "#050505"
+  status-verified: "#10b981"
+  status-warning: "#ffb000"
+  status-flagged: "#e53935"
 
 typography:
-  font-sans: "Inter, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif"
-  font-mono: "ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, Liberation Mono, monospace"
-  scale:
-    xxs: "10px"
-    xs: "11px"
-    sm: "12px"
-    base: "13px"
-    md: "14px"
-    nav: "15px"
-    lg: "16px"
-    xl: "18px"
-    2xl: "20px"
-    3xl: "24px"
+  font-display: "'Space Grotesk', system-ui, -apple-system, sans-serif"
+  font-condensed: "'Oswald', 'Space Grotesk', sans-serif"
+  font-body: "'Inter', system-ui, -apple-system, sans-serif"
+  font-mono: "'JetBrains Mono', ui-monospace, Menlo, monospace"
 ---
 
 ## Overview
 
-CipherCore Verify's design system adheres strictly to the official AICTE SIH 2026 Problem Statement 26261 regulatory guidelines. It prioritizes data integrity, clarity, high contrast, and ergonomic scanability for technical scrutiny officers.
+CipherCore Verify pairs an editorial **Obsidian Dark** technical showcase (`index.html`, `login.html`) with a crisp operational workbench (`portal.html`) unified across a single **Dark Obsidian / Light Paper** theme variable contract synced via `localStorage['cc-theme']`.
 
-## Colors
+## Visual Identity
 
-- **Page Ground**: `#f8fafc` (light mode), `#0f172a` (dark mode).
-- **Cards & Surfaces**: `#ffffff` with `1px solid #e2e8f0` border.
-- **Regulatory Accent**: Solid `#0284c7` (Sky-600) with hover state `#0369a1` (Sky-700).
-- **Status Codes**: `#16a34a` (Verified/Pass), `#d97706` (Deficiency/Warning), `#dc2626` (Altered/Tampered/Critical).
-- **Strict Prohibition**: No purple/violet gradients, no glowing colored halos, no dark-mode neon cyan washes.
+- **Palette:** Pure void (`#000000` / `#050505`) backdrop with warm ivory copy (`#f4eee2`), high-energy saffron-amber (`#ff6a00` / `#ff7b00` / `#ffb000`) primary accents, emerald (`#10b981`) verified gates, and crimson (`#e53935`) forensic flags.
+- **Anti-Slop Guardrails:** Zero purple/indigo neon washes, zero rainbow pill confetti, zero generic template cards hiding data density.
+- **Atmosphere & Motion:**
+  - `index.html` and `login.html` share a subtle crossflare twinkling starfield (`#starfield`) in void space.
+  - `index.html` anchors Hero (`#top`) and Six Core Documents (`#documents`) with a live WebGL Three.js 6-sheet APH dossier stack (`data-o="1"`), dropping ambient background opacity (`0.12`–`0.22`) across text-dense sections (`#idea`, `#methodology`, `#architecture`, `#preview`, `#feasibility`, `#references`) for crisp legibility.
+  - `#methodology` animates a scroll-lit curved SVG glow & photon spine connecting alternating stage cards up to the centered Human Decision Gate finale.
 
-## Typography
+## Typography & Layout
 
-- **Primary Typeface**: Inter / System Sans-Serif (`-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto`).
-- **Code & Cryptographic Hashes**: System Monospace (`ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas`).
-- **Minimum Functional Size**: 11px for metadata tags, badges, and micro-labels (10px legal smallprint); 13px/14px for body text and table cells.
-
-## Layout
-
-- **Header**: Fixed 64px non-wrapping horizontal navigation with 3 strict zones (Brand, Search & Filters, Action Controls).
-- **Grid Architecture**: 1440px maximum container width, centered layout with 16px/24px gutters.
-- **Modal Viewports**: Responsive dialogs constrained to 90vh maximum height with internal scrollable content drawers.
-
-## Elevation & Depth
-
-- **Subtle Elevation**: Flat surfaces with 1px border definition; card shadows restricted to `0 1px 3px rgba(0,0,0,0.05)`.
-- **Modals**: High z-index overlay (`z-index: 999999`) with dark backdrop `rgba(0, 0, 0, 0.75)` and crisp card boundaries.
-
-## Shapes
-
-- **Border Radius**: Strictly 4px (`rounded-[4px]`) or 6px (`rounded-[6px]`), with 5px for intermediate container panels.
-- **Zero Pill Shapes**: All buttons, badges, and status chips use rectangular or rounded-rectangle corners.
-
-## Components
-
-- **Action Buttons**: Rectangular corners (4px radius), 1px solid border on secondary buttons, solid blue fill on primary buttons.
-- **Evidence Modals**: Two-column split drawers (`cvEvidenceModal`, `forensicDiffModal`, `reportModal`).
-- **Interactive Canvases**: Hardware-accelerated HTML5 canvas rendering YOLOv8 bounding boxes and forensic diffs.
-
-## Do's and Don'ts
-
-- **DO**: Use inline SVG icons with explicit `stroke-width="2"` and crisp viewboxes.
-- **DO**: Maintain high contrast text ratios exceeding WCAG 2.1 AA standards.
-- **DON'T**: Use emojis in UI elements or headings.
-- **DON'T**: Use em dashes (`—`) or auto-scrolling marquee widgets.
-- **DON'T**: Use CSS pill-shaped radiuses (`rounded-full` on buttons).
+- **Headings:** `Space Grotesk` for hero statements and card headings; uppercase `Oswald` for bold condensed section headlines; `JetBrains Mono` for telemetry indices (`SIH26261`, `Stage 01 / 06`), table readouts, and SHA-256 digests.
+- **Header & Navigation:** Floating top pill bar on `index.html`; compact single-row sticky action bar (`portal.html`) with 4 primary tab switches (`1. Applications Queue`, `2. Dossier & Verification`, `3. Document Checker`, `4. Rules & Audit`), Role Badge, Theme Toggle, and non-shrinking `Sign Out`.
+- **Responsive Modals:** High-contrast modal overlays (`forensicDiffModal`, `cvEvidenceModal`, `reportModal`, `launchVideoModal`, `officialDecisionModal`) supporting `Escape` dismissal and touch-friendly scroll locking on `390px` mobile viewports.

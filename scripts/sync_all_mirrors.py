@@ -1,44 +1,41 @@
 import shutil, os
 
-portal_src = 'portal.html'
-portal_destinations = [
-    'frontend/portal.html',
-    'backend/src/main/resources/static/portal.html'
+sync_groups = [
+    ("portal.html", [
+        "frontend/portal.html",
+        "backend/src/main/resources/static/portal.html",
+    ]),
+    ("login.html", [
+        "frontend/login.html",
+        "backend/src/main/resources/static/login.html",
+        "../ciphercore-landing/login.html",
+    ]),
+    ("index.html", [
+        "frontend/index.html",
+        "backend/src/main/resources/static/index.html",
+        "frontend/landing.html",
+        "backend/src/main/resources/static/landing.html",
+        "../ciphercore-landing/index.html",
+    ]),
+    ("lab_facility_photo.jpg", [
+        "frontend/lab_facility_photo.jpg",
+        "backend/src/main/resources/static/lab_facility_photo.jpg",
+        "../ciphercore-landing/lab_facility_photo.jpg",
+    ]),
+    ("three.min.js", [
+        "frontend/three.min.js",
+        "backend/src/main/resources/static/three.min.js",
+    ]),
 ]
 
-index_src = 'index.html'
-index_destinations = [
-    'frontend/index.html',
-    'backend/src/main/resources/static/index.html',
-    'landing.html',
-    'frontend/landing.html',
-    'backend/src/main/resources/static/landing.html',
-    '../ciphercore-landing/index.html'
-]
-
-photo_src = 'lab_facility_photo.jpg'
-photo_destinations = [
-    'frontend/lab_facility_photo.jpg',
-    'backend/src/main/resources/static/lab_facility_photo.jpg',
-    '../ciphercore-landing/lab_facility_photo.jpg'
-]
-
-print("--- Syncing portal.html ---")
-for dst in portal_destinations:
-    if os.path.exists(os.path.dirname(dst)):
-        shutil.copyfile(portal_src, dst)
-        print(f"Synced {portal_src} -> {dst} ({os.path.getsize(dst)} bytes)")
-
-print("\n--- Syncing index.html ---")
-for dst in index_destinations:
-    if os.path.exists(os.path.dirname(dst)):
-        shutil.copyfile(index_src, dst)
-        print(f"Synced {index_src} -> {dst} ({os.path.getsize(dst)} bytes)")
-
-print("\n--- Syncing lab_facility_photo.jpg ---")
-for dst in photo_destinations:
-    if os.path.exists(os.path.dirname(dst)):
-        shutil.copyfile(photo_src, dst)
-        print(f"Synced {photo_src} -> {dst} ({os.path.getsize(dst)} bytes)")
+for src, destinations in sync_groups:
+    if not os.path.exists(src):
+        continue
+    print(f"--- Syncing {src} ---")
+    for dst in destinations:
+        parent = os.path.dirname(dst)
+        if not parent or os.path.exists(parent):
+            shutil.copyfile(src, dst)
+            print(f"Synced {src} -> {dst} ({os.path.getsize(dst)} bytes)")
 
 print("\nAll mirrors synced successfully!")
