@@ -3821,10 +3821,11 @@ function loginAsOfficer() {
     }
 
     function updateKpiStats() {
-      const total = applicationsData.length;
-      const verified = applicationsData.filter(a => a.status === 'Verified').length;
-      const flagged = applicationsData.filter(a => a.status === 'Needs Review').length;
-      const pending = applicationsData.filter(a => a.status === 'Incomplete').length;
+      const roleData = (typeof getRoleFilteredApplications === 'function') ? getRoleFilteredApplications() : applicationsData;
+      const total = roleData.length;
+      const verified = roleData.filter(a => a.status === 'Verified').length;
+      const flagged = roleData.filter(a => a.status === 'Needs Review').length;
+      const pending = roleData.filter(a => a.status === 'Incomplete').length;
 
       const elTotal = document.getElementById('kpiTotalDossiers');
       if (elTotal) elTotal.textContent = total;
