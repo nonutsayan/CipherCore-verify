@@ -14,10 +14,26 @@
         } else {
           document.documentElement.setAttribute('data-theme', 'dark');
         }
-        // If user is already signed in and not explicitly logging out, proceed straight to portal
+        function hasValidSession() {
+          function checkStore(store) {
+            try {
+              var raw = store.getItem('ciphercore_user');
+              if (!raw) return false;
+              var parsed = JSON.parse(raw);
+              if (parsed && (parsed.role || parsed.email || parsed.name)) return true;
+              store.removeItem('ciphercore_user');
+            } catch (ex) {
+              try { store.removeItem('ciphercore_user'); } catch (e2) {}
+            }
+            return false;
+          }
+          var sOk = typeof sessionStorage !== 'undefined' && checkStore(sessionStorage);
+          var lOk = typeof localStorage !== 'undefined' && checkStore(localStorage);
+          return sOk || lOk;
+        }
+        // If user has a valid session and is not explicitly logging out, proceed straight to portal
         var hasLogoutParam = location.search.indexOf('logged_out=1') !== -1;
-        var hasSession = sessionStorage.getItem('ciphercore_user') || localStorage.getItem('ciphercore_user');
-        if (hasSession && !hasLogoutParam) {
+        if (hasValidSession() && !hasLogoutParam) {
           window.location.replace('portal.html' + (location.hash || ''));
         }
       } catch (e) {}

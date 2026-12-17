@@ -6838,38 +6838,99 @@ function loginAsOfficer() {
       window.closeForensicDiffModal();
     };
 
+    function buildClientFallbackPdfBlob(targetId, app) {
+      const inst = (app && app.institution) ? app.institution : 'Technical Institution Filing';
+      const status = (app && app.status) ? app.status : 'Pending Review';
+      const category = (app && app.category) ? app.category : 'Extension of Approval (AY 2026-27)';
+      const officer = (activeUserSession && activeUserSession.name) ? activeUserSession.name : 'AICTE Scrutiny Officer';
+      const cleanAscii = (str) => String(str || '').replace(/[^\x20-\x7E]/g, '-').replace(/[()\\]/g, '');
+      const lines = [
+        'CIPHERCORE VERIFY - OFFICIAL SCRUTINY SUMMARY (CLIENT SANDBOX)',
+        `Problem Statement: SIH26261 | Team ID: 199022 | Date: ${new Date().toISOString().slice(0, 10)}`,
+        `Application ID: ${cleanAscii(targetId)}`,
+        `Institution: ${cleanAscii(inst)}`,
+        `Category: ${cleanAscii(category)}`,
+        `Current Status: ${cleanAscii(status)} | Reviewed By: ${cleanAscii(officer)}`,
+        'Statutory Note: Advisory screening output only; final decision requires officer sign-off.'
+      ];
+      let streamText = 'BT\n/F1 11 Tf\n48 750 Td\n16 TL\n';
+      lines.forEach((ln, idx) => { streamText += `${idx === 0 ? '' : 'T* '}(${ln}) Tj\n`; });
+      streamText += 'ET';
+      const objs = [
+        '1 0 obj << /Type /Catalog /Pages 2 0 R >> endobj\n',
+        '2 0 obj << /Type /Pages /Kids [3 0 R] /Count 1 >> endobj\n',
+        '3 0 obj << /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 4 0 R /Resources << /Font << /F1 5 0 R >> >> >> endobj\n',
+        `4 0 obj << /Length ${streamText.length} >>\nstream\n${streamText}\nendstream\nendobj\n`,
+        '5 0 obj << /Type /Font /Subtype /Type1 /BaseFont /Helvetica >> endobj\n'
+      ];
+      let pdf = '%PDF-1.4\n';
+      const offsets = [];
+      objs.forEach(o => { offsets.push(pdf.length); pdf += o; });
+      const xrefPos = pdf.length;
+      pdf += `xref\n0 ${objs.length + 1}\n0000000000 65535 f \n`;
+      offsets.forEach(off => { pdf += String(off).padStart(10, '0') + ' 00000 n \n'; });
+      pdf += `trailer << /Size ${objs.length + 1} /Root 1 0 R >>\nstartxref\n${xrefPos}\n%%EOF`;
+      return new Blob([pdf], { type: 'application/pdf' });
+    }
+
     // Integrated Backend Report Generator Download Handler
     async function downloadOfficialPdfReport(appId) {
       const targetId = appId || currentInspectAppId || 'APP-2026-101';
-      showToastBanner(`Generating official AICTE Scrutiny PDF for ${targetId} via Python backend...`);
+      showToastBanner(`Preparing official AICTE Scrutiny PDF for ${targetId}...`);
       try {
-        const res = await fetch(`/api/reports/generate?appId=${encodeURIComponent(targetId)}&format=pdf`);
-        if (res.ok) {
-          const blob = await res.blob();
-          const url = URL.createObjectURL(blob);
-          const a = document.createElement('a');
-          a.href = url;
-          a.download = `AICTE_Scrutiny_Report_${targetId}.pdf`;
-          document.body.appendChild(a);
-          a.click();
-          document.body.removeChild(a);
-          URL.revokeObjectURL(url);
-          showToastBanner(`Downloaded authentic AICTE_Scrutiny_Report_${targetId}.pdf`);
-          return;
+        if (!window.__cipherBackendOffline) {
+          const res = await fetch(`/api/reports/generate?appId=${encodeURIComponent(targetId)}&format=pdf`);
+          if (res.ok) {
+            const blob = await res.blob();
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `AICTE_Scrutiny_Report_${targetId}.pdf`;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+            showToastBanner(`Downloaded AICTE_Scrutiny_Report_${targetId}.pdf`);
+            return;
+          }
         }
       } catch (err) {
         console.warn('API report download fallback:', err);
       }
 
-      // Static asset fallback
-      const fallbackUrl = `assets/reports/AICTE_Scrutiny_Report_${targetId}.pdf`;
+      // Only fetch pre-generated static PDFs for known seed dossiers; synthesize dynamically for custom uploads
+      const STATIC_REPORT_IDS = ['APP-2026-101', 'APP-2026-102', 'APP-2026-103', 'APP-2026-104', 'APP-2026-105', 'APP-2026-106'];
+      if (STATIC_REPORT_IDS.includes(targetId)) {
+        const fallbackUrl = `assets/reports/AICTE_Scrutiny_Report_${targetId}.pdf`;
+        try {
+          const staticRes = await fetch(fallbackUrl);
+          if (staticRes.ok && (staticRes.headers.get('content-type') || '').toLowerCase().includes('pdf')) {
+            const blob = await staticRes.blob();
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `AICTE_Scrutiny_Report_${targetId}.pdf`;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+            showToastBanner(`Downloaded AICTE_Scrutiny_Report_${targetId}.pdf`);
+            return;
+          }
+        } catch (e) {}
+      }
+
+      const app = (applicationsData || []).find(a => a.id === targetId);
+      const clientBlob = buildClientFallbackPdfBlob(targetId, app);
+      const url = URL.createObjectURL(clientBlob);
       const a = document.createElement('a');
-      a.href = fallbackUrl;
+      a.href = url;
       a.download = `AICTE_Scrutiny_Report_${targetId}.pdf`;
       document.body.appendChild(a);
       a.click();
       document.body.removeChild(a);
-      showToastBanner(`Downloaded AICTE_Scrutiny_Report_${targetId}.pdf`);
+      URL.revokeObjectURL(url);
+      showToastBanner(`Generated client-side summary PDF: AICTE_Scrutiny_Report_${targetId}.pdf`);
     }
     window.downloadOfficialPdfReport = downloadOfficialPdfReport;
 
@@ -6884,20 +6945,22 @@ function loginAsOfficer() {
     async function exportScrutinyReportJson() {
       const targetId = currentInspectAppId || 'APP-2026-101';
       try {
-        const res = await fetch(`/api/reports/generate?appId=${encodeURIComponent(targetId)}&format=json`);
-        if (res.ok) {
-          const jsonData = await res.json();
-          const blob = new Blob([JSON.stringify(jsonData, null, 2)], { type: 'application/json' });
-          const url = URL.createObjectURL(blob);
-          const a = document.createElement('a');
-          a.href = url;
-          a.download = `AICTE_Scrutiny_Report_${targetId}.json`;
-          document.body.appendChild(a);
-          a.click();
-          document.body.removeChild(a);
-          URL.revokeObjectURL(url);
-          showToastBanner(`Exported AICTE_Scrutiny_Report_${targetId}.json`);
-          return;
+        if (!window.__cipherBackendOffline) {
+          const res = await fetch(`/api/reports/generate?appId=${encodeURIComponent(targetId)}&format=json`);
+          if (res.ok) {
+            const jsonData = await res.json();
+            const blob = new Blob([JSON.stringify(jsonData, null, 2)], { type: 'application/json' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `AICTE_Scrutiny_Report_${targetId}.json`;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+            showToastBanner(`Exported AICTE_Scrutiny_Report_${targetId}.json`);
+            return;
+          }
         }
       } catch (err) {
         console.warn('API JSON export fallback:', err);
@@ -6905,28 +6968,24 @@ function loginAsOfficer() {
       const app = applicationsData.find(a => a.id === currentInspectAppId) || applicationsData[0];
       const reportData = {
         title: 'AICTE Scrutiny Committee Assessment Report (AY 2026-27)',
-        problemStatementId: '26261',
+        problemStatementId: 'SIH26261',
+        teamId: '199022',
         regulatoryAuthority: 'All India Council for Technical Education',
         generatedAt: new Date().toISOString(),
         institution: app ? app.institution : 'Apex Institute of Technology, Pune',
-        applicationId: app ? app.id : 'APP-2026-101',
-        category: 'Extension of Approval (EoA) & Intake Increase',
+        applicationId: app ? app.id : targetId,
+        category: app ? app.category : 'Extension of Approval (AY 2026-27)',
         status: app ? app.status : 'Needs Review',
+        flaggedIssuesCount: app ? (app.flaggedIssues || 0) : 0,
         scrutinyOfficer: activeUserSession?.name || 'Dr. Arvind Kumar (AICTE Scrutiny Officer)',
-        officerId: 'AICTE-OFFICER-782',
-        mandatoryDocumentsVerification: app ? app.documents : [],
-        ocrChecks: app ? app.ocrChecks : [],
-        infrastructureFindings: [
-          { item: 'Central Computing Facility Workstations', detected: 142, norm: 150, deficit: -8, status: 'Deficient' },
-          { item: 'Emergency Luminaire', status: 'Missing over rear egress door' }
-        ],
-        forensicDiffFindings: [
-          { doc: 'Land Ownership Deed', discrepancy: 'Survey No 42/B (5.20 Acres) altered from 42/A (2.10 Acres)', confidence: '99.8%' }
-        ],
-        blockchainNotarization: {
-          consortiumNetwork: 'BharatVidya PoA Trust Network (7 Nodes)',
-          blockNumber: 4,
-          transactionHash: '0x7a8f192b8d0c41258671e982103847a82b910123'
+        officerId: activeUserSession?.id || 'AICTE-OFFICER-782',
+        mandatoryDocumentsVerification: app ? (app.documents || []) : [],
+        ocrChecks: app ? (app.ocrChecks || []) : [],
+        infrastructureFindings: app && Array.isArray(app.infraChecks) ? app.infraChecks : [],
+        auditLedger: {
+          ledgerType: 'Client-Side Sequential SHA-256 Hash-Chain',
+          totalBlocks: (window.cipherBlockchain && Array.isArray(window.cipherBlockchain.chain)) ? window.cipherBlockchain.chain.length : 1,
+          latestHash: (window.cipherBlockchain && Array.isArray(window.cipherBlockchain.chain) && window.cipherBlockchain.chain.length) ? window.cipherBlockchain.chain[window.cipherBlockchain.chain.length - 1].hash : 'GENESIS'
         }
       };
 

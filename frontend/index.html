@@ -3663,18 +3663,21 @@ const PORTAL_URL = 'portal.html';
   async function downloadOfficialPdfReport(appId) {
     const targetId = appId || 'APP-2026-101';
     try {
-      const res = await fetch(`/api/reports/generate?appId=${encodeURIComponent(targetId)}&format=pdf`);
-      if (res.ok) {
-        const blob = await res.blob();
-        const url = URL.createObjectURL(blob);
-        const a = document.createElement('a');
-        a.href = url;
-        a.download = `AICTE_Scrutiny_Report_${targetId}.pdf`;
-        document.body.appendChild(a);
-        a.click();
-        document.body.removeChild(a);
-        URL.revokeObjectURL(url);
-        return;
+      const isStatic = location.hostname.endsWith('github.io') || location.protocol === 'file:';
+      if (!isStatic) {
+        const res = await fetch(`/api/reports/generate?appId=${encodeURIComponent(targetId)}&format=pdf`);
+        if (res.ok) {
+          const blob = await res.blob();
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          a.href = url;
+          a.download = `AICTE_Scrutiny_Report_${targetId}.pdf`;
+          document.body.appendChild(a);
+          a.click();
+          document.body.removeChild(a);
+          URL.revokeObjectURL(url);
+          return;
+        }
       }
     } catch (e) {}
     // Fallback static
@@ -4261,7 +4264,7 @@ try {
     </div>
     <div class="flex items-center justify-between text-xs text-muted pt-2 border-t border-line">
       <span style="color:var(--muted,#94a3b8);">1920×1080 (16:9) · High-Definition Launch Video</span>
-      <a href="assets/video/brag.mp4" download="CipherCore_Verify_Launch.mp4" class="btn btn-sm btn-primary inline-flex items-center gap-2" style="background:#0284c7; color:#fff; text-decoration:none; padding:6px 14px; border-radius:4px;">
+      <a href="assets/video/brag.mp4" download="CipherCore_Verify_Launch.mp4" class="btn btn-sm btn-primary inline-flex items-center gap-2" style="background:var(--cta); color:var(--cta-fg); text-decoration:none; padding:6px 14px; border-radius:4px;">
         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
         <span>Download Video MP4</span>
       </a>
