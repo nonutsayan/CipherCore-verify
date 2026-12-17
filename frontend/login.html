@@ -1,0 +1,704 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sign In — CipherCore Verify · PS SIH26261</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23ff6a00'/%3E%3Cpath d='M16 5l9 5.2v10.4L16 26l-9-5.4V10.2z' fill='none' stroke='%23050505' stroke-width='2.2'/%3E%3Cpath d='M11.5 16.5l3 3 6-6.5' fill='none' stroke='%23050505' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E" />
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem('cc-theme');
+        if (t === 'light' || t === 'dark') {
+          document.documentElement.setAttribute('data-theme', t);
+        } else {
+          document.documentElement.setAttribute('data-theme', 'dark');
+        }
+        // If user is already signed in and not explicitly logging out, proceed straight to portal
+        var hasLogoutParam = location.search.indexOf('logged_out=1') !== -1;
+        var hasSession = sessionStorage.getItem('ciphercore_user') || localStorage.getItem('ciphercore_user');
+        if (hasSession && !hasLogoutParam) {
+          window.location.replace('portal.html' + (location.hash || ''));
+        }
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      color-scheme: dark;
+      --font-display: 'Space Grotesk', system-ui, sans-serif;
+      --font-body: 'Inter', system-ui, sans-serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+
+      --bg-void: #040406;
+      --panel-bg: rgba(14, 14, 17, 0.86);
+      --input-bg: rgba(10, 10, 12, 0.82);
+      --glass-btn: rgba(14, 14, 17, 0.78);
+      --fg: #f4eee2;
+      --muted: #a1a1aa;
+      --border: rgba(255, 255, 255, 0.12);
+      --border-strong: rgba(255, 255, 255, 0.24);
+      --accent: #ff7b00;
+      --accent-hi: #ffb000;
+      --cta-fg: #050505;
+      --ok: #10b981;
+      --ok-bg: rgba(16, 185, 129, 0.12);
+      --flag: #ef4444;
+      --flag-bg: rgba(239, 68, 68, 0.12);
+    }
+
+    [data-theme="light"] {
+      color-scheme: light;
+      --bg-void: #f4f6f9;
+      --panel-bg: rgba(255, 255, 255, 0.96);
+      --input-bg: #f8fafc;
+      --glass-btn: rgba(255, 255, 255, 0.92);
+      --fg: #0f172a;
+      --muted: #475569;
+      --border: rgba(15, 23, 42, 0.14);
+      --border-strong: rgba(15, 23, 42, 0.28);
+      --accent: #b23a0a;
+      --accent-hi: #d97706;
+      --cta-fg: #ffffff;
+      --ok: #047857;
+      --ok-bg: rgba(4, 120, 87, 0.10);
+      --flag: #b91c1c;
+      --flag-bg: rgba(185, 28, 28, 0.10);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      min-height: 100vh;
+      background: var(--bg-void);
+      color: var(--fg);
+      font-family: var(--font-body);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .login-page {
+      position: relative;
+      min-height: 100vh;
+      width: 100%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 84px 20px 40px;
+      overflow-x: hidden;
+    }
+
+    #starfield {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    .glow-bg {
+      position: fixed;
+      width: 560px;
+      height: 560px;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(255, 106, 0, 0.10) 0%, rgba(229, 57, 53, 0.04) 45%, transparent 72%);
+      filter: blur(70px);
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    /* PhoenixIDPS-style Corner Controls Above Card */
+    .login-back-btn {
+      position: absolute;
+      top: 28px;
+      left: 28px;
+      z-index: 20;
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      padding: 9px 16px;
+      background: var(--glass-btn);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      color: var(--fg);
+      text-decoration: none;
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      font-weight: 500;
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      transition: transform 0.18s ease, border-color 0.18s ease, color 0.18s ease, background-color 0.18s ease;
+    }
+    .login-back-btn:hover {
+      transform: translateX(-3px);
+      border-color: var(--accent);
+      color: var(--accent);
+      background: rgba(255, 123, 0, 0.10);
+    }
+
+    .theme-toggle {
+      position: absolute;
+      top: 28px;
+      right: 28px;
+      z-index: 20;
+      width: 36px;
+      height: 36px;
+      border-radius: 4px;
+      border: 1px solid var(--border);
+      background: var(--glass-btn);
+      color: var(--muted);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      backdrop-filter: blur(12px);
+      transition: border-color 0.18s ease, color 0.18s ease;
+    }
+    .theme-toggle:hover { border-color: var(--accent); color: var(--fg); }
+
+    @media (max-width: 560px) {
+      .login-back-btn { top: 16px; left: 16px; font-size: 0.74rem; padding: 8px 12px; }
+      .theme-toggle { top: 16px; right: 16px; }
+    }
+
+    /* Centered Phoenix Auth Panel */
+    .login-container {
+      position: relative;
+      z-index: 10;
+      width: 100%;
+      max-width: 488px;
+    }
+
+    .login-panel {
+      position: relative;
+      background: var(--panel-bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 36px 34px;
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      box-shadow: 0 18px 50px rgba(0, 0, 0, 0.55);
+      overflow: hidden;
+    }
+    [data-theme="light"] .login-panel {
+      box-shadow: 0 14px 40px rgba(15, 23, 42, 0.10);
+    }
+    .login-panel::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, #e53935, var(--accent), var(--accent-hi), transparent);
+    }
+
+    @media (max-width: 480px) {
+      .login-panel { padding: 28px 20px; }
+    }
+
+    .brand-head {
+      text-align: center;
+      margin-bottom: 22px;
+    }
+    .brand-row {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      margin-bottom: 6px;
+    }
+    .brand-badge {
+      width: 28px;
+      height: 28px;
+      border-radius: 4px;
+      background: var(--accent);
+      color: var(--cta-fg);
+      display: grid;
+      place-items: center;
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 0.78rem;
+    }
+    .brand-head h1 {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: 1.42rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      color: var(--accent);
+      text-transform: uppercase;
+    }
+    .login-subtitle {
+      margin: 0;
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      color: var(--muted);
+      letter-spacing: 0.06em;
+    }
+
+    .status-banner {
+      display: none;
+      margin-bottom: 16px;
+      padding: 9px 12px;
+      border-radius: 4px;
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      line-height: 1.4;
+    }
+    .status-banner.show { display: block; }
+    .status-banner.info {
+      background: rgba(255, 123, 0, 0.12);
+      border: 1px solid rgba(255, 123, 0, 0.35);
+      color: var(--accent-hi);
+    }
+    [data-theme="light"] .status-banner.info { color: var(--accent); }
+    .status-banner.err {
+      background: var(--flag-bg);
+      border: 1px solid rgba(239, 68, 68, 0.45);
+      color: var(--flag);
+    }
+
+    .form-group { margin-bottom: 16px; }
+    .form-label-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 6px;
+    }
+    .form-group label {
+      display: block;
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      color: var(--muted);
+      font-weight: 500;
+    }
+    .toggle-pw {
+      background: none;
+      border: 0;
+      padding: 0;
+      color: var(--muted);
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      cursor: pointer;
+    }
+    .toggle-pw:hover { color: var(--fg); }
+
+    .form-group input {
+      width: 100%;
+      height: 44px;
+      padding: 0 14px;
+      background: var(--input-bg);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      color: var(--fg);
+      font-family: var(--font-mono);
+      font-size: 0.85rem;
+      outline: none;
+      transition: border-color 0.16s ease;
+    }
+    .form-group input:focus { border-color: var(--accent); }
+
+    .btn-submit {
+      width: 100%;
+      height: 44px;
+      margin-top: 4px;
+      border: 0;
+      border-radius: 4px;
+      background: var(--accent);
+      color: var(--cta-fg);
+      font-family: var(--font-display);
+      font-size: 0.92rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: background-color 0.15s ease, transform 0.12s ease;
+    }
+    .btn-submit:hover { background: var(--accent-hi); transform: translateY(-1px); }
+
+    .demo-divider {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin: 20px 0 14px;
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      letter-spacing: 0.1em;
+      color: var(--muted);
+      text-transform: uppercase;
+    }
+    .demo-divider::before, .demo-divider::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: var(--border);
+    }
+
+    /* Two Explicit Role Demo Accounts: AICTE Admin & Institute Officer */
+    .demo-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+    @media (max-width: 440px) { .demo-grid { grid-template-columns: minmax(0, 1fr); } }
+
+    .demo-card {
+      text-align: left;
+      padding: 11px 12px;
+      border-radius: 4px;
+      border: 1px solid rgba(255, 123, 0, 0.36);
+      background: rgba(255, 123, 0, 0.08);
+      color: var(--fg);
+      cursor: pointer;
+      transition: border-color 0.16s ease, background-color 0.16s ease, transform 0.12s ease;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .demo-card:hover {
+      border-color: var(--accent);
+      background: rgba(255, 123, 0, 0.16);
+      transform: translateY(-1px);
+    }
+    [data-theme="light"] .demo-card {
+      background: rgba(178, 58, 10, 0.05);
+      border-color: rgba(178, 58, 10, 0.28);
+    }
+    [data-theme="light"] .demo-card:hover {
+      background: rgba(178, 58, 10, 0.11);
+    }
+
+    .demo-role {
+      font-family: var(--font-display);
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--accent-hi);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    [data-theme="light"] .demo-role { color: var(--accent); }
+    .demo-meta {
+      font-family: var(--font-mono);
+      font-size: 0.65rem;
+      color: var(--muted);
+      line-height: 1.45;
+      white-space: nowrap;
+    }
+    .demo-tag {
+      font-family: var(--font-mono);
+      font-size: 0.62rem;
+      color: var(--fg);
+      opacity: 0.85;
+    }
+
+    .panel-foot {
+      margin-top: 18px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      color: var(--muted);
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+  </style>
+</head>
+<body>
+  <div class="login-page">
+    <canvas id="starfield" aria-hidden="true"></canvas>
+    <div class="glow-bg" aria-hidden="true"></div>
+
+    <!-- Top-Left Back to Landing Link (PhoenixIDPS Pattern) -->
+    <a href="index.html" class="login-back-btn" id="backToLandingBtn">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <line x1="19" y1="12" x2="5" y2="12"></line>
+        <polyline points="12 19 5 12 12 5"></polyline>
+      </svg>
+      <span>Back to Landing Page</span>
+    </a>
+
+    <!-- Top-Right Theme Toggle -->
+    <button type="button" class="theme-toggle" id="loginThemeToggle" aria-label="Toggle Light or Dark Theme" title="Toggle Theme">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="12" cy="12" r="5"></circle>
+        <line x1="12" y1="1" x2="12" y2="3"></line>
+        <line x1="12" y1="21" x2="12" y2="23"></line>
+        <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+        <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+        <line x1="1" y1="12" x2="3" y2="12"></line>
+        <line x1="21" y1="12" x2="23" y2="12"></line>
+        <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+        <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+      </svg>
+    </button>
+
+    <div class="login-container">
+      <div class="login-panel">
+        <div class="brand-head">
+          <div class="brand-row">
+            <span class="brand-badge">CC</span>
+            <h1>CipherCore Verify</h1>
+          </div>
+          <p class="login-subtitle">PS SIH26261 · SCRUTINY &amp; COMPLIANCE PORTAL</p>
+        </div>
+
+        <div id="loginStatusBanner" class="status-banner" role="status"></div>
+        <div id="loginErrorBanner" class="status-banner err" role="alert"></div>
+
+        <form id="loginForm" onsubmit="handleLoginSubmit(event)">
+          <div class="form-group">
+            <label for="loginEmail">Institutional Email or Username</label>
+            <input type="text" id="loginEmail" required autocomplete="username" placeholder="admin@aicte-india.org or principal@apextech.edu.in" />
+          </div>
+
+          <div class="form-group">
+            <div class="form-label-row">
+              <label for="loginPassword">Password</label>
+              <button type="button" class="toggle-pw" onclick="togglePwVisibility()" id="pwToggleBtn">Show</button>
+            </div>
+            <input type="password" id="loginPassword" required autocomplete="current-password" placeholder="••••••••" />
+          </div>
+
+          <button type="submit" class="btn-submit" id="loginSubmitBtn">
+            <span>Sign In to Verification Portal</span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="5" y1="12" x2="19" y2="12"></line>
+              <polyline points="12 5 19 12 12 19"></polyline>
+            </svg>
+          </button>
+        </form>
+
+        <div class="demo-divider"><span>OR 1-Click Demo Accounts</span></div>
+
+        <div class="demo-grid">
+          <button type="button" class="demo-card" id="demoAdminBtn" onclick="loginDemoAccount('admin')">
+            <span class="demo-role"><span>AICTE Admin</span><span>→</span></span>
+            <span class="demo-meta">admin@aicte-india.org<br>pw: admin123</span>
+            <span class="demo-tag">Full HQ Oversight · 6 Dossiers</span>
+          </button>
+
+          <button type="button" class="demo-card" id="demoInstBtn" onclick="loginDemoAccount('institute')">
+            <span class="demo-role"><span>Institute Officer</span><span>→</span></span>
+            <span class="demo-meta">principal@apextech.edu.in<br>pw: apex123</span>
+            <span class="demo-tag">Apex Filing View · 1 Dossier</span>
+          </button>
+        </div>
+
+        <div class="panel-foot">
+          <span>TEAM 199022 · CLIENT SANDBOX</span>
+          <span>APH 2024–27 RBAC</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      var root = document.documentElement;
+      var toggle = document.getElementById('loginThemeToggle');
+      if (toggle) {
+        toggle.addEventListener('click', function () {
+          var next = root.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+          root.setAttribute('data-theme', next);
+          try { localStorage.setItem('cc-theme', next); } catch (e) {}
+        });
+      }
+
+      var statusBanner = document.getElementById('loginStatusBanner');
+      if (statusBanner) {
+        if (location.search.indexOf('logged_out=1') !== -1) {
+          statusBanner.textContent = '✓ Session signed out cleanly. Select an account to sign back in.';
+          statusBanner.className = 'status-banner info show';
+        } else if (location.search.indexOf('auth_required=1') !== -1) {
+          statusBanner.textContent = 'Authentication required before opening the Scrutiny Workbench.';
+          statusBanner.className = 'status-banner info show';
+        }
+      }
+    })();
+
+    function togglePwVisibility() {
+      var inp = document.getElementById('loginPassword');
+      var btn = document.getElementById('pwToggleBtn');
+      if (!inp) return;
+      var nextType = inp.type === 'password' ? 'text' : 'password';
+      inp.type = nextType;
+      if (btn) btn.textContent = nextType === 'text' ? 'Hide' : 'Show';
+    }
+
+    function getTargetPortalUrl() {
+      var m = /[?&]redirect=([^&]+)/.exec(location.search);
+      if (m) {
+        try {
+          var raw = decodeURIComponent(m[1]);
+          if (/^#(applications|inspect|checker|rules)$/.test(raw)) {
+            return 'portal.html' + raw;
+          }
+        } catch (e) {}
+      }
+      return 'portal.html';
+    }
+
+    function completeAuth(sessionObj) {
+      try {
+        sessionStorage.setItem('ciphercore_user', JSON.stringify(sessionObj));
+        localStorage.setItem('ciphercore_user', JSON.stringify(sessionObj));
+      } catch (e) {}
+      window.location.href = getTargetPortalUrl();
+    }
+
+    function loginDemoAccount(kind) {
+      if (kind === 'admin') {
+        completeAuth({
+          name: 'AICTE System Administrator',
+          role: 'AICTE Scrutiny Officer',
+          id: 'AICTE-HQ-ADMIN',
+          dept: 'AICTE Headquarters',
+          email: 'admin@aicte-india.org',
+          avatar: 'A',
+          token: 'client_session_admin_' + Date.now(),
+          authMethod: '1-Click AICTE Admin Demo'
+        });
+      } else {
+        completeAuth({
+          name: 'Prof. Ramesh Patil',
+          role: 'Institution Signatory (Apex Institute)',
+          id: '1-33249112',
+          dept: 'Apex Institute of Technology',
+          email: 'principal@apextech.edu.in',
+          avatar: 'I',
+          token: 'client_session_applicant_apex_' + Date.now(),
+          authMethod: '1-Click Institute Officer Demo'
+        });
+      }
+    }
+
+    function handleLoginSubmit(e) {
+      if (e && e.preventDefault) e.preventDefault();
+      var u = (document.getElementById('loginEmail').value || '').trim().toLowerCase();
+      var p = document.getElementById('loginPassword').value || '';
+      var err = document.getElementById('loginErrorBanner');
+      if (err) { err.className = 'status-banner err'; err.textContent = ''; }
+
+      var session = null;
+      if ((u === 'admin' || u === 'admin@aicte-india.org') && (p === 'admin123' || p === 'Admin@2026!')) {
+        session = {
+          name: 'AICTE System Administrator',
+          role: 'AICTE Scrutiny Officer',
+          id: 'AICTE-HQ-ADMIN',
+          dept: 'AICTE Headquarters',
+          email: 'admin@aicte-india.org',
+          avatar: 'A',
+          token: 'client_session_admin_' + Date.now(),
+          authMethod: 'Email & Password (AICTE Admin)'
+        };
+      } else if ((u === 'officer_sc401' || u === 'r.sharma@aicte-india.org' || u === 'a.kumar@aicte-india.org') && (p === 'officer123' || p === 'Aicte@2026!')) {
+        session = {
+          name: u.indexOf('kumar') !== -1 ? 'Dr. Arvind Kumar' : 'Dr. Rajesh Sharma',
+          role: 'AICTE Scrutiny Officer',
+          id: 'AICTE-OFFICER-782',
+          dept: 'Approval Bureau',
+          email: u.indexOf('kumar') !== -1 ? 'a.kumar@aicte-india.org' : 'r.sharma@aicte-india.org',
+          avatar: 'O',
+          token: 'client_session_officer_' + Date.now(),
+          authMethod: 'Email & Password (Scrutiny Officer)'
+        };
+      } else if ((u === 'applicant_apex' || u === 'principal@apextech.edu.in' || u === 'principal@apexinstitute.edu.in') && (p === 'apex123' || p === 'Apex@2026!')) {
+        session = {
+          name: 'Prof. Ramesh Patil',
+          role: 'Institution Signatory (Apex Institute)',
+          id: '1-33249112',
+          dept: 'Apex Institute of Technology',
+          email: 'principal@apextech.edu.in',
+          avatar: 'I',
+          token: 'client_session_applicant_apex_' + Date.now(),
+          authMethod: 'Email & Password (Institute Officer)'
+        };
+      }
+
+      if (session) {
+        completeAuth(session);
+      } else if (err) {
+        err.textContent = 'Invalid credentials. Try admin@aicte-india.org / admin123 or principal@apextech.edu.in / apex123, or click a 1-click demo account below.';
+        err.className = 'status-banner err show';
+      }
+    }
+
+    /* Ambient Crossflare Starfield matching Landing Showcase */
+    (function () {
+      var sf = document.getElementById('starfield');
+      if (!sf) return;
+      var ctx = sf.getContext('2d');
+      if (!ctx) return;
+      var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+      var seed = 8831;
+      function rnd() { seed = (seed * 16807) % 2147483647; return (seed - 1) / 2147483646; }
+      var stars = [];
+      for (var i = 0; i < 160; i++) {
+        var r = rnd();
+        stars.push({
+          x: rnd(), y: rnd(),
+          r: r > 0.88 ? (2.0 + rnd() * 2.0) : (0.6 + rnd() * 1.2),
+          flare: r > 0.88,
+          phase: rnd() * Math.PI * 2,
+          speed: 0.7 + rnd() * 1.8,
+          c: rnd() > 0.7 ? 2 : (rnd() > 0.4 ? 1 : 0)
+        });
+      }
+      var darkP = ['#f4eee2', '#ffb000', '#ff7b00'];
+      var lightP = ['#94a3b8', '#b23a0a', '#d97706'];
+      var w = 0, h = 0;
+      function sz() {
+        var dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+        w = window.innerWidth; h = window.innerHeight;
+        sf.width = Math.round(w * dpr); sf.height = Math.round(h * dpr);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+      sz();
+      window.addEventListener('resize', sz, { passive: true });
+      function draw(now) {
+        if (!reduce) requestAnimationFrame(draw);
+        if (document.hidden) return;
+        var t = (now || performance.now()) * 0.001;
+        var isLight = document.documentElement.getAttribute('data-theme') === 'light';
+        var pal = isLight ? lightP : darkP;
+        ctx.clearRect(0, 0, w, h);
+        for (var i = 0; i < stars.length; i++) {
+          var s = stars[i];
+          var tw = reduce ? 0.8 : (0.45 + 0.55 * Math.sin(t * s.speed + s.phase));
+          ctx.globalAlpha = tw * (isLight ? 0.25 : 0.75);
+          ctx.fillStyle = pal[s.c];
+          var px = s.x * w, py = s.y * h;
+          if (!s.flare) {
+            ctx.beginPath(); ctx.arc(px, py, s.r, 0, Math.PI * 2); ctx.fill();
+          } else {
+            var arm = s.r * (2.4 + tw * 1.2);
+            ctx.beginPath();
+            ctx.moveTo(px - arm, py); ctx.quadraticCurveTo(px, py, px, py - arm);
+            ctx.quadraticCurveTo(px, py, px + arm, py); ctx.quadraticCurveTo(px, py, px, py + arm);
+            ctx.quadraticCurveTo(px, py, px - arm, py);
+            ctx.fill();
+          }
+        }
+        ctx.globalAlpha = 1;
+      }
+      draw(performance.now());
+    })();
+  </script>
+</body>
+</html>

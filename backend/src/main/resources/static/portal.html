@@ -55,6 +55,25 @@
         document.documentElement.classList.add('dark');
         document.documentElement.setAttribute('data-theme', 'dark');
       }
+      function hasValidUserSession() {
+        try {
+          var raw = sessionStorage.getItem('ciphercore_user') || localStorage.getItem('ciphercore_user');
+          if (!raw) return false;
+          var parsed = JSON.parse(raw);
+          return !!(parsed && (parsed.role || parsed.email || parsed.name));
+        } catch (e) { return false; }
+      }
+      if (!hasValidUserSession()) {
+        document.documentElement.style.visibility = 'hidden';
+        var hashRedir = /^#(applications|inspect|checker|rules)$/.test(location.hash) ? '&redirect=' + encodeURIComponent(location.hash) : '';
+        window.location.replace('login.html?auth_required=1' + hashRedir);
+      }
+      window.addEventListener('pageshow', function () {
+        if (!hasValidUserSession()) {
+          document.documentElement.style.visibility = 'hidden';
+          window.location.replace('login.html?auth_required=1');
+        }
+      });
     })();
   </script>
 
@@ -3039,8 +3058,8 @@ html, body { overflow-x: clip; }
     }
 
     function closeAuthModal(force = false) {
-      if (!force && !activeUserSession) {
-        // Prevent bypassing gateway unless explicitly dismissed via Escape or close button
+      if (!activeUserSession) {
+        redirectToLogin('auth_required=1');
         return;
       }
       const m = document.getElementById('authModal');
@@ -3478,6 +3497,19 @@ function loginAsOfficer() {
       });
     }
 
+    function hideAllPortalViews() {
+      ['view-landing', 'view-applications', 'view-inspect', 'view-checker', 'view-rules', 'portalHeader', 'mobileTabBar'].forEach(function (id) {
+        const el = document.getElementById(id);
+        if (el) el.classList.add('hidden');
+      });
+    }
+
+    function redirectToLogin(reasonParam) {
+      hideAllPortalViews();
+      document.documentElement.style.visibility = 'hidden';
+      window.location.replace('login.html' + (reasonParam ? ('?' + reasonParam) : ''));
+    }
+
     function logoutUser() {
       activeUserSession = null;
       try {
@@ -3486,9 +3518,7 @@ function loginAsOfficer() {
         }
         localStorage.removeItem('ciphercore_user');
       } catch (e) {}
-      updateAuthUI();
-      openAuthModal(true);
-      showToastBanner('Signed out. Please select credentials to enter portal.');
+      redirectToLogin('logged_out=1');
     }
 
     window.handleSignOut = function() { signOutUser(); };
@@ -3699,6 +3729,10 @@ function loginAsOfficer() {
     // MAIN VIEW NAVIGATION (ONE VIEW AT A TIME)
     // ---------------------------------------------------------------------
     function switchMainView(viewName) {
+      if (!activeUserSession) {
+        redirectToLogin('auth_required=1');
+        return;
+      }
       // Auto-dismiss all active modals and clear scroll locks on tab navigation
       closeAllActiveModals();
       activeMainView = viewName;

@@ -2527,13 +2527,18 @@ const PORTAL_URL = 'portal.html';
   var hasIO = 'IntersectionObserver' in window;
 
   document.querySelectorAll('.portal').forEach(function(a){
-    a.href = PORTAL_URL;
+    var logged = false;
+    try { logged = !!(sessionStorage.getItem('ciphercore_user') || localStorage.getItem('ciphercore_user')); } catch(e){}
+    a.href = logged ? PORTAL_URL : 'login.html';
     a.addEventListener('click', function(e){
       if (!e.metaKey && !e.ctrlKey) {
         e.preventDefault();
+        var isLoggedNow = false;
+        try { isLoggedNow = !!(sessionStorage.getItem('ciphercore_user') || localStorage.getItem('ciphercore_user')); } catch(ex){}
+        var dest = isLoggedNow ? PORTAL_URL : 'login.html';
         document.body.style.transition = 'opacity 0.2s ease-out';
         document.body.style.opacity = '0';
-        setTimeout(function(){ window.location.href = a.href; }, 180);
+        setTimeout(function(){ window.location.href = dest; }, 180);
       }
     });
   });
@@ -4214,7 +4219,7 @@ window.handleSignOut = function() {
     sessionStorage.removeItem('ciphercore_user');
     localStorage.removeItem('ciphercore_user');
   } catch(e) {}
-  window.location.reload();
+  window.location.href = 'login.html?logged_out=1';
 };
 try {
   const raw = sessionStorage.getItem('ciphercore_user') || localStorage.getItem('ciphercore_user');
