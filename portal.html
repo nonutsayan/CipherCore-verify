@@ -10,43 +10,51 @@
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
   
-  <!-- Google Fonts: Inter & JetBrains Mono -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <!-- Google Fonts: Space Grotesk, Oswald, Inter & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Oswald:wght@500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
 
   <script>
-    window.tailwind = window.tailwind || {};
-    window.tailwind.config = {
+    tailwind.config = {
       darkMode: 'class',
       theme: {
         extend: {
           fontFamily: {
+            display: ['"Space Grotesk"', 'system-ui', '-apple-system', 'sans-serif'],
+            condensed: ['Oswald', '"Space Grotesk"', 'sans-serif'],
             sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
-            mono: ['JetBrains Mono', 'monospace'],
+            mono: ['"JetBrains Mono"', 'monospace'],
           },
           colors: {
             brand: {
-              DEFAULT: '#1b365d',
-              hover: '#132847',
-              surface: '#eef3f9',
-              border: '#bfd0e6'
+              DEFAULT: '#ff7b00',
+              hover: '#ff6a00',
+              surface: 'rgba(255, 123, 0, 0.12)',
+              border: 'rgba(255, 123, 0, 0.34)'
+            },
+            slate: {
+              850: '#16161b',
+              950: '#050505',
             }
           }
         }
       }
     };
-    (function() {
+    (function () {
       try {
         var savedTheme = localStorage.getItem('cc-theme');
-        if (savedTheme === 'dark') {
-          document.documentElement.classList.add('dark');
-          document.documentElement.setAttribute('data-theme', 'dark');
-        } else {
+        if (savedTheme === 'light') {
           document.documentElement.classList.remove('dark');
           document.documentElement.setAttribute('data-theme', 'light');
+        } else {
+          document.documentElement.classList.add('dark');
+          document.documentElement.setAttribute('data-theme', 'dark');
         }
-      } catch (e) {}
+      } catch (e) {
+        document.documentElement.classList.add('dark');
+        document.documentElement.setAttribute('data-theme', 'dark');
+      }
     })();
   </script>
 
@@ -68,9 +76,9 @@ html, body { overflow-x: clip; }
       --font-mono: 'JetBrains Mono', 'Fira Code', 'SF Mono', Consolas, monospace;
 
       /* Surfaces & Backgrounds (NIC / UX4G GovTech Paper-First) */
-      --bg-page: #f5f7fa;
+      --bg-page: #f8fafc;
       --bg-surface: #ffffff;
-      --bg-surface-subtle: #f1f4f8;
+      --bg-surface-subtle: #f1f5f9;
       --bg-surface-hover: #f8fafc;
 
       /* Backward compatibility aliases */
@@ -91,10 +99,10 @@ html, body { overflow-x: clip; }
       --text-muted: var(--text-tertiary);
 
       /* Institutional Ministry Navy (No bright AI cyan/purple) */
-      --brand-blue: #1b365d;
-      --brand-blue-hover: #132847;
-      --brand-blue-surface: #eef3f9;
-      --brand-blue-border: #bfd0e6;
+      --brand-blue: #b23a0a;
+      --brand-blue-hover: #9a3412;
+      --brand-blue-surface: rgba(178, 58, 10, 0.08);
+      --brand-blue-border: rgba(178, 58, 10, 0.30);
       --accent-blue: var(--brand-blue);
       --accent-blue-hover: var(--brand-blue-hover);
 
@@ -138,10 +146,10 @@ html, body { overflow-x: clip; }
       --text-inverted: #f8fafc;
       --modal-backdrop-bg: rgba(18, 20, 23, 0.85);
       /* Pure Neutral Charcoal — eliminates blue-purple midnight cast */
-      --bg-page: #121417;
-      --bg-surface: #1a1d22;
-      --bg-surface-subtle: #23272e;
-      --bg-surface-hover: #282d35;
+      --bg-page: #050505;
+      --bg-surface: #0e0e11;
+      --bg-surface-subtle: #151519;
+      --bg-surface-hover: #1c1c22;
 
       --bg-main: var(--bg-page);
       --bg-card: var(--bg-surface);
@@ -152,15 +160,15 @@ html, body { overflow-x: clip; }
       --border-focus: #5b8fd9;
       --border-color: var(--border-subtle);
 
-      --text-primary: #eef1f5;
-      --text-secondary: #a5aebc;
-      --text-tertiary: #7d8796;
+      --text-primary: #f4eee2;
+      --text-secondary: #a1a1aa;
+      --text-tertiary: #71717a;
       --text-muted: var(--text-tertiary);
 
-      --brand-blue: #2d5a9e;
-      --brand-blue-hover: #3b6fc0;
-      --brand-blue-surface: rgba(45, 90, 158, 0.18);
-      --brand-blue-border: rgba(91, 143, 217, 0.30);
+      --brand-blue: #ff7b00;
+      --brand-blue-hover: #ff6a00;
+      --brand-blue-surface: rgba(255, 123, 0, 0.12);
+      --brand-blue-border: rgba(255, 123, 0, 0.34);
       --accent-blue: var(--brand-blue);
       --accent-blue-hover: var(--brand-blue-hover);
 
@@ -691,11 +699,31 @@ html, body { overflow-x: clip; }
     .text-danger-text { color: var(--danger-text); }
     .text-warning-text { color: var(--warning-text); }
 
-    /* Restrained GovTech link / focus highlights */
-    .text-sky-600 { color: var(--brand-blue) !important; }
-    [data-theme="dark"] .text-sky-600 { color: #7ba7e8 !important; }
-    .bg-sky-600 { background-color: var(--brand-blue) !important; }
-    .hover\:border-sky-600:hover, .focus\:border-sky-600:focus { border-color: var(--brand-blue) !important; }
+    /* Unified Obsidian + Saffron Craft Overrides (Zero SaaS-Blue / Purple Bleed) */
+    h1, h2, h3, .font-display { font-family: var(--font-display, 'Space Grotesk', sans-serif); letter-spacing: -0.02em; }
+    table, .kpi-value { font-variant-numeric: tabular-nums; }
+    .text-sky-600, .text-sky-700, .text-sky-500 { color: var(--brand-blue) !important; }
+    [data-theme="dark"] .text-sky-600,
+    [data-theme="dark"] .text-sky-400,
+    [data-theme="dark"] .text-sky-300,
+    html.dark .text-sky-600,
+    html.dark .text-sky-400,
+    html.dark .text-sky-300 { color: #ffb000 !important; }
+    .bg-sky-600 { background-color: var(--brand-blue) !important; color: var(--text-inverted) !important; }
+    .bg-sky-500 { background-color: var(--brand-blue) !important; }
+    .bg-sky-50, .bg-sky-100, .bg-sky-500\/10 { background-color: var(--brand-blue-surface) !important; }
+    html.dark .dark\:bg-sky-950\/40 { background-color: rgba(255, 123, 0, 0.12) !important; }
+    .border-sky-600, .border-sky-600\/30, .border-sky-500\/30 { border-color: var(--brand-blue-border) !important; }
+    .hover\:border-sky-600:hover, .focus\:border-sky-600:focus, .hover\:border-sky-500\/50:hover { border-color: var(--brand-blue) !important; }
+    .text-indigo-600, .text-indigo-500, .text-purple-600 { color: var(--brand-blue) !important; }
+    .bg-indigo-600, .bg-purple-600 { background-color: var(--brand-blue) !important; color: var(--text-inverted) !important; }
+    .bg-indigo-50, .bg-indigo-500\/10, .bg-purple-50 { background-color: var(--brand-blue-surface) !important; }
+    .header-container { backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); }
+    html.dark .header-container { background: rgba(10, 10, 12, 0.88) !important; border-bottom-color: rgba(255, 255, 255, 0.10) !important; }
+    html.dark .card-surface { background: #0e0e11; border-color: rgba(255, 255, 255, 0.11); }
+    html.dark .subtle-surface { background: #141418; border-color: rgba(255, 255, 255, 0.09); }
+    .btn-primary { color: var(--text-inverted) !important; font-weight: 700 !important; letter-spacing: -0.01em; border-radius: 4px !important; }
+    .pill, .badge { border-radius: 4px !important; }
 
     .text-muted-color {
       color: var(--text-tertiary);
@@ -908,7 +936,7 @@ html, body { overflow-x: clip; }
         <a href="#platform-workflow" class="hover:text-main">Platform Workflow</a>
         <a href="#verification-engines" class="hover:text-main">Verification Engines</a>
         <a href="#compliance-checklist" class="hover:text-main">Compliance Checklist</a>
-        <a href="#statutory-framework" class="hover:text-main">Documentation</a>
+        <a href="#statutory-framework" class="hover:text-main">PPT &amp; Stack</a>
       </nav>
 
       <!-- Zone 3: Actions (Right) -->
@@ -1110,249 +1138,225 @@ html, body { overflow-x: clip; }
   <main class="flex-1 max-w-[1280px] w-full mx-auto px-4 sm:px-6 py-6">
 
     <!-- ===================================================================
-         VIEW 0: PUBLIC LANDING PAGE (DEFAULT FOR NEW VISITORS)
+         VIEW 0: PUBLIC WORKBENCH LANDING (UNIFIED OBSIDIAN / PPT ALIGNED)
          =================================================================== -->
-    <section id="view-landing" class="space-y-12 pb-8">
+    <section id="view-landing" class="space-y-10 pb-8">
 
       <!-- Hero Section -->
-      <div class="text-center max-w-4xl mx-auto pt-6 pb-2 space-y-4">
-        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-[4px] subtle-surface border border-line text-xs font-mono text-sub">
-          <span class="w-2 h-2 rounded-full bg-sky-600"></span>
-          <span>AICTE Regulatory Decision-Support System : SIH Problem Statement SIH26261</span>
+      <div class="card-surface p-6 sm:p-10 rounded-[6px] border border-line relative overflow-hidden">
+        <div style="position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,#e53935,#ff7b00,#ffb000,transparent);"></div>
+        <div class="max-w-4xl space-y-4">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-[4px] subtle-surface border border-line text-[11px] font-mono text-sub">
+            <span class="w-2 h-2 rounded-full bg-sky-500"></span>
+            <span>PS SIH26261 · TEAM 199022 (CIPHERCORE) · PHASE 3: INTELLIGENCE &amp; HARDENING</span>
+          </div>
+
+          <h1 class="font-display text-2xl sm:text-4xl font-bold tracking-tight text-main leading-tight">
+            AI-Powered Application Validation, Document Authentication &amp; APH Compliance Workbench
+          </h1>
+
+          <p class="text-sm sm:text-base text-sub leading-relaxed max-w-3xl">
+            Regulatory scrutiny workbench aligned with Smart India Hackathon 2026 (Smart Automation / Software). Evaluates six mandatory AICTE APH 2024–27 filings, isolates byte-level &amp; ELA tampering, cross-checks issuing-authority gateways, and enforces mandatory human officer sign-off.
+          </p>
+
+          <div class="flex flex-wrap items-center gap-3 pt-2">
+            <button onclick="openAuthModal()" class="btn-primary py-2.5 px-5 text-sm">
+              <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M11 16l-4-4m0 0l4-4m-4 4h14m-5 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h7a3 3 0 013 3v1" />
+              </svg>
+              <span>Sign In / Enter Officer Portal</span>
+            </button>
+
+            <a href="#platform-workflow" class="btn-secondary py-2.5 px-5 text-sm">
+              <span>View 7-Stage Process Flow</span>
+              <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+              </svg>
+            </a>
+
+            <a href="index.html" class="btn-secondary py-2.5 px-4 text-xs font-mono">
+              <span>← Back to Project Overview</span>
+            </a>
+          </div>
         </div>
 
-        <h1 class="text-2xl sm:text-4xl font-extrabold tracking-tight text-main leading-tight">
-          AI-Powered Regulatory Scrutiny &amp; Document Verification for Technical Institutions
-        </h1>
-
-        <p class="text-sm sm:text-base text-sub leading-relaxed max-w-3xl mx-auto">
-          Automated decision-support platform for AICTE Extension of Approval (EoA) processing, issuing-authority API validation, and forensic document integrity analysis. Built strictly to APH 2024-27 statutory norms.
-        </p>
-
-        <div class="flex flex-wrap items-center justify-center gap-3 pt-2">
-          <button onclick="openAuthModal()" class="btn-primary py-2.5 px-5 text-sm">
-            <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M11 16l-4-4m0 0l4-4m-4 4h14m-5 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h7a3 3 0 013 3v1" />
-            </svg>
-            <span>Enter Verification Portal</span>
-          </button>
-          
-          <a href="#platform-workflow" class="btn-secondary py-2.5 px-5 text-sm">
-            <span>View Compliance Workflow</span>
-            <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
-            </svg>
-          </a>
-        </div>
-
-        <!-- 4 Stat Pill Indicators -->
-        <div class="grid grid-cols-2 md:grid-cols-4 gap-3 pt-6 border-t border-line text-left">
-          <div class="card-surface p-3">
-            <div class="text-[11px] font-mono text-sub">Mandatory Checklist</div>
-            <div class="text-base font-bold text-main mt-0.5">6 Core Documents</div>
+        <!-- 4 Telemetry Strip Indicators -->
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-3 pt-6 mt-6 border-t border-line text-left">
+          <div class="subtle-surface p-3 rounded-[4px] border border-line">
+            <div class="text-[11px] font-mono text-sub">APH 2024–27 Corpus</div>
+            <div class="font-display text-base font-bold text-main mt-0.5">6 Mandatory PDFs</div>
             <div class="text-[11px] text-sub">Fire NOC, Land Deed, Affiliation</div>
           </div>
-          <div class="card-surface p-3">
-            <div class="text-[11px] font-mono text-sub">External Gateways</div>
-            <div class="text-base font-bold text-main mt-0.5">4 Authority APIs</div>
-            <div class="text-[11px] text-sub">DigiLocker, State Fire, University</div>
+          <div class="subtle-surface p-3 rounded-[4px] border border-line">
+            <div class="text-[11px] font-mono text-sub">Build Progress</div>
+            <div class="font-display text-base font-bold text-sky-600 mt-0.5">Phase 3 / 4 Active</div>
+            <div class="text-[11px] text-sub">Intelligence &amp; Hardening</div>
           </div>
-          <div class="card-surface p-3">
+          <div class="subtle-surface p-3 rounded-[4px] border border-line">
             <div class="text-[11px] font-mono text-sub">Tamper Forensics</div>
-            <div class="text-base font-bold text-main mt-0.5">SHA-256 &amp; ELA</div>
-            <div class="text-[11px] text-sub">Layered PDF metadata extraction</div>
+            <div class="font-display text-base font-bold text-main mt-0.5">SHA-256, ELA &amp; ByteRange</div>
+            <div class="text-[11px] text-sub">Client Sandbox + Ledger</div>
           </div>
-          <div class="card-surface p-3">
+          <div class="subtle-surface p-3 rounded-[4px] border border-line">
             <div class="text-[11px] font-mono text-sub">Statutory Safeguard</div>
-            <div class="text-base font-bold text-main mt-0.5">Mandatory Officer Gate</div>
-            <div class="text-[11px] text-sub">No auto-rejections without human review</div>
+            <div class="font-display text-base font-bold text-main mt-0.5">Human-in-the-Loop</div>
+            <div class="text-[11px] text-sub">Zero auto-rejections without review</div>
           </div>
         </div>
       </div>
 
-      <!-- System Architecture Grid (4 Bento-Style Clean Rectangular Cards) -->
-      <div id="verification-engines" class="space-y-4 pt-4">
-        <div>
-          <h2 class="text-lg font-bold text-main">Automated Verification Engines</h2>
-          <p class="text-xs text-sub mt-0.5">Four distinct validation engines operating in parallel to evaluate institutional legitimacy.</p>
+      <!-- Verification Engines & Interactive Sandbox Tools -->
+      <div id="verification-engines" class="space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+          <div>
+            <h2 class="font-display text-lg font-bold text-main">Verification Modules &amp; Interactive Sandbox Inspection</h2>
+            <p class="text-xs text-sub mt-0.5">Six Unique Selling Points (USPs) wired into live browser forensics and interactive evidence viewers.</p>
+          </div>
+          <span class="tag-neutral font-mono text-[11px]">Team 199022 · Client Sandbox</span>
         </div>
 
         <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-          <!-- Card 1: OCR & Forensic Tamper Check -->
-          <div class="card-surface p-5 space-y-3">
-            <div class="w-8 h-8 rounded-[5px] bg-sky-500/10 text-sky-600 flex items-center justify-center">
-              <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
-              </svg>
+          <div class="card-surface p-5 space-y-3 rounded-[4px]">
+            <div class="flex items-center justify-between">
+              <span class="font-mono text-[11px] font-bold text-sky-600">MODULE 01 // OCR &amp; FORENSICS</span>
+              <span class="tag-neutral text-[10px]">ELA + ByteRange</span>
             </div>
             <div>
-              <h3 class="text-sm font-bold text-main">1. OCR &amp; Forensic Tamper Check</h3>
+              <h3 class="font-display text-sm font-bold text-main">OCR Extraction &amp; Forensic Tamper Detection</h3>
               <p class="text-xs text-sub mt-1 leading-relaxed">
-                Powered by Google Cloud Vision OCR (DOCUMENT_TEXT_DETECTION) and Gemini 1.5 Pro. Extracts text layers, validates PKCS#7 ByteRanges, runs Error Level Analysis (ELA), and cross-triangulates institutional names, survey numbers, and land acreage across all uploaded PDFs.
+                Extracts document fields via layout-aware OCR (Tesseract / LayoutLM spec), validates PDF <code>/ByteRange</code> &amp; <code>%%EOF</code> headers locally in-browser, and runs Error Level Analysis (ELA) to expose synthetic overlays or altered survey numbers.
               </p>
-              <div class="pt-2">
-                <button onclick="window.openForensicDiffModal('APP-2026-101', 'Land Deed')" class="btn-primary py-1.5 px-3 text-xs flex items-center gap-1.5" style="border-radius:4px;">
-                  <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M8 7h12m0 0l-4-4m4 4l-4 4m0 6H4m0 0l4 4m-4-4l4-4" />
-                  </svg>
+              <div class="pt-3">
+                <button onclick="window.openForensicDiffModal('APP-2026-101', 'Land Deed')" class="btn-primary py-1.5 px-3 text-xs flex items-center gap-1.5">
                   <span>Launch Forensic Diff Viewer</span>
                 </button>
               </div>
             </div>
-            <div class="pt-2 border-t border-line flex flex-wrap gap-2 text-[11px] font-mono text-sub">
-              <span class="tag-neutral">SHA-256 Fingerprinting</span>
-              <span class="tag-neutral">Duplicate Hash Cache</span>
-              <span class="tag-neutral">QR Payload Verification</span>
+          </div>
+
+          <div class="card-surface p-5 space-y-3 rounded-[4px]">
+            <div class="flex items-center justify-between">
+              <span class="font-mono text-[11px] font-bold text-sky-600">MODULE 02 // AUTHORITY GATEWAY</span>
+              <span class="tag-neutral text-[10px]">API / QR / DigiLocker</span>
+            </div>
+            <div>
+              <h3 class="font-display text-sm font-bold text-main">Direct Issuing-Authority &amp; Cross-Record Linking</h3>
+              <p class="text-xs text-sub mt-1 leading-relaxed">
+                Cross-validates State Fire Services NOCs, DigiLocker CTS property cards, University affiliation orders, and faculty PAN rosters across filings to detect duplicate faculty claims or contradictory intake counts.
+              </p>
             </div>
           </div>
 
-          <!-- Card 2: Issuing Authority Gateway -->
-          <div class="card-surface p-5 space-y-3">
-            <div class="w-8 h-8 rounded-[5px] bg-sky-500/10 text-sky-600 flex items-center justify-center">
-              <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M8 9l3 3-3 3m5 0h3M5 20h14a2 2 0 002-2V6a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
-              </svg>
+          <div class="card-surface p-5 space-y-3 rounded-[4px]">
+            <div class="flex items-center justify-between">
+              <span class="font-mono text-[11px] font-bold text-sky-600">MODULE 03 // ASSIST CV INFRASTRUCTURE</span>
+              <span class="tag-neutral text-[10px]">APH Appendix 4</span>
             </div>
             <div>
-              <h3 class="text-sm font-bold text-main">2. Issuing Authority Gateway</h3>
+              <h3 class="font-display text-sm font-bold text-main">CV Infrastructure &amp; APH Norm Audit</h3>
               <p class="text-xs text-sub mt-1 leading-relaxed">
-                Direct API validation against authoritative government registries. Queries State Fire Services portals for active NOC certificates, DigiLocker State Land Registries for CTS property cards, and University Affiliation records.
+                Audits geo-tagged campus facility photos and municipal blueprints against APH 2024–27 configurable JSON rules — checking 1:4 terminal-to-intake density, lab carpet area, fire extinguishers, and barrier-free ramps.
               </p>
-            </div>
-            <div class="pt-2 border-t border-line flex flex-wrap gap-2 text-[11px] font-mono text-sub">
-              <span class="tag-neutral">State Fire Services API</span>
-              <span class="tag-neutral">DigiLocker Land Extract</span>
-              <span class="tag-neutral">Class-3 DSC Verification</span>
-            </div>
-          </div>
-
-          <!-- Card 3: APH Infrastructure Audit -->
-          <div class="card-surface p-5 space-y-3">
-            <div class="w-8 h-8 rounded-[5px] bg-sky-500/10 text-sky-600 flex items-center justify-center">
-              <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4" />
-              </svg>
-            </div>
-            <div>
-              <h3 class="text-sm font-bold text-main">3. APH Infrastructure Audit</h3>
-              <p class="text-xs text-sub mt-1 leading-relaxed">
-                Evaluates institutional capacity against AICTE Approval Process Handbook (APH 2024-27) norms. Validates contiguous land area (Rural vs Metro), computer terminal density (1:4 terminal-to-intake norm under APH Appendix 4, YOLOv8x audit), and barrier-free ramp standards.
-              </p>
-              <div class="pt-2">
-                <button onclick="window.openCvEvidenceModal('APP-2026-101', 'Computer Center / Lab')" class="btn-primary py-1.5 px-3 text-xs flex items-center gap-1.5" style="border-radius:4px;">
-                  <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
-                  </svg>
+              <div class="pt-3">
+                <button onclick="window.openCvEvidenceModal('APP-2026-101', 'Computer Center / Lab')" class="btn-primary py-1.5 px-3 text-xs flex items-center gap-1.5">
                   <span>Launch CV Evidence Audit</span>
                 </button>
               </div>
             </div>
-            <div class="pt-2 border-t border-line flex flex-wrap gap-2 text-[11px] font-mono text-sub">
-              <span class="tag-neutral">FSR 1:20 Compliance</span>
-              <span class="tag-neutral">Geo-Coordinates Validation</span>
-              <span class="tag-neutral">Lab Carpet Area Norms</span>
-            </div>
           </div>
 
-          <!-- Card 4: Statutory Human Decision Gate -->
-          <div class="card-surface p-5 space-y-3">
-            <div class="w-8 h-8 rounded-[5px] bg-sky-500/10 text-sky-600 flex items-center justify-center">
-              <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
-              </svg>
+          <div class="card-surface p-5 space-y-3 rounded-[4px]">
+            <div class="flex items-center justify-between">
+              <span class="font-mono text-[11px] font-bold text-sky-600">MODULE 04 // HUMAN DECISION GATE</span>
+              <span class="tag-neutral text-[10px]">SHA-256 Ledger</span>
             </div>
             <div>
-              <h3 class="text-sm font-bold text-main">4. Statutory Human Decision Gate</h3>
+              <h3 class="font-display text-sm font-bold text-main">Explainable Alerts &amp; Statutory Sign-Off</h3>
               <p class="text-xs text-sub mt-1 leading-relaxed">
-                Automated AI flags serve strictly as advisory decision-support. Official approval, show-cause notices, or deficiency orders must be reviewed and digitally signed by an authorized scrutiny officer with full audit logging.
+                Automated flags act strictly as advisory decision support linked to exact page evidence. Authorized scrutiny officers record final Approval, Deficiency, or EVC inspection orders onto an immutable SHA-256 audit chain.
               </p>
-            </div>
-            <div class="pt-2 border-t border-line flex flex-wrap gap-2 text-[11px] font-mono text-sub">
-              <span class="tag-neutral">Immutable Audit Trail</span>
-              <span class="tag-neutral">Officer Justification Required</span>
-              <span class="tag-neutral">CSV / JSON Report Export</span>
             </div>
           </div>
         </div>
       </div>
 
-      <!-- Platform Workflow Strip (Step 1 to 4) -->
-      <div id="platform-workflow" class="space-y-4 pt-4">
+      <!-- Platform Workflow Strip -->
+      <div id="platform-workflow" class="space-y-4">
         <div>
-          <h2 class="text-lg font-bold text-main">Regulatory Verification Workflow</h2>
-          <p class="text-xs text-sub mt-0.5">How an institutional application moves from intake to official decision.</p>
+          <h2 class="font-display text-lg font-bold text-main">End-to-End Verification Workflow</h2>
+          <p class="text-xs text-sub mt-0.5">Aligned with SIH Slide 2 Methodology &amp; Slide 3 Process Flow Architecture.</p>
         </div>
 
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
-          <div class="card-surface p-4 relative">
-            <div class="font-mono text-xs font-bold text-sky-600 mb-1">STEP 01</div>
-            <div class="text-xs font-bold text-main">Dossier Ingestion</div>
-            <div class="text-[11px] text-sub mt-1">Institutional application and 6 mandatory PDFs are uploaded into the secure validation pipeline.</div>
+          <div class="card-surface p-4 rounded-[4px]">
+            <div class="font-mono text-xs font-bold text-sky-600 mb-1">01 // INGESTION &amp; PREP</div>
+            <div class="text-xs font-bold text-main">Stream &amp; Checklist Load</div>
+            <div class="text-[11px] text-sub mt-1">Normalizes PDFs/scans, assigns SHA-256 fingerprints, and loads category APH JSON norms.</div>
           </div>
 
-          <div class="card-surface p-4 relative">
-            <div class="font-mono text-xs font-bold text-sky-600 mb-1">STEP 02</div>
-            <div class="text-xs font-bold text-main">Automated Triangulation</div>
-            <div class="text-[11px] text-sub mt-1">OCR engine extracts fields; authority adapters query state registries for live status matching.</div>
+          <div class="card-surface p-4 rounded-[4px]">
+            <div class="font-mono text-xs font-bold text-sky-600 mb-1">02 // OCR &amp; CONTEXT</div>
+            <div class="text-xs font-bold text-main">Extraction &amp; Entity Link</div>
+            <div class="text-[11px] text-sub mt-1">Extracts structured fields, parses QR/signatures, and flags cross-document mismatches.</div>
           </div>
 
-          <div class="card-surface p-4 relative">
-            <div class="font-mono text-xs font-bold text-sky-600 mb-1">STEP 03</div>
-            <div class="text-xs font-bold text-main">Anomaly Flagging</div>
-            <div class="text-[11px] text-sub mt-1">Discrepancies in dates, acreage, workstation counts, or duplicate PANs are highlighted with severity tags.</div>
+          <div class="card-surface p-4 rounded-[4px]">
+            <div class="font-mono text-xs font-bold text-sky-600 mb-1">03 // FORENSICS &amp; CV</div>
+            <div class="text-xs font-bold text-main">Tamper &amp; Authority Check</div>
+            <div class="text-[11px] text-sub mt-1">Combines ELA heatmaps, DigiLocker/Fire gateway verification, and geo-tagged lab CV checks.</div>
           </div>
 
-          <div class="card-surface p-4 relative">
-            <div class="font-mono text-xs font-bold text-sky-600 mb-1">STEP 04</div>
-            <div class="text-xs font-bold text-main">Official Sign-off</div>
-            <div class="text-[11px] text-sub mt-1">Authorized officer examines evidence, records official decision, and logs cryptographic justification.</div>
+          <div class="card-surface p-4 rounded-[4px]">
+            <div class="font-mono text-xs font-bold text-sky-600 mb-1">04 // AUDIT &amp; SIGN-OFF</div>
+            <div class="text-xs font-bold text-main">Human-in-the-Loop Gate</div>
+            <div class="text-[11px] text-sub mt-1">Officer verifies evidence links, finalizes compliance status, and notarizes justification hashes.</div>
           </div>
         </div>
       </div>
 
       <!-- Compliance Checklist Overview -->
-      <div id="compliance-checklist" class="card-surface p-5 space-y-4">
+      <div id="compliance-checklist" class="card-surface p-5 rounded-[4px] space-y-4">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-line pb-3">
           <div>
-            <h2 class="text-base font-bold text-main">6 Mandatory Documents for Extension of Approval (EoA)</h2>
+            <h2 class="font-display text-base font-bold text-main">6 Mandatory Documents for Extension of Approval (EoA)</h2>
           </div>
           <span class="tag-neutral font-mono text-xs">AICTE APH Section 2.1</span>
         </div>
 
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 text-xs">
-          <div class="subtle-surface p-3 space-y-1">
+          <div class="subtle-surface p-3 rounded-[4px] border border-line space-y-1">
             <div class="font-bold text-main">1. Fire Safety Certificate (NOC)</div>
-            <div class="text-sub text-[11px]">Issued by Competent Fire Authority. Valid through relevant academic session.</div>
+            <div class="text-sub text-[11px]">Issued by Competent State Fire Authority. Active validity matched against registry gateway.</div>
           </div>
-          <div class="subtle-surface p-3 space-y-1">
+          <div class="subtle-surface p-3 rounded-[4px] border border-line space-y-1">
             <div class="font-bold text-main">2. Land Ownership Deed</div>
-            <div class="text-sub text-[11px]">Registered sale deed or government land lease. Minimum contiguous land area.</div>
+            <div class="text-sub text-[11px]">Registered sale deed / lease audited against DigiLocker CTS cards &amp; ELA overlay forensics.</div>
           </div>
-          <div class="subtle-surface p-3 space-y-1">
+          <div class="subtle-surface p-3 rounded-[4px] border border-line space-y-1">
             <div class="font-bold text-main">3. University Affiliation Letter</div>
-            <div class="text-sub text-[11px]">Issued by affiliating state/central university for approved course branches.</div>
+            <div class="text-sub text-[11px]">Annual affiliation order reconciled against claimed institutional course &amp; intake count.</div>
           </div>
-          <div class="subtle-surface p-3 space-y-1">
+          <div class="subtle-surface p-3 rounded-[4px] border border-line space-y-1">
             <div class="font-bold text-main">4. Faculty Roster &amp; PAN List</div>
-            <div class="text-sub text-[11px]">Authenticated roster with unique PANs meeting 1:20 faculty-to-student ratio.</div>
+            <div class="text-sub text-[11px]">Verified 1:20 faculty-student ratio with duplicate PAN cross-institution collision screening.</div>
           </div>
-          <div class="subtle-surface p-3 space-y-1">
+          <div class="subtle-surface p-3 rounded-[4px] border border-line space-y-1">
             <div class="font-bold text-main">5. Approved Building Plan</div>
-            <div class="text-sub text-[11px]">Sanctioned by Municipal Corporation / Town Planning Authority with built-up area.</div>
+            <div class="text-sub text-[11px]">Municipal sanctioned layout audited alongside lab terminal counts &amp; barrier-free ramp norms.</div>
           </div>
-          <div class="subtle-surface p-3 space-y-1">
-            <div class="font-bold text-main">6. Fee Payment Receipt</div>
-            <div class="text-sub text-[11px]">Proof of statutory regulatory fee payment deposited into the AICTE treasury.</div>
+          <div class="subtle-surface p-3 rounded-[4px] border border-line space-y-1">
+            <div class="font-bold text-main">6. Fee Payment Receipt (TER)</div>
+            <div class="text-sub text-[11px]">Regulatory TER fee transaction UTR validated against treasury reconciliation logs.</div>
           </div>
         </div>
       </div>
 
-      <!-- Statutory Framework & Documentation Note -->
-      <div id="statutory-framework" class="subtle-surface p-5 rounded-[6px] border border-line flex flex-col md:flex-row items-center justify-between gap-4">
-        <div>
-          <h3 class="text-sm font-bold text-main">Ready to Begin Regulatory Scrutiny?</h3>
-          <p class="text-xs text-sub mt-0.5">Sign in using an authorized officer account or institution credentials to access active application dossiers.</p>
+      <!-- Architecture & Stack Note -->
+      <div id="statutory-framework" class="subtle-surface p-5 rounded-[4px] border border-line flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
+        <div class="space-y-1">
+          <div class="font-mono text-[11px] font-bold text-sky-600">SIH SLIDE 03 STACK · CLIENT SANDBOX READY</div>
+          <h3 class="font-display text-sm font-bold text-main">Target Architecture: React/Vite · Python 3.12/FastAPI/SQLite · Tesseract/OpenCV/OpenSSL · Gemini/ChromaDB</h3>
+          <p class="text-xs text-sub">Static deployment runs full client-side PDF binary forensics, SHA-256 chain notarization, and officer scrutiny workflows offline in your browser.</p>
         </div>
         <button onclick="openAuthModal()" class="btn-primary py-2 px-5 text-xs shrink-0">
           Sign In / Officer Access
@@ -1374,17 +1378,17 @@ html, body { overflow-x: clip; }
         </div>
 
         <!-- Toolbar: 3 Clean Rectangular Buttons (Fixed Single Plus Typo) -->
-        <div class="flex items-center gap-2">
-          <button onclick="openUploadDossierModal()" class="btn-primary text-xs">
+        <div class="flex flex-wrap items-center gap-2">
+          <button onclick="openUploadDossierModal()" class="btn-primary text-xs whitespace-nowrap">
             <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
               <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" />
             </svg>
-            <span>+ Upload Dossier</span>
+            <span>Upload Dossier</span>
           </button>
-          <button onclick="loadEvaluatorDemoDataset()" id="loadDemoBtn" class="btn-secondary text-xs" title="Load synthetic test colleges for evaluation">
+          <button onclick="loadEvaluatorDemoDataset()" id="loadDemoBtn" class="btn-secondary text-xs whitespace-nowrap" title="Load synthetic test colleges for evaluation">
             <span>Load Demo Data</span>
           </button>
-          <button onclick="resetToEmptyQueue()" id="clearQueueBtn" class="btn-secondary text-xs text-sub" title="Clear active applications to test zero-state">
+          <button onclick="resetToEmptyQueue()" id="clearQueueBtn" class="btn-secondary text-xs text-sub whitespace-nowrap" title="Clear active applications to test zero-state">
             <span>Clear Queue</span>
           </button>
         </div>
@@ -1480,7 +1484,7 @@ html, body { overflow-x: clip; }
             <p class="text-xs text-sub max-w-md mx-auto">Upload an application dossier to initiate automated verification or load the evaluator test dataset for demonstration.</p>
           </div>
           <div class="flex flex-wrap items-center justify-center gap-3 pt-2">
-            <button onclick="openUploadDossierModal()" class="btn-primary text-xs">
+            <button onclick="openUploadDossierModal()" class="btn-primary text-xs whitespace-nowrap">
               <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" />
               </svg>

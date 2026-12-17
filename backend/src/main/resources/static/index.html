@@ -1,521 +1,1527 @@
-<!DOCTYPE html>
-<html lang="en">
+<!doctype html>
+<html lang="en" data-theme="dark">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <meta name="claude:viewport-fit-sides" content="cover">
-  <title>CipherCore Verify · Autonomous Regulatory Scrutiny &amp; Decision-Support Platform</title>
-  <meta name="description" content="AI-assisted decision-support platform for scrutiny of Extension of Approval (EoA) applications from technical institutions under Smart India Hackathon 2026.">
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' fill='none' stroke='%231B365D' stroke-width='2'%3E%3Cpath d='M16 3l11 6.5v13L16 29 5 22.5v-13z'/%3E%3Cpath d='M10.5 16.5l4 4 7-8'/%3E%3C/svg%3E" />
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@500;700&family=Public+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CipherCore Verify — PS SIH26261 · AI Document Authentication &amp; APH Compliance</title>
+  <meta name="description" content="Smart India Hackathon 2026 (PS SIH26261 · Team 199022): AI-Powered Application Validation, Document Authentication and Regulatory Compliance Verification software for AICTE EoA processing." />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23ff6a00'/%3E%3Cpath d='M16 5l9 5.2v10.4L16 26l-9-5.4V10.2z' fill='none' stroke='%23050505' stroke-width='2.2'/%3E%3Cpath d='M11.5 16.5l3 3 6-6.5' fill='none' stroke='%23050505' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E" />
+  <script>
+    (function() {
+      try {
+        var t = localStorage.getItem('cc-theme');
+        if (t === 'light' || t === 'dark') {
+          document.documentElement.setAttribute('data-theme', t);
+        } else {
+          document.documentElement.setAttribute('data-theme', 'dark');
+        }
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Oswald:wght@500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+
   <style>
-/* Hallmark · theme: modern-minimal | genre: modern-minimal | shape: app screen | copy: verbatim | redesign: polish */
-/* Hallmark · pre-emit critique: P5 H5 E5 S5 R5 V5 · strongest: P, statutory compliance verification */
-/* Hallmark · waive 48 · utility hex mappings · legacy utility color mappings mapped to AICTE tokens */
-/* Hallmark · waive 67 ·  badge indicators · statutory authority and legal checklist indicators */
-html, body { overflow-x: clip; }
+:root {
+  color-scheme: dark;
+  --font-display: 'Space Grotesk', system-ui, -apple-system, sans-serif;
+  --font-condensed: 'Oswald', 'Space Grotesk', sans-serif;
+  --font-body: 'Inter', system-ui, -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, Menlo, monospace;
 
-    
+  --bg-void: #000000;
+  --bg: #050505;
+  --bg-2: #0a0a0c;
+  --surface: rgba(18, 18, 21, 0.84);
+  --surface-glass: rgba(26, 26, 24, 0.72);
+  --surface-solid: #121215;
+  --fg: #f4eee2;
+  --muted: #a1a1aa;
+  --muted-2: #6b7280;
+  --line: rgba(255, 255, 255, 0.11);
+  --line-strong: rgba(255, 255, 255, 0.24);
+  --chip: rgba(255, 123, 0, 0.10);
 
-/* Layout concept: the six mandatory EoA documents are real 3D sheets in a fixed WebGL scene behind the page.
-   They fan out, line up under a scan beam, get one flagged, and collapse into a signed seal as the reader scrolls.
-   Two pinned stages (engines, workflow) drive the scene. Dark-first, light supported. */
-:root{
-  --bg:#111317; --bg-2:#171A20; --nav-bg:rgba(17,19,23,.86);
-  --surface:rgba(24,28,35,.82); --line:rgba(203,213,225,.14);
-  --fg:#EEF1F5; --muted:#9BA5B4;
-  --accent:#5B8FD9; --accent-text:#7BA7E8; --cta:#2D5A9E; --cta-ink:#FFFFFF;
-  --ok:#5EA87A; --warn:#D4A14C; --flag:#D66B6B; --violet:#8A99AD;
-  --chip:rgba(91,143,217,.12); --spot:rgba(91,143,217,.10);
-  --gl-add:1; --gl-dust:#7A8594;
-  --shadow:0 28px 60px -30px rgba(0,0,0,.75);
-  --modal-backdrop-bg: rgba(17, 19, 23, 0.85);
-  --btn-primary-bg: #2D5A9E;
-  --btn-primary-hover: #3B6FC0;
-  --btn-primary-text: #f8fafc;
-  --font-display:'Familjen Grotesk','Public Sans',system-ui,sans-serif;
-  --font-body:'Public Sans',system-ui,-apple-system,'Segoe UI',sans-serif;
-  --font-mono:'JetBrains Mono',ui-monospace,Menlo,monospace;
-  --nav-h:64px;
-  color-scheme:dark;
+  --accent: #ff7b00;
+  --accent-hi: #ffb000;
+  --accent-text: #ff9e44;
+  --cta: #ff6a00;
+  --cta-fg: #050505;
+  --crimson: #e53935;
+
+  --ok: #10b981;
+  --ok-bg: rgba(16, 185, 129, 0.12);
+  --warn: #ffb000;
+  --warn-bg: rgba(255, 176, 0, 0.12);
+  --flag: #e53935;
+  --flag-bg: rgba(229, 57, 53, 0.12);
+  --violet: #f2a65a;
+  --gl-dust: #ffb000;
+
+  --nav-bg: rgba(12, 12, 14, 0.78);
+  --modal-backdrop-bg: rgba(0, 0, 0, 0.84);
+  --btn-primary-bg: #ff6a00;
+  --btn-primary-hover: #ff7b00;
+  --btn-primary-text: #050505;
 }
-@media (prefers-color-scheme: light){
-  :root:not([data-theme="dark"]){
-    --bg:#F5F7FA; --bg-2:#EBF0F5; --nav-bg:rgba(245,247,250,.90);
-    --surface:rgba(255,255,255,.90); --line:rgba(15,23,42,.13);
-    --fg:#0F172A; --muted:#475569;
-    --accent:#1B365D; --accent-text:#1B365D; --cta:#1B365D; --cta-ink:#FFFFFF;
-    --ok:#166534; --warn:#92400E; --flag:#991B1B; --violet:#334155;
-    --chip:rgba(27,54,93,.08); --spot:rgba(27,54,93,.08);
-    --gl-add:0; --gl-dust:#7F90A5;
-    --shadow:0 20px 44px -26px rgba(15,23,42,.22);
-    --modal-backdrop-bg: rgba(15, 23, 42, 0.72);
-    --btn-primary-bg: #1B365D;
-    --btn-primary-hover: #132847;
-    --btn-primary-text: #f8fafc;
-    color-scheme:light;
+
+[data-theme="light"] {
+  color-scheme: light;
+  --bg-void: #ffffff;
+  --bg: #f8fafc;
+  --bg-2: #f1f5f9;
+  --surface: rgba(255, 255, 255, 0.94);
+  --surface-glass: rgba(255, 255, 255, 0.92);
+  --surface-solid: #ffffff;
+  --fg: #0f172a;
+  --muted: #475569;
+  --muted-2: #64748b;
+  --line: rgba(15, 23, 42, 0.12);
+  --line-strong: rgba(15, 23, 42, 0.25);
+  --chip: rgba(178, 58, 10, 0.08);
+
+  --accent: #c2410c;
+  --accent-hi: #d97706;
+  --accent-text: #b23a0a;
+  --cta: #b23a0a;
+  --cta-fg: #ffffff;
+  --crimson: #dc2626;
+
+  --ok: #047857;
+  --ok-bg: rgba(4, 120, 87, 0.10);
+  --warn: #b45309;
+  --warn-bg: rgba(180, 83, 9, 0.10);
+  --flag: #b91c1c;
+  --flag-bg: rgba(185, 28, 28, 0.10);
+  --violet: #9a3412;
+  --gl-dust: #b23a0a;
+
+  --nav-bg: rgba(255, 255, 255, 0.88);
+  --modal-backdrop-bg: rgba(15, 23, 42, 0.65);
+  --btn-primary-bg: #b23a0a;
+  --btn-primary-hover: #9a3412;
+  --btn-primary-text: #ffffff;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html {
+  background: var(--bg);
+  color: var(--fg);
+  scroll-behavior: smooth;
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.6;
+  background: var(--bg);
+  color: var(--fg);
+  overflow-x: clip;
+}
+
+::selection { background: rgba(255, 123, 0, 0.28); color: var(--fg); }
+
+:focus-visible {
+  outline: 2px solid var(--accent-hi);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+a { color: inherit; }
+
+#gl {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  pointer-events: none;
+}
+
+/* Signature Webathon Left Vertical Telemetry Rail */
+.edge-rail {
+  position: fixed;
+  left: 16px;
+  top: 50%;
+  transform: translateY(-50%) rotate(180deg);
+  writing-mode: vertical-rl;
+  z-index: 20;
+  pointer-events: none;
+  font-family: var(--font-mono);
+  font-size: 0.64rem;
+  font-weight: 500;
+  letter-spacing: 0.22em;
+  color: var(--muted-2);
+  text-transform: uppercase;
+  white-space: nowrap;
+  opacity: 0.72;
+}
+@media (max-width: 1279px) { .edge-rail { display: none; } }
+
+/* Floating Webathon-Style Centered Navigation Island */
+.nav-wrap {
+  position: fixed;
+  top: 14px;
+  left: 0;
+  right: 0;
+  z-index: 90;
+  padding: 0 16px;
+  pointer-events: none;
+}
+
+.nav-island {
+  pointer-events: auto;
+  max-width: 1120px;
+  margin: 0 auto;
+  min-height: 54px;
+  padding: 6px 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  border-radius: 999px;
+  background: var(--nav-bg);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid var(--line);
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.34);
+  overflow: visible !important;
+  white-space: nowrap;
+}
+
+[data-theme="light"] .nav-island {
+  box-shadow: 0 10px 30px rgba(15, 23, 42, 0.08);
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  text-decoration: none;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1rem;
+  letter-spacing: -0.02em;
+  flex-shrink: 0;
+}
+
+.brand-mark {
+  width: 28px;
+  height: 28px;
+  border-radius: 4px;
+  display: grid;
+  place-items: center;
+  background: linear-gradient(135deg, var(--cta), var(--accent-hi));
+  color: #050505;
+  flex-shrink: 0;
+}
+
+.brand b {
+  color: var(--accent-text);
+  font-weight: 600;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 2px 6px;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  margin-left: 2px;
+}
+
+.links {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.links a {
+  padding: 6px 12px;
+  border-radius: 999px;
+  font-size: 0.82rem;
+  font-weight: 500;
+  color: var(--muted);
+  text-decoration: none;
+  transition: color 0.16s ease, background-color 0.16s ease;
+}
+
+.links a:hover {
+  color: var(--fg);
+  background: rgba(255, 255, 255, 0.06);
+}
+
+[data-theme="light"] .links a:hover {
+  background: rgba(15, 23, 42, 0.05);
+}
+
+@media (max-width: 860px) { .links { display: none; } }
+
+/* Hardened Header Actions (preserves test_header_signout.js requirements) */
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+  overflow: visible !important; white-space: nowrap;
+}
+
+.user-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 3px 10px 3px 4px;
+  height: 32px;
+  border-radius: 4px;
+  border: 1px solid var(--line);
+  background: rgba(255, 255, 255, 0.04);
+  flex-shrink: 0;
+}
+
+.user-badge-avatar {
+  width: 22px;
+  height: 22px;
+  border-radius: 3px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 11px;
+  font-weight: 700;
+  background: var(--cta);
+  color: var(--cta-fg);
+}
+
+.user-badge-name {
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--fg);
+  line-height: 1.1;
+  max-width: 110px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.user-badge-role {
+  font-size: 9.5px;
+  font-family: var(--font-mono);
+  color: var(--muted);
+  line-height: 1.1;
+}
+
+@media (max-width: 1279px) { .user-badge-role { display: none !important; } }
+
+.btn-signout {
+  flex-shrink: 0 !important;
+  height: 32px;
+  padding: 0 11px;
+  border-radius: 4px;
+  border: 1px solid var(--flag);
+  background: transparent;
+  color: var(--flag);
+  font-size: 12px;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+}
+.btn-signout:hover { background: var(--flag-bg); }
+
+.theme-btn {
+  width: 34px;
+  height: 34px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: transparent;
+  color: var(--muted);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: color 0.16s ease, border-color 0.16s ease;
+}
+.theme-btn:hover { color: var(--fg); border-color: var(--line-strong); }
+.theme-btn svg { width: 15px; height: 15px; }
+
+/* Buttons (Phoenix Technical 4px Radius & Crisp Contrast) */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 20px;
+  border-radius: 4px;
+  font-family: var(--font-display);
+  font-size: 0.9rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  text-decoration: none;
+  border: 1px solid var(--line-strong);
+  background: var(--surface);
+  color: var(--fg);
+  cursor: pointer;
+  transition: transform 0.15s ease, border-color 0.15s ease, box-shadow 0.2s ease;
+}
+
+.btn:hover {
+  border-color: var(--accent);
+  transform: translateY(-1px);
+}
+
+.btn-primary-cta {
+  background: var(--cta);
+  color: var(--cta-fg);
+  border-color: var(--cta);
+  font-weight: 700;
+  box-shadow: 0 0 24px rgba(255, 106, 0, 0.24);
+}
+.btn-primary-cta:hover {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--cta-fg);
+}
+
+.btn-sm {
+  min-height: 34px;
+  padding: 0 14px;
+  font-size: 0.8rem;
+  border-radius: 999px;
+}
+
+.btn-nav-cta {
+  min-height: 34px;
+  padding: 0 16px;
+  border-radius: 999px;
+  background: var(--cta);
+  color: var(--cta-fg);
+  border: 0;
+  font-size: 0.82rem;
+  font-weight: 700;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.btn-nav-cta:hover { background: var(--accent); color: var(--cta-fg); }
+
+@media (max-width: 500px) {
+  .nav-island { padding: 6px 10px; gap: 8px; }
+  .brand b { display: none; }
+  .btn-nav-cta { padding: 0 12px; font-size: 0.76rem; }
+}
+
+/* Container & Sections */
+main { position: relative; z-index: 2; }
+.wrap { width: min(1160px, 100% - 48px); margin-inline: auto; }
+@media (max-width: 640px) { .wrap { width: min(1160px, 100% - 28px); } }
+
+.sec { position: relative; padding-block: clamp(72px, 9vw, 128px); }
+.sec-bordered { border-top: 1px solid var(--line); }
+
+.mono-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 10px;
+  border-radius: 4px;
+  border: 1px solid var(--line);
+  background: var(--surface-solid);
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--accent-text);
+}
+.mono-tag .dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--accent-hi);
+  box-shadow: 0 0 8px var(--accent-hi);
+}
+
+.sec-head { max-width: 780px; margin-bottom: clamp(32px, 4.5vw, 52px); position: relative; }
+.sec-kicker {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--accent-text);
+  margin: 0 0 10px;
+}
+
+.sec-head h2 {
+  font-family: var(--font-condensed);
+  font-size: clamp(2.1rem, 4.6vw, 3.6rem);
+  font-weight: 600;
+  line-height: 1.03;
+  letter-spacing: 0.01em;
+  text-transform: uppercase;
+  margin: 0;
+  color: var(--fg);
+}
+
+.sec-head p {
+  margin: 14px 0 0;
+  color: var(--muted);
+  font-size: 1rem;
+  max-width: 62ch;
+}
+
+/* Soft Webathon Radial Glow Blob */
+.glow-blob {
+  position: absolute;
+  width: 560px;
+  height: 320px;
+  top: -80px;
+  left: -120px;
+  background: radial-gradient(circle, rgba(255, 106, 0, 0.14) 0%, rgba(229, 57, 53, 0.06) 45%, transparent 72%);
+  filter: blur(70px);
+  pointer-events: none;
+  z-index: -1;
+}
+[data-theme="light"] .glow-blob { opacity: 0.32; }
+
+/* Phoenix 100vh Full-Bleed Interactive Hero */
+.hero {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding-top: clamp(92px, 13vh, 144px);
+  padding-bottom: 28px;
+  background: radial-gradient(circle at 72% 42%, rgba(255, 106, 0, 0.09) 0%, transparent 55%);
+}
+@media (max-width: 859px) {
+  .hero { background: radial-gradient(circle at 50% 35%, rgba(5, 5, 5, 0.72) 0%, rgba(5, 5, 5, 0.35) 75%); }
+  [data-theme="light"] .hero { background: radial-gradient(circle at 50% 35%, rgba(248, 250, 252, 0.85) 0%, rgba(248, 250, 252, 0.55) 75%); }
+}
+
+.hero-main { max-width: 690px; position: relative; z-index: 3; }
+
+.hero h1 {
+  margin: 18px 0 0;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(2.55rem, 6vw, 4.75rem);
+  line-height: 1.01;
+  letter-spacing: -0.035em;
+  color: var(--fg);
+}
+
+.grad-amber {
+  background: linear-gradient(135deg, #ffb000 0%, #ff6a00 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+[data-theme="light"] .grad-amber {
+  background: linear-gradient(135deg, #d97706 0%, #b23a0a 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.hero-lede {
+  margin: 22px 0 0;
+  font-size: clamp(1rem, 1.4vw, 1.15rem);
+  line-height: 1.6;
+  color: var(--muted);
+  max-width: 56ch;
+}
+
+.hero-ctas {
+  margin-top: 28px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+}
+
+.hero-bottom {
+  position: relative;
+  z-index: 3;
+  margin-top: 40px;
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+}
+
+.pipeline-strip {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.pipeline-strip span { color: var(--fg); font-weight: 600; }
+.pipeline-strip i { font-style: normal; color: var(--accent); }
+
+.gl-controls {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.gl-btn {
+  padding: 5px 10px;
+  border-radius: 4px;
+  border: 1px solid var(--line);
+  background: var(--surface-solid);
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+.gl-btn:hover { color: var(--fg); border-color: var(--accent); }
+
+/* Phoenix 6-Metric Telemetry Strip */
+.telemetry-strip {
+  background: var(--bg-2);
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+
+.telemetry-grid {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+}
+
+.telemetry-cell {
+  padding: 22px 16px;
+  border-right: 1px solid var(--line);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.telemetry-cell:last-child { border-right: 0; }
+.telemetry-val {
+  font-family: var(--font-display);
+  font-size: 1.55rem;
+  font-weight: 700;
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums;
+  color: var(--fg);
+}
+.telemetry-val.amber { color: var(--accent-hi); }
+.telemetry-val.ok { color: var(--ok); }
+.telemetry-lbl {
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+@media (max-width: 1024px) {
+  .telemetry-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .telemetry-cell:nth-child(3) { border-right: 0; }
+  .telemetry-cell:nth-child(n+4) { border-top: 1px solid var(--line); }
+}
+@media (max-width: 560px) {
+  .telemetry-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .telemetry-cell:nth-child(odd) { border-right: 1px solid var(--line); }
+  .telemetry-cell:nth-child(even) { border-right: 0; }
+  .telemetry-cell:nth-child(n+3) { border-top: 1px solid var(--line); }
+}
+
+/* Webathon Glass Cards + Accent Top Border */
+.glass-card {
+  position: relative;
+  background: var(--surface-glass);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 24px;
+  transition: border-color 0.2s ease, transform 0.2s ease;
+}
+.glass-card:hover { border-color: var(--line-strong); }
+
+.glass-card.accent-top::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 16px;
+  right: 16px;
+  height: 2px;
+  background: linear-gradient(90deg, var(--crimson), var(--accent-hi), transparent);
+}
+
+.sharp-card {
+  background: var(--surface-solid);
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  padding: 20px;
+}
+
+/* Slide 2: Problem -> Solution Pairs + 6 USPs Bento */
+.ps-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+}
+@media (max-width: 920px) { .ps-grid { grid-template-columns: minmax(0, 1fr); } }
+
+.ps-prob {
+  padding-bottom: 14px;
+  margin-bottom: 14px;
+  border-bottom: 1px dashed var(--line);
+}
+.ps-badge {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 0.64rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  padding: 2px 7px;
+  border-radius: 3px;
+  margin-bottom: 8px;
+}
+.ps-badge.prob { background: var(--flag-bg); color: var(--flag); }
+.ps-badge.sol { background: var(--ok-bg); color: var(--ok); }
+
+.ps-card h3 {
+  margin: 0 0 6px;
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: var(--fg);
+}
+.ps-card p { margin: 0; font-size: 0.9rem; color: var(--muted); line-height: 1.55; }
+
+.usp-grid {
+  margin-top: 24px;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+@media (max-width: 900px) { .usp-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 560px) { .usp-grid { grid-template-columns: minmax(0, 1fr); } }
+
+.usp-item {
+  background: var(--surface-solid);
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  padding: 16px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.usp-num {
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  color: var(--accent-text);
+  letter-spacing: 0.12em;
+}
+.usp-item strong {
+  font-family: var(--font-display);
+  font-size: 0.96rem;
+  color: var(--fg);
+}
+.usp-item span { font-size: 0.84rem; color: var(--muted); line-height: 1.45; }
+
+/* Slide 2: Webathon-Inspired Curved Spine Methodology Timeline + Pin Stage */
+.proc {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.75fr);
+  gap: clamp(24px, 5vw, 56px);
+  align-items: start;
+}
+
+.steps-spine {
+  position: relative;
+  display: grid;
+  gap: 18px;
+  padding-left: 34px;
+}
+
+.steps-spine::before {
+  content: "";
+  position: absolute;
+  left: 11px;
+  top: 12px;
+  bottom: 12px;
+  width: 2px;
+  background: linear-gradient(180deg, var(--accent-hi) 0%, var(--crimson) 55%, var(--ok) 100%);
+  opacity: 0.5;
+}
+
+.step {
+  position: relative;
+  transition: transform 0.3s ease, opacity 0.3s ease;
+}
+
+.step-node {
+  position: absolute;
+  left: -30px;
+  top: 24px;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--bg);
+  border: 2px solid var(--muted-2);
+  transition: border-color 0.25s ease, box-shadow 0.25s ease, background-color 0.25s ease;
+}
+
+.step.on .step-node {
+  background: var(--accent-hi);
+  border-color: var(--fg);
+  box-shadow: 0 0 14px var(--accent);
+}
+
+.step .card {
+  background: linear-gradient(145deg, rgba(24, 24, 27, 0.92), rgba(14, 14, 16, 0.96));
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 22px 24px;
+  transition: border-color 0.25s ease, transform 0.25s ease;
+}
+
+[data-theme="light"] .step .card {
+  background: var(--surface-solid);
+}
+
+.step.on .card {
+  border-color: var(--accent);
+  box-shadow: 0 12px 32px rgba(255, 106, 0, 0.08);
+}
+
+.step .note {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--accent-text);
+  margin-bottom: 6px;
+}
+
+.step h3 {
+  margin: 0 0 8px;
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--fg);
+}
+
+.step p { margin: 0; color: var(--muted); font-size: 0.93rem; }
+
+.step-arrow {
+  display: inline-block;
+  margin-top: 10px;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--fg);
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  padding: 4px 10px;
+}
+[data-theme="light"] .step-arrow { background: var(--bg-2); }
+
+.stage {
+  position: sticky;
+  top: 22vh;
+  padding: 28px;
+  background: var(--surface-solid);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+}
+.stage .big {
+  font-family: var(--font-display);
+  font-size: clamp(4.2rem, 8vw, 6.2rem);
+  font-weight: 700;
+  line-height: 0.9;
+  color: var(--fg);
+  font-variant-numeric: tabular-nums;
+}
+.stage .big.pop { animation: numPop 0.3s ease; }
+@keyframes numPop { from { opacity: 0.4; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+
+.stage .lab {
+  margin-top: 12px;
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--accent-text);
+}
+
+.segs { display: flex; gap: 6px; margin-top: 16px; }
+.seg { height: 4px; flex: 1; border-radius: 2px; background: var(--line); transition: background 0.25s ease; }
+.seg.full { background: var(--accent); }
+
+@media (max-width: 900px) {
+  .proc { grid-template-columns: minmax(0, 1fr); }
+  .stage { display: none; }
+}
+
+/* Slide 3: 7-Stage Process Flow & Technical Stack & Phase 3 Track */
+.flow-7 {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 8px;
+}
+@media (max-width: 1080px) { .flow-7 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 560px) { .flow-7 { grid-template-columns: minmax(0, 1fr); } }
+
+.flow-node {
+  background: var(--surface-solid);
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  padding: 14px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.flow-node.active-flow { border-color: var(--accent); }
+.flow-idx {
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  color: var(--accent-text);
+  letter-spacing: 0.1em;
+}
+.flow-node h4 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--fg);
+}
+.flow-node ul {
+  margin: 0;
+  padding-left: 14px;
+  font-size: 0.76rem;
+  color: var(--muted);
+  line-height: 1.45;
+}
+
+.stack-grid {
+  margin-top: 24px;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+}
+@media (max-width: 980px) { .stack-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 540px) { .stack-grid { grid-template-columns: minmax(0, 1fr); } }
+
+.stack-box {
+  background: var(--surface-solid);
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  padding: 18px;
+}
+.stack-box h4 {
+  margin: 0 0 10px;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--accent-text);
+}
+.stack-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.stack-chips span {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  padding: 3px 8px;
+  border-radius: 4px;
+  border: 1px solid var(--line);
+  color: var(--fg);
+  background: rgba(255, 255, 255, 0.03);
+}
+[data-theme="light"] .stack-chips span { background: var(--bg-2); }
+
+/* 4-Phase Current Progress Strip */
+.phase-track {
+  margin-top: 24px;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+}
+@media (max-width: 820px) { .phase-track { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 480px) { .phase-track { grid-template-columns: minmax(0, 1fr); } }
+
+.phase-card {
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  padding: 16px;
+  background: var(--surface-solid);
+}
+.phase-card.done { border-color: rgba(16, 185, 129, 0.4); }
+.phase-card.current {
+  border-color: var(--accent);
+  box-shadow: 0 0 24px rgba(255, 106, 0, 0.12);
+}
+.phase-status {
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  margin-bottom: 6px;
+  display: inline-block;
+}
+.phase-card.done .phase-status { color: var(--ok); }
+.phase-card.current .phase-status { color: var(--accent-hi); font-weight: 700; }
+.phase-card.next .phase-status { color: var(--muted-2); }
+.phase-card h4 { margin: 0 0 4px; font-family: var(--font-display); font-size: 0.98rem; color: var(--fg); }
+.phase-card p { margin: 0; font-size: 0.82rem; color: var(--muted); }
+
+/* APH 6 Documents Section */
+.docs {
+  display: grid;
+  grid-template-columns: minmax(0, 6fr) minmax(0, 6fr);
+  gap: clamp(24px, 5vw, 60px);
+  align-items: start;
+}
+@media (max-width: 900px) { .docs { grid-template-columns: minmax(0, 1fr); } }
+
+.dlist {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 10px;
+}
+
+.dlist li {
+  display: grid;
+  grid-template-columns: 36px 1fr;
+  gap: 14px;
+  padding: 16px 18px;
+  background: var(--surface-solid);
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  cursor: pointer;
+  transition: border-color 0.2s ease, transform 0.2s ease;
+}
+
+.dlist li:hover, .dlist li:focus-visible {
+  border-color: var(--accent);
+  transform: translateX(4px);
+}
+
+.dlist .n {
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--accent-text);
+  padding-top: 2px;
+}
+.dlist strong { display: block; font-family: var(--font-display); font-size: 1rem; color: var(--fg); margin-bottom: 4px; }
+.dlist span { display: block; font-size: 0.86rem; color: var(--muted); line-height: 1.5; }
+
+.doc-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 8px;
+}
+.doc-tags span {
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  padding: 2px 7px;
+  border-radius: 3px;
+  border: 1px solid var(--line);
+  color: var(--muted);
+}
+
+/* Phoenix Dark Ledger & Application Preview */
+.ledger-shell {
+  background: var(--surface-solid);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+.ledger-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 18px;
+  border-bottom: 1px solid var(--line);
+  background: var(--bg-2);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+}
+
+.chain-ok {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--ok);
+  font-weight: 600;
+  padding: 3px 9px;
+  border: 1px solid rgba(16, 185, 129, 0.35);
+  border-radius: 4px;
+  background: var(--ok-bg);
+}
+
+.ledger-body { padding: 20px; }
+
+.tiles {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+}
+@media (max-width: 680px) { .tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+.tile {
+  padding: 14px 16px;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  background: rgba(255, 255, 255, 0.02);
+}
+.tile b {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 1.8rem;
+  font-weight: 700;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+.tile span { display: block; margin-top: 6px; font-family: var(--font-mono); font-size: 0.7rem; text-transform: uppercase; color: var(--muted); }
+.tile.ok b { color: var(--ok); }
+.tile.warn b { color: var(--warn); }
+.tile.flag b { color: var(--flag); }
+
+.tabs-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 18px 0 12px;
+}
+
+.tabs { display: flex; flex-wrap: wrap; gap: 6px; }
+.tab {
+  min-height: 34px;
+  padding: 0 14px;
+  border-radius: 4px;
+  border: 1px solid var(--line);
+  background: transparent;
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+.tab:hover { color: var(--fg); border-color: var(--line-strong); }
+.tab[aria-pressed="true"] {
+  background: var(--chip);
+  color: var(--accent-hi);
+  border-color: var(--accent);
+}
+
+.tbl-wrap { overflow-x: auto; }
+table.data-tbl { width: 100%; border-collapse: collapse; min-width: 580px; font-size: 0.9rem; }
+table.data-tbl th {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted);
+  text-align: left;
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--line);
+}
+table.data-tbl td {
+  padding: 13px 12px;
+  border-bottom: 1px solid var(--line);
+  font-variant-numeric: tabular-nums;
+}
+table.data-tbl tr:last-child td { border-bottom: 0; }
+
+.status-dot {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  font-weight: 600;
+}
+.status-dot::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+}
+.status-dot.ok { color: var(--ok); }
+.status-dot.ok::before { background: var(--ok); }
+.status-dot.warn { color: var(--warn); }
+.status-dot.warn::before { background: var(--warn); }
+.status-dot.flag { color: var(--flag); }
+.status-dot.flag::before { background: var(--flag); }
+
+/* Slide 4 & 5: Risk -> Mitigation & Benefits */
+.risk-list { display: grid; gap: 10px; }
+.risk-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  gap: 14px;
+  align-items: center;
+  padding: 16px 18px;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  background: var(--surface-solid);
+}
+.risk-arrow { font-family: var(--font-mono); color: var(--accent-hi); font-weight: 700; }
+@media (max-width: 720px) {
+  .risk-row { grid-template-columns: minmax(0, 1fr); gap: 8px; }
+  .risk-arrow { display: none; }
+}
+
+.benefits-grid {
+  margin-top: 24px;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+@media (max-width: 860px) { .benefits-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 540px) { .benefits-grid { grid-template-columns: minmax(0, 1fr); } }
+
+/* Slide 6: Comparison Matrix + Citations */
+.cmp-yes { color: var(--ok); font-weight: 700; font-family: var(--font-mono); }
+.cmp-no { color: var(--flag); font-weight: 700; font-family: var(--font-mono); opacity: 0.75; }
+.cmp-our { background: rgba(255, 123, 0, 0.06); font-weight: 600; color: var(--fg); }
+
+.cite-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 10px;
+}
+.cite-item {
+  display: grid;
+  grid-template-columns: 36px 1fr;
+  gap: 12px;
+  padding: 14px 16px;
+  background: var(--surface-solid);
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  font-size: 0.88rem;
+}
+.cite-num { font-family: var(--font-mono); font-size: 0.75rem; color: var(--accent-text); font-weight: 700; }
+.cite-item a { color: var(--accent-text); text-decoration: none; font-family: var(--font-mono); font-size: 0.75rem; }
+.cite-item a:hover { text-decoration: underline; }
+
+/* Reveal Animation & Reduced Motion */
+.js .rv {
+  opacity: 0.5;
+  transform: translateY(18px);
+  transition: opacity 0.65s cubic-bezier(.2,.7,.2,1), transform 0.65s cubic-bezier(.2,.7,.2,1);
+}
+.js .rv.in { opacity: 1; transform: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  .js .rv { opacity: 1; transform: none; }
+}
+
+/* Footer */
+footer {
+  position: relative;
+  z-index: 2;
+  background: var(--bg-2);
+  border-top: 1px solid var(--line);
+  padding-block: 44px 52px;
+}
+.foot {
+  display: grid;
+  grid-template-columns: minmax(0, 6fr) minmax(0, 3fr) minmax(0, 3fr);
+  gap: 32px;
+}
+@media (max-width: 760px) {
+  .foot { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .foot > :first-child { grid-column: 1 / -1; }
+}
+.foot p { margin: 12px 0 0; color: var(--muted); font-size: 0.85rem; max-width: 58ch; }
+.foot h4 {
+  margin: 0 0 12px;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--accent-text);
+}
+.foot ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 8px; }
+.foot li a { text-decoration: none; font-size: 0.9rem; color: var(--muted); }
+.foot li a:hover { color: var(--fg); }
+
+/* =========================================================================
+   MODAL STYLES & UTILITIES FOR EVIDENCE MODALS
+   ========================================================================= */
+.modal-backdrop:not(.active):not([style*="display: flex"]):not([style*="display:flex"]),
+#cvEvidenceModal:not(.active):not([style*="display: flex"]):not([style*="display:flex"]),
+#cvInspectionModal:not(.active):not([style*="display: flex"]):not([style*="display:flex"]),
+#forensicDiffModal:not(.active):not([style*="display: flex"]):not([style*="display:flex"]),
+#reportModal:not(.active):not([style*="display: flex"]):not([style*="display:flex"]),
+#aicteScrutinyReportModal:not(.active):not([style*="display: flex"]):not([style*="display:flex"]) {
+  display: none !important;
+  visibility: hidden !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
+}
+
+.modal-backdrop.active,
+.modal-backdrop[style*="display: flex"],
+.modal-backdrop[style*="display:flex"],
+#cvEvidenceModal.active,
+#cvEvidenceModal[style*="display: flex"],
+#cvEvidenceModal[style*="display:flex"],
+#forensicDiffModal.active,
+#forensicDiffModal[style*="display: flex"],
+#forensicDiffModal[style*="display:flex"] {
+  position: fixed !important;
+  inset: 0 !important;
+  width: 100% !important;
+  height: 100vh !important;
+  z-index: 999999 !important;
+  background-color: var(--modal-backdrop-bg) !important;
+  backdrop-filter: blur(8px) !important;
+  -webkit-backdrop-filter: blur(8px) !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  padding: 1rem !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+  pointer-events: auto !important;
+}
+
+.modal-container {
+  background: var(--surface-solid);
+  color: var(--fg);
+  border: 1px solid var(--line-strong);
+  border-radius: 6px;
+  font-family: var(--font-body);
+  width: 95%;
+  max-width: 1060px;
+  max-height: 90vh;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  box-shadow: 0 24px 50px -12px rgba(0, 0, 0, 0.72);
+}
+#launchVideoModal .modal-container { max-width: 960px; }
+@media (max-width: 767px) {
+  .modal-backdrop.active, #cvEvidenceModal.active, #forensicDiffModal.active, #launchVideoModal.active {
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+    padding: 8px !important;
   }
+  .modal-container { padding: 14px; max-height: 94vh; gap: 10px; }
 }
-:root[data-theme="light"]{
-  --bg:#F5F7FA; --bg-2:#EBF0F5; --nav-bg:rgba(245,247,250,.90);
-  --surface:rgba(255,255,255,.90); --line:rgba(15,23,42,.13);
-  --fg:#0F172A; --muted:#475569;
-  --accent:#1B365D; --accent-text:#1B365D; --cta:#1B365D; --cta-ink:#FFFFFF;
-  --ok:#166534; --warn:#92400E; --flag:#991B1B; --violet:#334155;
-  --chip:rgba(27,54,93,.08); --spot:rgba(27,54,93,.08);
-  --gl-add:0; --gl-dust:#7F90A5;
-  --shadow:0 20px 44px -26px rgba(15,23,42,.22);
-  --modal-backdrop-bg: rgba(15, 23, 42, 0.72);
-  --btn-primary-bg: #1B365D;
-  --btn-primary-hover: #132847;
-  --btn-primary-text: #f8fafc;
-  color-scheme:light;
+.modal-backdrop .hidden { display: none !important; }
+.modal-backdrop .flex { display: flex; }
+.modal-backdrop .inline-flex { display: inline-flex; }
+.modal-backdrop .flex-col { flex-direction: column; }
+.modal-backdrop .flex-wrap { flex-wrap: wrap; }
+.modal-backdrop .flex-1 { flex: 1 1 0%; min-height: 0; }
+.modal-backdrop .shrink-0 { flex-shrink: 0; }
+.modal-backdrop .items-center { align-items: center; }
+.modal-backdrop .items-start { align-items: flex-start; }
+.modal-backdrop .justify-between { justify-content: space-between; }
+.modal-backdrop .justify-center { justify-content: center; }
+.modal-backdrop .grid { display: grid; }
+.modal-backdrop .grid-cols-1 { grid-template-columns: minmax(0, 1fr); }
+@media (min-width: 640px) { .modal-backdrop .sm\:grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 768px) { .modal-backdrop .md\:grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 1024px) {
+  .modal-backdrop .lg\:grid-cols-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .modal-backdrop .lg\:grid-cols-12 { grid-template-columns: repeat(12, minmax(0, 1fr)); }
+  .modal-backdrop .lg\:col-span-8 { grid-column: span 8 / span 8; }
+  .modal-backdrop .lg\:col-span-4 { grid-column: span 4 / span 4; }
 }
-:root[data-theme="dark"]{
-  --bg:#111317; --bg-2:#171A20; --nav-bg:rgba(17,19,23,.86);
-  --surface:rgba(24,28,35,.82); --line:rgba(203,213,225,.14);
-  --fg:#EEF1F5; --muted:#9BA5B4;
-  --accent:#5B8FD9; --accent-text:#7BA7E8; --cta:#2D5A9E; --cta-ink:#FFFFFF;
-  --ok:#5EA87A; --warn:#D4A14C; --flag:#D66B6B; --violet:#8A99AD;
-  --chip:rgba(91,143,217,.12); --spot:rgba(91,143,217,.10);
-  --gl-add:1; --gl-dust:#7A8594;
-  --shadow:0 28px 60px -30px rgba(0,0,0,.75);
-  --modal-backdrop-bg: rgba(17, 19, 23, 0.85);
-  --btn-primary-bg: #2D5A9E;
-  --btn-primary-hover: #3B6FC0;
-  --btn-primary-text: #f8fafc;
-  color-scheme:dark;
+.modal-backdrop .gap-1\.5 { gap: 6px; }
+.modal-backdrop .gap-2 { gap: 8px; }
+.modal-backdrop .gap-3 { gap: 12px; }
+.modal-backdrop .gap-4 { gap: 16px; }
+.modal-backdrop .space-y-1 > * + * { margin-top: 4px; }
+.modal-backdrop .space-y-1\.5 > * + * { margin-top: 6px; }
+.modal-backdrop .space-y-2 > * + * { margin-top: 8px; }
+.modal-backdrop .space-y-2\.5 > * + * { margin-top: 10px; }
+.modal-backdrop .space-y-3 > * + * { margin-top: 12px; }
+.modal-backdrop .space-y-4 > * + * { margin-top: 16px; }
+.modal-backdrop .p-2 { padding: 8px; }
+.modal-backdrop .p-2\.5 { padding: 10px; }
+.modal-backdrop .p-3 { padding: 12px; }
+.modal-backdrop .p-3\.5 { padding: 14px; }
+.modal-backdrop .pb-1\.5 { padding-bottom: 6px; }
+.modal-backdrop .pb-2 { padding-bottom: 8px; }
+.modal-backdrop .pb-3 { padding-bottom: 12px; }
+.modal-backdrop .pt-1 { padding-top: 4px; }
+.modal-backdrop .pt-2 { padding-top: 8px; }
+.modal-backdrop .px-1\.5 { padding-left: 6px; padding-right: 6px; }
+.modal-backdrop .px-2 { padding-left: 8px; padding-right: 8px; }
+.modal-backdrop .px-2\.5 { padding-left: 10px; padding-right: 10px; }
+.modal-backdrop .px-3 { padding-left: 12px; padding-right: 12px; }
+.modal-backdrop .py-0\.5 { padding-top: 2px; padding-bottom: 2px; }
+.modal-backdrop .py-1 { padding-top: 4px; padding-bottom: 4px; }
+.modal-backdrop .py-2 { padding-top: 8px; padding-bottom: 8px; }
+.modal-backdrop .py-2\.5 { padding-top: 10px; padding-bottom: 10px; }
+.modal-backdrop .w-full { width: 100%; }
+.modal-backdrop .h-auto { height: auto; }
+.modal-backdrop .block { display: block; }
+.modal-backdrop .inline-block { display: inline-block; }
+.modal-backdrop .relative { position: relative; }
+.modal-backdrop .absolute { position: absolute; }
+.modal-backdrop .top-2\.5 { top: 10px; }
+.modal-backdrop .left-2\.5 { left: 10px; }
+.modal-backdrop .right-2\.5 { right: 10px; }
+.modal-backdrop .rounded { border-radius: 4px; }
+.modal-backdrop .rounded-md { border-radius: 6px; }
+.modal-backdrop .border { border: 1px solid var(--line); }
+.modal-backdrop .border-2 { border: 2px solid var(--line); }
+.modal-backdrop .border-b { border-bottom: 1px solid var(--line); }
+.modal-backdrop .border-t { border-top: 1px solid var(--line); }
+.modal-backdrop .overflow-hidden { overflow: hidden; }
+.modal-backdrop .overflow-y-auto { overflow-y: auto; }
+.modal-backdrop .font-mono { font-family: var(--font-mono); }
+.modal-backdrop .font-bold { font-weight: 700; }
+.modal-backdrop .font-semibold { font-weight: 600; }
+.modal-backdrop .text-xs { font-size: 12px; line-height: 1.45; }
+.modal-backdrop .text-sm { font-size: 14px; line-height: 1.4; }
+.modal-backdrop .text-\[10px\] { font-size: 10px; line-height: 1.35; }
+.modal-backdrop .text-\[11px\] { font-size: 11px; line-height: 1.4; }
+.modal-backdrop .text-main { color: var(--fg); }
+.modal-backdrop .text-sub { color: var(--muted); }
+.modal-backdrop .break-all { word-break: break-all; }
+.modal-backdrop .badge-amber { background: rgba(255, 123, 0, 0.14); color: var(--accent-hi); border: 1px solid rgba(255, 123, 0, 0.4); }
+.modal-backdrop .badge-amber-solid, .modal-backdrop .bg-\[\#ff7b00\] { background-color: var(--cta); color: var(--cta-fg); }
+.modal-backdrop .bg-slate-950 { background-color: #050505; }
+.modal-backdrop .border-red-300, .modal-backdrop .border-red-500 { border-color: rgba(229, 57, 53, 0.55); }
+.modal-backdrop .border-emerald-300, .modal-backdrop .border-emerald-500 { border-color: rgba(16, 185, 129, 0.55); }
+.modal-backdrop .border-amber-300 { border-color: rgba(255, 176, 0, 0.55); }
+.modal-backdrop .bg-red-100, .modal-backdrop .bg-red-100\/70, .modal-backdrop .bg-red-100\/60, .modal-backdrop .bg-red-50\/20, .modal-backdrop .bg-red-50\/40 { background-color: rgba(229, 57, 53, 0.12); color: var(--fg); }
+.modal-backdrop .bg-emerald-100, .modal-backdrop .bg-emerald-100\/70, .modal-backdrop .bg-emerald-100\/60, .modal-backdrop .bg-emerald-50\/20, .modal-backdrop .bg-emerald-50\/40 { background-color: rgba(16, 185, 129, 0.12); color: var(--fg); }
+.modal-backdrop .bg-amber-100, .modal-backdrop .bg-amber-50\/60, .modal-backdrop .bg-amber-50\/70 { background-color: rgba(255, 176, 0, 0.12); color: var(--fg); }
+.modal-backdrop .bg-slate-100 { background-color: var(--bg-2) !important; color: var(--muted) !important; }
+.modal-backdrop .text-slate-700, .modal-backdrop .text-slate-500 { color: var(--muted) !important; }
+.modal-backdrop .text-red-600 { color: #f87171 !important; }
+.modal-backdrop .text-amber-700, .modal-backdrop .text-amber-800 { color: #fbbf24 !important; }
+.modal-backdrop .text-emerald-600, .modal-backdrop .text-emerald-700, .modal-backdrop .text-emerald-800 { color: #34d399 !important; }
+[data-theme="light"] .modal-backdrop .text-red-600 { color: #b91c1c !important; }
+[data-theme="light"] .modal-backdrop .text-amber-700, [data-theme="light"] .modal-backdrop .text-amber-800 { color: #b45309 !important; }
+[data-theme="light"] .modal-backdrop .text-emerald-600, [data-theme="light"] .modal-backdrop .text-emerald-700, [data-theme="light"] .modal-backdrop .text-emerald-800 { color: #047857 !important; }
+.modal-backdrop .w-4 { width: 16px; height: 16px; }
+.modal-backdrop .w-3\.5 { width: 14px; height: 14px; }
+.modal-backdrop .w-2\.5 { width: 10px; height: 10px; }
+.modal-backdrop .w-1\.5 { width: 6px; height: 6px; }
+.modal-backdrop button { border: 1px solid var(--line); cursor: pointer; font-family: inherit; }
+.modal-backdrop select { background: var(--bg-2); color: var(--fg); border: 1px solid var(--line); border-radius: 4px; padding: 4px 8px; }
+.modal-backdrop table { width: 100%; border-collapse: collapse; }
+.modal-backdrop th, .modal-backdrop td { padding: 8px 10px; border-bottom: 1px solid var(--line); text-align: left; }
+
+.card-surface { background: var(--surface-solid); }
+.subtle-surface { background: var(--bg-2); }
+
+.btn-close {
+  width: 28px;
+  height: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 4px;
+  border: 1px solid var(--line);
+  background: transparent;
+  color: var(--muted);
+  font-size: 18px;
+  cursor: pointer;
+  line-height: 1;
 }
+.btn-close:hover { background: var(--bg-2); color: var(--fg); }
 
-*,*::before,*::after{box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:calc(var(--nav-h) + env(safe-area-inset-top,0px) + 12px)}
-body{margin:0;background:var(--bg);color:var(--fg);font:400 1rem/1.6 var(--font-body);-webkit-font-smoothing:antialiased}
-body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:60;background:var(--bg)}
-a{color:inherit}
-img,svg{max-width:100%}
-:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:6px}
-.wrap{width:100%;max-width:1200px;margin-inline:auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
-#gl{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;display:block}
-main{position:relative;z-index:1;overflow-x:clip}
-
-.nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:50;background:var(--nav-bg);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
-button,a,select,input,[tabindex]{touch-action:manipulation}
-@media (max-width:767px){.nav{-webkit-backdrop-filter:none;backdrop-filter:none;background:var(--bg)}}
-.nav-in{height:60px;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:0 16px;overflow:visible !important;white-space:nowrap}
-.header-actions{display:flex;align-items:center;gap:8px;flex-shrink:0;margin-left:auto}
-.user-badge{height:32px;max-height:32px;padding:3px 8px;border:1px solid var(--line);background-color:var(--surface);border-radius:4px;gap:6px;display:inline-flex;align-items:center;flex-shrink:0}
-.user-badge-avatar{width:22px;height:22px;border-radius:3px;background-color:var(--accent);color:var(--cta-ink);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:11px;flex-shrink:0;line-height:1}
-.user-badge-text{display:flex;flex-direction:column;justify-content:center;text-align:left;line-height:1.1}
-.user-badge-name{font-size:12px;font-weight:600;line-height:1.1;color:var(--fg);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:120px}
-.user-badge-role{font-size:10px;font-weight:500;color:var(--muted);line-height:1.1;white-space:nowrap}
-@media (max-width:1279px){.user-badge-role{display:none !important}}@media (max-width:640px){.nav-in{padding:0 10px;gap:8px}.header-actions{gap:6px}.user-badge-name{max-width:80px}}@media (max-width:420px){.nav-in{padding:0 8px;gap:6px}.header-actions{gap:4px}.btn-signout span{display:none}.btn-signout{padding:4px 8px}.user-badge-name{max-width:60px}}
-.btn-signout{flex-shrink:0 !important;height:32px;padding:4px 10px;font-size:12px;font-weight:600;border-radius:4px;display:inline-flex;align-items:center;gap:5px;border:1px solid var(--line);background-color:transparent;color:var(--flag);cursor:pointer;white-space:nowrap;transition:background-color 150ms ease,color 150ms ease}
-.btn-signout:hover{background-color:var(--surface)}
-.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font:700 1.22rem var(--font-display);letter-spacing:-.02em}
-.brand svg{width:28px;height:28px;color:var(--accent-text);flex:none}
-.brand span b{font-weight:500;color:var(--muted)}
-.links{display:flex;gap:4px;margin-left:auto}
-.links a{padding:8px 12px;border-radius:8px;color:var(--muted);text-decoration:none;font-weight:500;font-size:.92rem}
-.links a:hover{color:var(--fg);background:var(--surface)}
-.theme-btn{display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;border-radius:8px;background:var(--surface);border:1px solid var(--line);color:var(--muted);cursor:pointer;transition:color .2s,border-color .2s}
-.theme-btn:hover{color:var(--fg);border-color:var(--accent)}
-.theme-btn svg{width:18px;height:18px}
-@media (max-width:860px){.links{display:none}.nav-in .theme-btn{margin-left:auto}.nav-in .btn{margin-left:0}}
-
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 22px;border-radius:10px;background:var(--cta);color:var(--cta-ink);font:600 .95rem var(--font-body);text-decoration:none;border:1px solid transparent;transition:transform .2s,box-shadow .2s,background .2s;cursor:pointer}
-.btn:hover{transform:translateY(-2px);box-shadow:0 12px 30px -12px var(--cta)}
-.btn.ghost{background:transparent;color:var(--fg);border-color:var(--line)}
-.btn.ghost:hover{background:var(--surface);box-shadow:none}
-.btn-sm{min-height:40px;padding:0 16px;font-size:.88rem}
-.btn svg{width:16px;height:16px}
-
-h1,h2,h3{margin:0;text-wrap:balance}
-h1{font:700 clamp(2.5rem,6vw,4.9rem)/1.02 var(--font-display);letter-spacing:-.035em;margin-block:.3em .34em}
-h1 em{font-style:normal;color:var(--accent-text)}
-h2{font:700 clamp(2rem,4.3vw,3.3rem)/1.06 var(--font-display);letter-spacing:-.03em}
-.eyebrow{margin:0;font:500 .74rem var(--font-mono);letter-spacing:normal;text-transform:none;color:var(--accent-text)}
-.lede{font-size:1.14rem;color:var(--muted);max-width:58ch;margin:0}
-.sec{padding-block:clamp(56px,9vw,120px)}
-.sec-head{display:grid;gap:14px;max-width:720px;margin-bottom:clamp(28px,4vw,48px)}
-.sec-head p{margin:0;color:var(--muted);font-size:1.06rem}
-.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);box-shadow:var(--shadow)}
-.note{font:500 .68rem var(--font-mono);letter-spacing:normal;text-transform:none;color:var(--muted)}
-.mono{font-family:var(--font-mono)}
-.pill{font:500 .68rem var(--font-mono);padding:3px 10px;border-radius:999px;border:1px solid currentColor;white-space:nowrap;letter-spacing:.02em}
-.pill.ok{color:var(--ok)}.pill.warn{color:var(--warn)}.pill.flag{color:var(--flag)}.pill.idle{color:var(--muted)}
-
-/* hero */
-.hero{padding-block:clamp(40px,7vw,92px) clamp(48px,8vw,108px)}
-.hero-copy{max-width:640px}
-.cta-row{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
-.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:26px}
-.chips span{font:500 .72rem var(--font-mono);padding:6px 12px;border-radius:8px;background:var(--chip);color:var(--accent-text)}
-.scan{margin-top:30px;padding:16px 20px 6px;max-width:500px;will-change:transform;transition:transform .25s ease}
-.scan h3{display:flex;justify-content:space-between;gap:12px;margin:0 0 8px;font:500 .68rem var(--font-mono);letter-spacing:.13em;text-transform: none;color:var(--muted)}
-.srow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;align-items:center;padding:11px 0;border-top:1px solid var(--line);font-size:.9rem}
-.srow small{grid-column:1;color:var(--muted);font:400 .74rem var(--font-mono)}
-.srow .pill{grid-row:1/3;grid-column:2}
-@keyframes rise{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
-.hero-copy>*{animation:rise .8s cubic-bezier(.2,.7,.2,1) backwards}
-.hero-copy>:nth-child(2){animation-delay:.08s}.hero-copy>:nth-child(3){animation-delay:.16s}
-.hero-copy>:nth-child(4){animation-delay:.24s}.hero-copy>:nth-child(5){animation-delay:.32s}.hero-copy>:nth-child(6){animation-delay:.4s}
-
-/* marquee */
-.marq{overflow:hidden;border-block:1px solid var(--line);background:var(--surface);padding-block:18px;-webkit-mask-image:linear-gradient(90deg,transparent,var(--fg) 8%,var(--fg) 92%,transparent);mask-image:linear-gradient(90deg,transparent,var(--fg) 8%,var(--fg) 92%,transparent)}
-.track{display:flex;gap:44px;width:max-content;padding-right:44px;align-items:center}
-.js .track{animation:slide 46s linear infinite}
-.marq:hover .track{animation-play-state:paused}
-.track span{display:inline-flex;align-items:center;gap:44px;font:500 .9rem var(--font-mono);letter-spacing:.04em;white-space:nowrap;color:var(--muted)}
-.track span::after{content:"";width:5px;height:5px;background:var(--accent);transform:rotate(45deg)}
-@keyframes slide{to{transform:translateX(-50%)}}
-
-/* pinned stages */
-.proc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:56px;align-items:start}
-.proc.rev .stage{order:-1}
-.steps{display:flex;flex-direction:column}
-.step{min-height:62vh;display:flex;align-items:center}
-.proc.compact .step{min-height:50vh}
-.step .card{padding:28px;display:grid;gap:12px;width:100%;transition:opacity .45s,transform .45s,border-color .3s}
-.step h3{font:700 1.65rem/1.1 var(--font-display);letter-spacing:-.02em}
-.step p{margin:0;color:var(--muted)}
-.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}
-.tags span{font:500 .72rem var(--font-mono);padding:4px 10px;border-radius:7px;border:1px solid var(--line);color:var(--fg)}
-.js .step .card{opacity:.5;transform:translateX(-10px)}
-.js .proc.rev .step .card{transform:translateX(10px)}
-.js .step.on .card{opacity:1;transform:none;border-color:var(--accent)}
-.stage{position:sticky;top:calc(var(--nav-h) + env(safe-area-inset-top,0px) + 32px);height:min(70vh,560px);display:flex;flex-direction:column;justify-content:flex-end;gap:16px}
-.big{font:700 clamp(5rem,11vw,9.5rem)/.82 var(--font-display);letter-spacing:-.05em;color:transparent;-webkit-text-stroke:1.5px var(--accent-text);font-variant-numeric:tabular-nums}
-@keyframes pop{from{opacity:.2;transform:translateY(14px)}to{opacity:1;transform:none}}
-.big.pop{animation:pop .5s cubic-bezier(.2,.7,.2,1)}
-.stage .lab{font:700 1.2rem var(--font-display)}
-.segs{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;max-width:420px}
-.seg{height:4px;border-radius:4px;background:var(--line);transition:background .4s}
-.seg.full{background:var(--accent)}
-@media (max-width:900px){
-  .proc{grid-template-columns:minmax(0,1fr);gap:0}
-  .stage{display:none}
-  .step,.proc.compact .step{min-height:auto;padding-block:10px}
-  .js .step .card,.js .proc.rev .step .card{opacity:1;transform:none}
+.btn-primary {
+  background: var(--btn-primary-bg);
+  color: var(--btn-primary-text);
+  font-weight: 600;
+  border-radius: 4px;
+  padding: 6px 14px;
+  border: none;
+  cursor: pointer;
 }
+.btn-primary:hover { background: var(--btn-primary-hover); }
 
-/* documents */
-.docs{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:48px;align-items:start}
-.dlist{margin:0;padding:0;list-style:none;display:grid;gap:10px}
-.dlist li{display:grid;grid-template-columns:44px minmax(0,1fr);gap:12px;align-items:start;padding:18px 20px;cursor:default;transition:border-color .25s,transform .25s}
-.dlist li:hover,.dlist li:focus-visible{border-color:var(--accent);transform:translateX(6px)}
-.js .dlist li.rv.in:hover,.js .dlist li.rv.in:focus-visible{transform:translateX(6px)}
-.dlist .n{font:500 .8rem var(--font-mono);color:var(--accent-text);padding-top:3px}
-.dlist strong{display:block;font:700 1.12rem var(--font-display);letter-spacing:-.01em}
-.dlist span{color:var(--muted);font-size:.93rem}
-@media (max-width:900px){.docs{grid-template-columns:minmax(0,1fr)}.dlist li:hover{transform:none}}
-
-/* product preview */
-.mock-wrap{perspective:1400px}
-.mock{overflow:hidden;transform:rotateX(var(--tx,0deg)) scale(var(--sc,1));transform-origin:50% 0;will-change:transform}
-.mock-bar{display:flex;align-items:center;gap:7px;padding:12px 16px;border-bottom:1px solid var(--line);font:500 .72rem var(--font-mono);color:var(--muted)}
-.mock-bar i{width:10px;height:10px;border-radius:50%;background:var(--line)}
-.mock-bar span{margin-left:10px}
-.mock-body{padding:18px}
-.tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
-.tile{padding:14px 16px;border:1px solid var(--line);border-radius:10px}
-.tile b{display:block;font:700 1.9rem/1 var(--font-display);font-variant-numeric:tabular-nums}
-.tile span{display:block;margin-top:6px;font-size:.78rem;color:var(--muted)}
-.tile.ok b{color:var(--ok)}.tile.warn b{color:var(--warn)}.tile.flag b{color:var(--flag)}
-.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 10px}
-.tab{min-height:38px;padding:0 14px;border-radius:8px;border:1px solid var(--line);background:transparent;color:var(--muted);font:500 .82rem var(--font-body);cursor:pointer}
-.tab:hover{color:var(--fg)}
-.tab[aria-pressed="true"]{background:var(--chip);color:var(--accent-text);border-color:var(--accent)}
-.tbl-wrap{overflow-x:auto}
-table{width:100%;border-collapse:collapse;min-width:520px;font-size:.9rem}
-th{font:500 .66rem var(--font-mono);letter-spacing:normal;text-transform:none;color:var(--muted);text-align:left;padding:10px 12px;border-bottom:1px solid var(--line)}
-td{padding:13px 12px;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}
-tr:last-child td{border-bottom:0}
-@media (max-width:700px){.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}}
-
-/* safeguard */
-.guard{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:48px;align-items:center}
-.guard h2{font-size:clamp(2.2rem,5vw,4.1rem)}
-.guard ul{margin:26px 0 0;padding:0;list-style:none;display:grid;gap:12px;max-width:560px}
-.guard li{display:flex;gap:14px;padding:16px 18px;color:var(--muted)}
-.guard li svg{width:22px;height:22px;flex:none;color:var(--ok);margin-top:2px}
-.guard li b{display:block;color:var(--fg);font-weight:600}
-@media (max-width:900px){.guard{grid-template-columns:minmax(0,1fr)}}
-
-/* cta + footer */
-.cta{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:48px;align-items:center}
-.cta h2{font-size:clamp(2.3rem,5.4vw,4.3rem)}
-.cta-row.l{margin-top:28px}
-.hash{padding:20px 22px;font:400 .76rem/1.7 var(--font-mono);color:var(--muted);overflow-wrap:anywhere}
-.hash b{color:var(--ok);font-weight:500}
-@media (max-width:900px){.cta{grid-template-columns:minmax(0,1fr)}}
-footer{position:relative;z-index:1;background:var(--bg-2);border-top:1px solid var(--line);padding-block:44px 52px}
-.foot{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,3fr) minmax(0,3fr);gap:32px}
-.foot p{margin:12px 0 0;color:var(--muted);font-size:.86rem;max-width:56ch}
-.foot h4{margin:0 0 12px;font:500 .7rem var(--font-mono);letter-spacing:.14em;text-transform: none;color:var(--muted)}
-.foot ul{margin:0;padding:0;list-style:none;display:grid;gap:8px}
-.foot li a{text-decoration:none;font-size:.94rem}
-.foot li a:hover{color:var(--accent-text)}
-@media (max-width:760px){.foot{grid-template-columns:repeat(2,minmax(0,1fr))}.foot>:first-child{grid-column:1/-1}}
-
-.js .rv{opacity:.6;transform:translateY(22px);transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1);transition-delay:var(--d,0s)}
-.js .rv.in{opacity:1;transform:none}
-@media (prefers-reduced-motion: reduce){
-  html{scroll-behavior:auto}
-  *,*::before,*::after{animation:none!important;transition:none!important}
-  .js .rv,.js .step .card{opacity:1;transform:none}
-  .mock{transform:none}
+.tag-neutral {
+  padding: 2px 6px;
+  border-radius: 3px;
+  font-size: 11px;
+  font-family: var(--font-mono);
+  background: var(--chip);
+  color: var(--accent-text);
+  border: 1px solid var(--line);
 }
   </style>
-
-  <style>
-    /* =========================================================================
-       MODAL STYLES FOR LANDING PAGE
-       ========================================================================= */
-    .modal-backdrop:not(.active):not([style*="display: flex"]):not([style*="display:flex"]),
-    #cvEvidenceModal:not(.active):not([style*="display: flex"]):not([style*="display:flex"]),
-    #cvInspectionModal:not(.active):not([style*="display: flex"]):not([style*="display:flex"]),
-    #forensicDiffModal:not(.active):not([style*="display: flex"]):not([style*="display:flex"]),
-    #reportModal:not(.active):not([style*="display: flex"]):not([style*="display:flex"]),
-    #aicteScrutinyReportModal:not(.active):not([style*="display: flex"]):not([style*="display:flex"]) {
-      display: none !important;
-      visibility: hidden !important;
-      opacity: 0 !important;
-      pointer-events: none !important;
-    }
-
-    .modal-backdrop.active,
-    .modal-backdrop[style*="display: flex"],
-    .modal-backdrop[style*="display:flex"],
-    #cvEvidenceModal.active,
-    #cvEvidenceModal[style*="display: flex"],
-    #cvEvidenceModal[style*="display:flex"],
-    #forensicDiffModal.active,
-    #forensicDiffModal[style*="display: flex"],
-    #forensicDiffModal[style*="display:flex"] {
-      position: fixed !important;
-      top: 0 !important;
-      left: 0 !important;
-      right: 0 !important;
-      bottom: 0 !important;
-      width: 100% !important;
-      height: 100vh !important;
-      z-index: 999999 !important;
-      background-color: var(--modal-backdrop-bg) !important;
-      backdrop-filter: blur(6px) !important;
-      -webkit-backdrop-filter: blur(6px) !important;
-      display: flex !important;
-      align-items: center !important;
-      justify-content: center !important;
-      padding: 1rem !important;
-      visibility: visible !important;
-      opacity: 1 !important;
-      pointer-events: auto !important;
-    }
-
-    .modal-container {
-      background: var(--bg-2, #0E1520);
-      color: var(--fg);
-      border: 1px solid var(--line);
-      border-radius: 6px;
-      font-family: var(--font-body);
-      width: 95%;
-      max-width: 1060px;
-      max-height: 90vh;
-      overflow-y: auto;
-      overscroll-behavior: contain;
-      -webkit-overflow-scrolling: touch;
-      padding: 20px;
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
-      box-shadow: 0 24px 50px -12px rgba(0, 0, 0, 0.55);
-    }
-    #launchVideoModal .modal-container { max-width: 960px; }
-    @media (max-width: 767px) {
-      .modal-backdrop.active, #cvEvidenceModal.active, #forensicDiffModal.active, #launchVideoModal.active {
-        backdrop-filter: none !important;
-        -webkit-backdrop-filter: none !important;
-        padding: 8px !important;
-      }
-      .modal-container { padding: 14px; max-height: 94vh; gap: 10px; }
-    }
-    .modal-backdrop .hidden { display: none !important; }
-    .modal-backdrop .flex { display: flex; }
-    .modal-backdrop .inline-flex { display: inline-flex; }
-    .modal-backdrop .flex-col { flex-direction: column; }
-    .modal-backdrop .flex-wrap { flex-wrap: wrap; }
-    .modal-backdrop .flex-1 { flex: 1 1 0%; min-height: 0; }
-    .modal-backdrop .shrink-0 { flex-shrink: 0; }
-    .modal-backdrop .items-center { align-items: center; }
-    .modal-backdrop .items-start { align-items: flex-start; }
-    .modal-backdrop .justify-between { justify-content: space-between; }
-    .modal-backdrop .justify-center { justify-content: center; }
-    .modal-backdrop .grid { display: grid; }
-    .modal-backdrop .grid-cols-1 { grid-template-columns: minmax(0, 1fr); }
-    @media (min-width: 640px) {
-      .modal-backdrop .sm\:grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    }
-    @media (min-width: 768px) {
-      .modal-backdrop .md\:grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    }
-    @media (min-width: 1024px) {
-      .modal-backdrop .lg\:grid-cols-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-      .modal-backdrop .lg\:grid-cols-12 { grid-template-columns: repeat(12, minmax(0, 1fr)); }
-      .modal-backdrop .lg\:col-span-8 { grid-column: span 8 / span 8; }
-      .modal-backdrop .lg\:col-span-4 { grid-column: span 4 / span 4; }
-    }
-    .modal-backdrop .gap-1\.5 { gap: 6px; }
-    .modal-backdrop .gap-2 { gap: 8px; }
-    .modal-backdrop .gap-3 { gap: 12px; }
-    .modal-backdrop .gap-4 { gap: 16px; }
-    .modal-backdrop .space-y-1 > * + * { margin-top: 4px; }
-    .modal-backdrop .space-y-1\.5 > * + * { margin-top: 6px; }
-    .modal-backdrop .space-y-2 > * + * { margin-top: 8px; }
-    .modal-backdrop .space-y-2\.5 > * + * { margin-top: 10px; }
-    .modal-backdrop .space-y-3 > * + * { margin-top: 12px; }
-    .modal-backdrop .space-y-4 > * + * { margin-top: 16px; }
-    .modal-backdrop .p-2 { padding: 8px; }
-    .modal-backdrop .p-2\.5 { padding: 10px; }
-    .modal-backdrop .p-3 { padding: 12px; }
-    .modal-backdrop .p-3\.5 { padding: 14px; }
-    .modal-backdrop .pb-1\.5 { padding-bottom: 6px; }
-    .modal-backdrop .pb-2 { padding-bottom: 8px; }
-    .modal-backdrop .pb-3 { padding-bottom: 12px; }
-    .modal-backdrop .pt-1 { padding-top: 4px; }
-    .modal-backdrop .pt-2 { padding-top: 8px; }
-    .modal-backdrop .px-1\.5 { padding-left: 6px; padding-right: 6px; }
-    .modal-backdrop .px-2 { padding-left: 8px; padding-right: 8px; }
-    .modal-backdrop .px-2\.5 { padding-left: 10px; padding-right: 10px; }
-    .modal-backdrop .px-3 { padding-left: 12px; padding-right: 12px; }
-    .modal-backdrop .py-0\.5 { padding-top: 2px; padding-bottom: 2px; }
-    .modal-backdrop .py-1 { padding-top: 4px; padding-bottom: 4px; }
-    .modal-backdrop .py-2 { padding-top: 8px; padding-bottom: 8px; }
-    .modal-backdrop .py-2\.5 { padding-top: 10px; padding-bottom: 10px; }
-    .modal-backdrop .w-full { width: 100%; }
-    .modal-backdrop .h-auto { height: auto; }
-    .modal-backdrop .block { display: block; }
-    .modal-backdrop .inline-block { display: inline-block; }
-    .modal-backdrop .relative { position: relative; }
-    .modal-backdrop .absolute { position: absolute; }
-    .modal-backdrop .top-2\.5 { top: 10px; }
-    .modal-backdrop .left-2\.5 { left: 10px; }
-    .modal-backdrop .right-2\.5 { right: 10px; }
-    .modal-backdrop .rounded { border-radius: 4px; }
-    .modal-backdrop .rounded-md { border-radius: 6px; }
-    .modal-backdrop .border { border: 1px solid var(--line); }
-    .modal-backdrop .border-2 { border: 2px solid var(--line); }
-    .modal-backdrop .border-b { border-bottom: 1px solid var(--line); }
-    .modal-backdrop .border-t { border-top: 1px solid var(--line); }
-    .modal-backdrop .overflow-hidden { overflow: hidden; }
-    .modal-backdrop .overflow-y-auto { overflow-y: auto; }
-    .modal-backdrop .font-mono { font-family: var(--font-mono); }
-    .modal-backdrop .font-bold { font-weight: 700; }
-    .modal-backdrop .font-semibold { font-weight: 600; }
-    .modal-backdrop .text-xs { font-size: 12px; line-height: 1.45; }
-    .modal-backdrop .text-sm { font-size: 14px; line-height: 1.4; }
-    .modal-backdrop .text-\[10px\] { font-size: 10px; line-height: 1.35; }
-    .modal-backdrop .text-\[11px\] { font-size: 11px; line-height: 1.4; }
-    .modal-backdrop .text-main { color: var(--fg); }
-    .modal-backdrop .text-sub { color: var(--muted); }
-    .modal-backdrop .break-all { word-break: break-all; }
-    .modal-backdrop .bg-sky-600 { background-color: #0284c7; color: #f8fafc; }
-    .modal-backdrop .bg-slate-950 { background-color: #020617; }
-    .modal-backdrop .border-red-300, .modal-backdrop .border-red-500 { border-color: rgba(248, 113, 113, 0.55); }
-    .modal-backdrop .border-emerald-300, .modal-backdrop .border-emerald-500 { border-color: rgba(74, 222, 154, 0.55); }
-    .modal-backdrop .border-amber-300 { border-color: rgba(245, 184, 74, 0.55); }
-    .modal-backdrop .bg-red-100, .modal-backdrop .bg-red-100\/70, .modal-backdrop .bg-red-100\/60, .modal-backdrop .bg-red-50\/20, .modal-backdrop .bg-red-50\/40 { background-color: rgba(239, 68, 68, 0.12); color: var(--fg); }
-    .modal-backdrop .bg-emerald-100, .modal-backdrop .bg-emerald-100\/70, .modal-backdrop .bg-emerald-100\/60, .modal-backdrop .bg-emerald-50\/20, .modal-backdrop .bg-emerald-50\/40 { background-color: rgba(16, 185, 129, 0.12); color: var(--fg); }
-    .modal-backdrop .bg-amber-100, .modal-backdrop .bg-amber-50\/60, .modal-backdrop .bg-amber-50\/70 { background-color: rgba(245, 158, 11, 0.12); color: var(--fg); }
-    .modal-backdrop .bg-sky-100, .modal-backdrop .bg-sky-500\/10 { background-color: rgba(14, 165, 233, 0.14); color: var(--accent-text); }
-    .modal-backdrop .w-4 { width: 16px; height: 16px; }
-    .modal-backdrop .w-3\.5 { width: 14px; height: 14px; }
-    .modal-backdrop .w-2\.5 { width: 10px; height: 10px; }
-    .modal-backdrop .w-1\.5 { width: 6px; height: 6px; }
-    .modal-backdrop button { border: 1px solid var(--line); cursor: pointer; font-family: inherit; }
-    .modal-backdrop select { background: var(--bg-2); color: var(--fg); border: 1px solid var(--line); border-radius: 4px; padding: 4px 8px; }
-    .modal-backdrop table { width: 100%; border-collapse: collapse; }
-    .modal-backdrop th, .modal-backdrop td { padding: 8px 10px; border-bottom: 1px solid var(--line); text-align: left; }
-
-    .card-surface { background: var(--surface); }
-    .subtle-surface { background: var(--bg-2); }
-
-    .btn-close {
-      width: 28px;
-      height: 28px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      border-radius: 4px;
-      border: 1px solid var(--line);
-      background: transparent;
-      color: var(--muted);
-      font-size: 18px;
-      cursor: pointer;
-      line-height: 1;
-    }
-    .btn-close:hover {
-      background: var(--bg-2);
-      color: var(--fg);
-    }
-
-    .btn-primary {
-      background: var(--btn-primary-bg);
-      color: var(--btn-primary-text);
-      font-weight: 600;
-      border-radius: 4px;
-      padding: 6px 14px;
-      border: none;
-      cursor: pointer;
-    }
-    .btn-primary:hover { background: var(--btn-primary-hover); }
-
-    .tag-neutral {
-      padding: 2px 6px;
-      border-radius: 3px;
-      font-size: 11px;
-      font-family: var(--font-mono);
-      background: var(--chip);
-      color: var(--muted);
-      border: 1px solid var(--line);
-    }
-  </style>
-
-
-  
-
 </head>
 <body>
 
 <canvas id="gl" aria-hidden="true"></canvas>
+<div class="edge-rail" aria-hidden="true">SMART INDIA HACKATHON 2026 // PS SIH26261 // TEAM 199022 // CIPHERCORE</div>
 
-<header class="nav">
-  <div class="wrap nav-in">
-    <a class="brand" href="#top" aria-label="CipherCore Verify, back to top" style="flex-shrink: 0;">
-      <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M16 3l11 6.5v13L16 29 5 22.5v-13z"/><path d="M10.5 16.5l4 4 7-8"/></svg>
+<header class="nav-wrap">
+  <div class="nav-island">
+    <a class="brand" href="#top" aria-label="CipherCore Verify home">
+      <span class="brand-mark" aria-hidden="true">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l8.5 5v10L12 22l-8.5-5V7z"/><path d="M8.5 12.2l2.5 2.5 4.8-5"/></svg>
+      </span>
       <span>CipherCore <b>Verify</b></span>
     </a>
-    <nav class="links" aria-label="Primary" style="flex-shrink: 1; min-width: 0;">
-      <a href="#engines">Engines</a>
-      <a href="portal.html#checker" class="font-semibold text-sky-600">Google AI Portal</a>
-      <a href="#workflow">Workflow</a>
-      <a href="#documents">Documents</a>
-      <a href="#safeguard">Safeguard</a>
+
+    <nav class="links" aria-label="Primary">
+      <a href="#idea">Approach</a>
+      <a href="#methodology">Methodology</a>
+      <a href="#architecture">Architecture</a>
+      <a href="#preview">Evidence</a>
+      <a href="#references">References</a>
     </nav>
+
     <div class="header-actions">
-      <!-- Officer Profile Badge (shown when logged in) -->
       <div id="indexUserBadge" class="user-badge" style="display:none;" title="Officer Session Active">
         <div class="user-badge-avatar">
           <span id="indexAvatarInitial">A</span>
         </div>
-        <div class="user-badge-text">
+        <div>
           <div id="indexUserName" class="user-badge-name">Dr. Arvind Kumar</div>
           <div id="indexUserRole" class="user-badge-role">AICTE Officer</div>
         </div>
       </div>
-      <!-- Theme Toggle -->
-      <button class="theme-btn" id="themeToggle" type="button" aria-label="Toggle theme">
+
+      <button class="theme-btn" id="themeToggle" type="button" aria-label="Toggle theme" title="Toggle Dark / Light Theme">
         <svg id="themeIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <circle cx="12" cy="12" r="5"></circle>
           <line x1="12" y1="1" x2="12" y2="3"></line>
@@ -528,10 +1534,11 @@ footer{position:relative;z-index:1;background:var(--bg-2);border-top:1px solid v
           <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
         </svg>
       </button>
-      <!-- Enter Portal / Sign Out Buttons -->
-      <a id="indexEnterPortalBtn" class="btn btn-sm portal" href="portal.html">Enter portal</a>
+
+      <a id="indexEnterPortalBtn" class="btn-nav-cta portal" href="portal.html">Open Workbench</a>
+
       <button id="indexSignOutBtn" onclick="window.handleSignOut()" class="btn-signout" style="display:none;" title="Sign Out of Session">
-        <svg class="shrink-0" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" />
           <polyline points="16 17 21 12 16 7" />
           <line x1="21" y1="12" x2="9" y2="12" />
@@ -543,187 +1550,410 @@ footer{position:relative;z-index:1;background:var(--bg-2);border-top:1px solid v
 </header>
 
 <main>
+  <!-- HERO: Phoenix 100vh Full-Bleed Three.js Mesh Stage -->
   <section class="hero" id="top" data-layout="fan" data-x="1" data-s="1" data-o="1">
     <div class="wrap">
-      <div class="hero-copy">
-        <h1>Every document, <em>verified</em> before anyone signs.</h1>
-        <p class="lede">CipherCore Verify is a decision-support platform for technical institution approvals. It fingerprints documents, checks them with issuing authorities, audits facilities against APH 2024-27 norms, and leaves the final decision to an officer.</p>
-        <div class="cta-row">
-          <a class="btn portal" href="portal.html">Enter Verification Portal
-            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
-          <button type="button" class="btn ghost" onclick="window.openLaunchVideoModal()" style="display:inline-flex; align-items:center; gap:8px; cursor:pointer;"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="5 3 19 12 5 21 5 3"/></svg><span>Watch Launch Video (42s)</span></button>
-          <a class="btn ghost" href="#workflow">View compliance workflow</a>
+      <div class="hero-main">
+        <span class="mono-tag"><span class="dot" aria-hidden="true"></span>PS SIH26261 · Team ID 199022 · Phase 3 Active</span>
+        <h1>Every document, <span class="grad-amber">verified</span> before anyone signs.</h1>
+        <p class="hero-lede">
+          AI-Powered Application Validation, Document Authentication, and Regulatory Compliance Verification software for technical institution approvals. Checks six mandatory AICTE APH 2024–27 filings, detects forensic tampering, verifies authority APIs &amp; QR payloads, and keeps every final statutory decision under human officer sign-off.
+        </p>
+        <div class="hero-ctas">
+          <a class="btn btn-primary-cta portal" href="portal.html">
+            <span>Enter Verification Portal</span>
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg>
+          </a>
+          <button type="button" class="btn" onclick="window.openLaunchVideoModal()">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+            <span>Launch Walkthrough (42s)</span>
+          </button>
+          <a class="btn" href="#architecture">System Architecture</a>
         </div>
-        <div class="card scan tilt" aria-label="Sample scan result">
-          <h3><span>Scan result</span><span>Sample data</span></h3>
-          <div class="srow"><span>Fire Safety Certificate (NOC)</span><span class="pill ok">Matched</span><small>State registry status confirmed</small></div>
-          <div class="srow"><span>Land Ownership Deed</span><span class="pill warn">Review</span><small>Acreage differs across two PDFs</small></div>
-          <div class="srow"><span>Faculty Roster &amp; PAN List</span><span class="pill flag">Flagged</span><small>Duplicate PAN found</small></div>
+      </div>
+    </div>
+
+    <div class="wrap hero-bottom">
+      <div class="pipeline-strip" aria-label="Verification Pipeline Stages">
+        <span>Data Ingestion</span> <i>/</i>
+        <span>OCR &amp; Extraction</span> <i>/</i>
+        <span>Authority API &amp; QR</span> <i>/</i>
+        <span>ELA &amp; CV Audit</span> <i>/</i>
+        <span>Human Decision Gate</span>
+      </div>
+      <div class="gl-controls">
+        <button type="button" class="gl-btn" id="glPauseBtn">Pause Scene</button>
+        <button type="button" class="gl-btn" id="glResetBtn">Reset View</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- PHOENIX TELEMETRY STRIP -->
+  <section class="telemetry-strip" aria-label="Project Summary Telemetry">
+    <div class="wrap">
+      <div class="telemetry-grid">
+        <div class="telemetry-cell">
+          <span class="telemetry-val">SIH26261</span>
+          <span class="telemetry-lbl">Smart Automation · Software</span>
+        </div>
+        <div class="telemetry-cell">
+          <span class="telemetry-val">199022</span>
+          <span class="telemetry-lbl">Team CipherCore ID</span>
+        </div>
+        <div class="telemetry-cell">
+          <span class="telemetry-val">06 Docs</span>
+          <span class="telemetry-lbl">APH 2024–27 EoA Norms</span>
+        </div>
+        <div class="telemetry-cell">
+          <span class="telemetry-val">07 Stages</span>
+          <span class="telemetry-lbl">End-to-End Scrutiny Flow</span>
+        </div>
+        <div class="telemetry-cell">
+          <span class="telemetry-val amber">Phase 3 / 4</span>
+          <span class="telemetry-lbl">Intelligence &amp; Hardening</span>
+        </div>
+        <div class="telemetry-cell">
+          <span class="telemetry-val ok">Human Gate</span>
+          <span class="telemetry-lbl">Zero Auto-Rejections</span>
         </div>
       </div>
     </div>
   </section>
 
-  <section id="stack" data-layout="row" data-x="0" data-s=".7" data-o=".3" style="padding-block:0">
-    <div class="marq" aria-label="Checks performed">
-      <div class="track" id="track">
-        <span>SHA-256 fingerprinting</span><span>ELA forensics</span><span>OCR consistency</span><span>DigiLocker land records</span><span>State Fire Services NOC</span><span>University affiliation records</span><span>YOLOv8 facility audit</span><span>Class-3 DSC verification</span><span>Tamper-evident audit ledger</span><span>CSV, JSON and PDF export</span>
-      </div>
-    </div>
-  </section>
-
-  <section class="sec" id="engines" data-layout="row" data-x="-1" data-s=".95" data-o="1">
+  <!-- SLIDE 2: IDEA APPROACH (PROBLEM -> SOLUTION & 6 USPs) -->
+  <section class="sec" id="idea" data-layout="row" data-x="-1" data-s=".85" data-o=".85">
     <div class="wrap">
       <div class="sec-head rv">
-        <h2>Four engines. One evidence trail.</h2>
-        <p>Three engines gather evidence. The fourth makes sure a person decides.</p>
+        <div class="glow-blob" aria-hidden="true"></div>
+        <p class="sec-kicker">SIH Slide 02 // Idea Approach</p>
+        <h2>Three regulatory blind spots. One verifiable pipeline.</h2>
+        <p>Built specifically to replace error-prone manual document checks and brittle static uploads with configurable handbook rules, cryptographic forensics, and human-in-the-loop officer governance.</p>
       </div>
-      <div class="proc rev compact" data-pin>
-        <div class="steps">
-          <div class="step" data-label="OCR &amp; forensics" data-layout="row" data-beam="a">
-            <article class="card">
-              <span class="note">Engine 1 of 4 · Forensic Analysis</span>
-              <h3>OCR &amp; forensic tamper check</h3>
-              <p>Autonomous multi-layer PDF and document intelligence engine powered by Google Cloud Vision API (DOCUMENT_TEXT_DETECTION) and Google Gemini 1.5 Pro. Performs cryptographic PKCS#7 digital signature extraction, ByteRange tamper inspection, and cross-triangulates institutional title, survey numbers, approval dates, and land acreage across all statutory documents.</p>
-              <div class="tags"><span>Google Cloud Vision OCR</span><span>Gemini 1.5 Pro Intelligence</span><span>Bouncy Castle PKCS#7</span><span>Cross-Document Entity Matching</span></div>
-              <div style="margin-top: 14px;"><button type="button" onclick="window.openForensicDiffModal('APP-2026-101', 'Land Ownership Deed')" class="btn btn-sm" style="display:inline-flex; align-items:center; gap:6px; cursor:pointer;"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M8 7h12m0 0l-4-4m4 4l-4 4m0 6H4m0 0l4 4m-4-4l4-4"/></svg><span>Inspect Forensic Diff</span></button></div>
-            </article>
+
+      <div class="ps-grid">
+        <article class="glass-card accent-top ps-card rv">
+          <div class="ps-prob">
+            <span class="ps-badge prob">Problem 01 // Manual Bottleneck</span>
+            <h3>Slow &amp; Repetitive EoA Scrutiny</h3>
+            <p>Manual scrutiny of AICTE Extension of Approval (EoA) applications across hundreds of PDFs is slow, repetitive, and easily misses incomplete or expired records.</p>
           </div>
-          <div class="step" data-label="Authority gateway" data-layout="row" data-beam="warn">
-            <article class="card">
-              <span class="note">Engine 2 of 4 · Registry Gateway</span>
-              <h3>Issuing authority gateway</h3>
-              <p>Direct API verification bridge to state repositories and central government authenticators. Validates State Fire Services NOC validity, queries DigiLocker CTS land records for contiguous plot holding, and verifies State Technical University annual affiliation records, eliminating reliance on scanned paper representations.</p>
-              <div class="tags"><span>State Fire Services API</span><span>DigiLocker Land Registry</span><span>University Affiliation Gateway</span><span>DSC Token Validation</span></div>
-            </article>
+          <div>
+            <span class="ps-badge sol">Solution // AI Validation Engine</span>
+            <h3>Configurable Handbook Rules</h3>
+            <p>Classifies incoming documents, extracts key fields via layout-aware OCR, and evaluates completeness against configurable AICTE Handbook rules.</p>
           </div>
-          <div class="step" data-label="APH audit" data-layout="row" data-beam="violet">
-            <article class="card">
-              <span class="note">Engine 3 of 4 · Infrastructure Vision</span>
-              <h3>APH infrastructure audit</h3>
-              <p>Autonomous spatial and physical infrastructure auditor enforcing AICTE Approval Process Handbook (APH 2024–27) Chapter II norms. YOLOv8x computer vision model inspects laboratory workstation counts (1:4 terminal-to-intake norm under APH Appendix 4), computing carpet density (≥1.20 sq.m/terminal), barrier-free access ramps, fire safety equipment, and geofenced coordinates.</p>
-              <div class="tags"><span>APH 2024-27 Chapter II</span><span>YOLOv8x Workstation Detection</span><span>Carpet Area Density (≥1.20 m²)</span><span>Geofence HUD (18.52° N)</span></div>
-              <div style="margin-top: 14px;"><button type="button" onclick="window.openCvEvidenceModal('APP-2026-101', 'Computer Center / Lab')" class="btn btn-sm" style="display:inline-flex; align-items:center; gap:6px; cursor:pointer;"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/></svg><span>View CV Evidence Inspection</span></button></div>
-            </article>
+        </article>
+
+        <article class="glass-card accent-top ps-card rv">
+          <div class="ps-prob">
+            <span class="ps-badge prob">Problem 02 // Static Blindness</span>
+            <h3>Altered Dates, Forged Seals &amp; Duplicates</h3>
+            <p>Static document checks fail to spot altered dates, pasted seals, modified PDF metadata streams, or duplicate PAN/faculty records across institutions.</p>
           </div>
-          <div class="step" data-label="Decision gate" data-layout="row" data-beam="ok">
-            <article class="card">
-              <span class="note">Engine 4 of 4 · Governance Gate</span>
-              <h3>Statutory human decision gate</h3>
-              <p>Strict advisory architecture ensuring AI never issues automated rejections without human oversight. Empowers authorized AICTE Scrutiny Officers to review forensic evidence, record definitive decisions (Approval, Show-Cause Notice, or Deficiency Order), and digitally sign determinations recorded permanently on a SHA-256 consortium audit ledger.</p>
-              <div class="tags"><span>Human-in-the-Loop Gate</span><span>Statutory Officer Sign-Off</span><span>SHA-256 Notary Ledger</span><span>Section 3A IT Act Compliance</span></div>
-            </article>
+          <div>
+            <span class="ps-badge sol">Solution // Forensic Triangulation</span>
+            <h3>ELA + Cryptographic Entity Checks</h3>
+            <p>Combines Error Level Analysis (ELA), SHA-256 hash &amp; byte-range verification, and cross-record entity matching to flag tampering and duplication.</p>
           </div>
+        </article>
+
+        <article class="glass-card accent-top ps-card rv">
+          <div class="ps-prob">
+            <span class="ps-badge prob">Problem 03 // Fragmented Trust</span>
+            <h3>Unverified Certificates &amp; Opaque Alerts</h3>
+            <p>Opaque AI alerts leave issuing-authority verification, physical infrastructure validation, and decision accountability fragmented.</p>
+          </div>
+          <div>
+            <span class="ps-badge sol">Solution // Evidence-Linked Ledger</span>
+            <h3>Authority Gateway + Tamper Audit</h3>
+            <p>Verifies records via DigiLocker/QR/APIs and anchors evidence-linked flags, CV infrastructure checks, and official sign-offs on a tamper-evident audit log.</p>
+          </div>
+        </article>
+      </div>
+
+      <div class="usp-grid rv" aria-label="Six Unique Selling Points">
+        <div class="usp-item">
+          <span class="usp-num">USP 01</span>
+          <strong>Configurable APH Rule Engine</strong>
+          <span>JSON checklists update dynamically as AICTE norms evolve without modifying core code.</span>
         </div>
-        <div class="stage" aria-hidden="true">
-          <div class="big">01</div>
-          <div class="lab">OCR &amp; forensics</div>
-          <div class="segs"><i class="seg full"></i><i class="seg"></i><i class="seg"></i><i class="seg"></i></div>
+        <div class="usp-item">
+          <span class="usp-num">USP 02</span>
+          <strong>Forensic Tamper Detection</strong>
+          <span>ELA anomaly heatmaps, PDF structure checks, and byte-level inspection isolate forged regions.</span>
+        </div>
+        <div class="usp-item">
+          <span class="usp-num">USP 03</span>
+          <strong>Direct Authority API &amp; QR Check</strong>
+          <span>Validates Fire NOC, CTS land property cards, and University affiliation records via source APIs/QR.</span>
+        </div>
+        <div class="usp-item">
+          <span class="usp-num">USP 04</span>
+          <strong>Local, Secure &amp; Auditable</strong>
+          <span>Modular deployment keeps institutional filings isolated behind role-based access and immutable hashes.</span>
+        </div>
+        <div class="usp-item">
+          <span class="usp-num">USP 05</span>
+          <strong>Deepfake Document Detection</strong>
+          <span>Flags synthetic stamps, mismatched raster overlays, and inconsistent visual metadata on scanned certificates.</span>
+        </div>
+        <div class="usp-item">
+          <span class="usp-num">USP 06</span>
+          <strong>Cross-Document Entity Linking</strong>
+          <span>Reconciles acreage, survey numbers, sanctioned intake, and PAN identities across all six PDF filings.</span>
         </div>
       </div>
     </div>
   </section>
 
-  <section class="sec" id="workflow" data-layout="stack" data-x="1" data-s="1" data-o="1">
+  <!-- SLIDE 2: 6-STEP METHODOLOGY (WEBATHON CURVED SPINE TIMELINE) -->
+  <section class="sec sec-bordered" id="methodology" data-layout="stack" data-x=".6" data-s=".86" data-o=".28">
     <div class="wrap">
       <div class="sec-head rv">
-        <h2>From dossier to decision, with the evidence attached.</h2>
+        <p class="sec-kicker">SIH Slide 02 // Six-Step Methodology</p>
+        <h2>From dossier ingestion to official sign-off.</h2>
+        <p>Every institutional dossier progresses sequentially through six transparent stages synced with the live 3D scrutiny scene and interactive forensic tools.</p>
       </div>
+
       <div class="proc" data-pin>
-        <div class="steps">
-          <div class="step" data-label="Ingestion" data-layout="stack" data-beam="a">
+        <div class="steps-spine">
+          <div class="step on" data-label="01 · Data Ingestion" data-layout="stack" data-beam="a">
+            <span class="step-node" aria-hidden="true"></span>
             <article class="card">
-              <span class="note">Step 1 of 4</span>
-              <h3>Dossier ingestion</h3>
-              <p>The application and its six mandatory PDFs enter a secure pipeline. Each file gets a SHA-256 fingerprint on arrival.</p>
+              <span class="note">Stage 01 / 06 · Intake Stream</span>
+              <h3>Data Ingestion</h3>
+              <p>AICTE portal uploads, PDFs, statutory affidavits, State Fire NOCs, and geo-tagged campus photos enter a normalized document stream with immediate cryptographic SHA-256 fingerprinting.</p>
+              <span class="step-arrow">Input: Uploads / PDFs / NOCs / Photos → Normalized Document Stream</span>
             </article>
           </div>
-          <div class="step" data-label="Triangulation" data-layout="row" data-beam="a">
+
+          <div class="step" data-label="02 · OCR &amp; Extraction" data-layout="row" data-beam="a">
+            <span class="step-node" aria-hidden="true"></span>
             <article class="card">
-              <span class="note">Step 2 of 4</span>
-              <h3>Automated triangulation</h3>
-              <p>OCR extracts the fields. Authority adapters check state registries for live status, so every claim is compared with its source.</p>
+              <span class="note">Stage 02 / 06 · Layout Parsing</span>
+              <h3>OCR &amp; Extraction</h3>
+              <p>Document classification routes each page through layout-aware OCR to extract structured fields, survey numbers, validity dates, PAN entries, and document metadata headers.</p>
+              <span class="step-arrow">Pipeline: Classification + Layout OCR → Structured Fields &amp; Metadata</span>
             </article>
           </div>
-          <div class="step" data-label="Flagging" data-layout="flag" data-beam="warn">
+
+          <div class="step" data-label="03 · Regulatory Validation" data-layout="grid" data-beam="warn">
+            <span class="step-node" aria-hidden="true"></span>
             <article class="card">
-              <span class="note">Step 3 of 4</span>
-              <h3>Anomaly flagging</h3>
-              <p>Discrepancies in dates, acreage, workstation counts or duplicate PANs are highlighted with severity tags, ready for review.</p>
+              <span class="note">Stage 03 / 06 · APH Rule Check</span>
+              <h3>Regulatory Validation</h3>
+              <p>Category-specific JSON checklists and AICTE historical records verify contiguous land holdings, faculty-to-student ratios (1:20), and completeness/consistency scores.</p>
+              <span class="step-arrow">Output: Category Checklists + AICTE Records → Completeness &amp; Consistency Score</span>
             </article>
           </div>
-          <div class="step" data-label="Sign-off" data-layout="seal" data-beam="ok">
+
+          <div class="step" data-label="04 · Auth &amp; Forensics" data-layout="flag" data-beam="warn">
+            <span class="step-node" aria-hidden="true"></span>
             <article class="card">
-              <span class="note">Step 4 of 4</span>
-              <h3>Official sign-off</h3>
-              <p>The officer examines the evidence, records the decision and logs a cryptographic justification that cannot be edited quietly later.</p>
+              <span class="note">Stage 04 / 06 · Tamper Forensics</span>
+              <h3>Authentication &amp; Forensics</h3>
+              <p>Issuing-Authority API adapters, DigiLocker records, QR payload parsing, PDF ByteRange checks, and Error Level Analysis isolate altered survey numbers and signature anomalies.</p>
+              <div style="margin-top: 12px; display:flex; flex-wrap:wrap; gap:8px; align-items:center;">
+                <button type="button" onclick="window.openForensicDiffModal('APP-2026-101', 'Land Ownership Deed')" class="btn btn-sm">Inspect Forensic Diff</button>
+                <span class="step-arrow" style="margin-top:0;">Output: Tamper &amp; Validity Status</span>
+              </div>
+            </article>
+          </div>
+
+          <div class="step" data-label="05 · Explain &amp; AssistCV" data-layout="row" data-beam="violet">
+            <span class="step-node" aria-hidden="true"></span>
+            <article class="card">
+              <span class="note">Stage 05 / 06 · Infrastructure Vision &amp; XAI</span>
+              <h3>Explain &amp; AssistCV</h3>
+              <p>Computer vision checks verify workstation density, safety equipment, and barrier-free access while linking every anomaly to pixel coordinates and human-readable deficiency drafts.</p>
+              <div style="margin-top: 12px; display:flex; flex-wrap:wrap; gap:8px; align-items:center;">
+                <button type="button" onclick="window.openCvEvidenceModal('APP-2026-101', 'Computer Center / Lab')" class="btn btn-sm">View CV Evidence Inspection</button>
+                <span class="step-arrow" style="margin-top:0;">Output: Advisory Flags + Deficiency Draft</span>
+              </div>
+            </article>
+          </div>
+
+          <div class="step" data-label="06 · Audit &amp; Decision Support" data-layout="seal" data-beam="ok">
+            <span class="step-node" aria-hidden="true"></span>
+            <article class="card">
+              <span class="note">Stage 06 / 06 · Governance Gate</span>
+              <h3>Audit &amp; Decision Support</h3>
+              <p>Role-based officer dashboard presents complete evidence packages for mandatory Human-in-the-Loop review, anchoring final signed determinations in an append-only audit trail.</p>
+              <span class="step-arrow">Output: Audit Trail + Official Human-in-the-Loop Review</span>
             </article>
           </div>
         </div>
+
         <div class="stage" aria-hidden="true">
           <div class="big">01</div>
-          <div class="lab">Ingestion</div>
-          <div class="segs"><i class="seg full"></i><i class="seg"></i><i class="seg"></i><i class="seg"></i></div>
+          <div class="lab">01 · Data Ingestion</div>
+          <div class="segs"><i class="seg full"></i><i class="seg"></i><i class="seg"></i><i class="seg"></i><i class="seg"></i><i class="seg"></i></div>
+          <p style="margin:14px 0 0; font-size:0.82rem; color:var(--muted);">Scroll along the timeline spine to step through each stage in the 3D scene.</p>
         </div>
       </div>
     </div>
   </section>
 
-  <section class="sec" id="documents" data-layout="grid" data-x="1" data-s=".8" data-o="1">
+  <!-- SLIDE 3: TECHNICAL APPROACH (7-STAGE ARCHITECTURE, STACK, PHASE 3 PROGRESS) -->
+  <section class="sec sec-bordered" id="architecture" data-layout="row" data-x="-1" data-s=".82" data-o=".8">
+    <div class="wrap">
+      <div class="sec-head rv">
+        <div class="glow-blob" aria-hidden="true"></div>
+        <p class="sec-kicker">SIH Slide 03 // Technical Approach &amp; Phase 3 Status</p>
+        <h2>Process flow architecture &amp; system stack.</h2>
+        <p>Seven-stage data flow connecting institutional upload to statutory officer review, paired with our target engineering stack and live GitHub Pages Client Browser Sandbox.</p>
+      </div>
+
+      <div class="flow-7 rv" aria-label="Seven-stage Process Flow Architecture">
+        <div class="flow-node">
+          <span class="flow-idx">01 // INTAKE</span>
+          <h4>Analyst</h4>
+          <ul><li>Submits application &amp; 6 mandatory docs via portal</li></ul>
+        </div>
+        <div class="flow-node">
+          <span class="flow-idx">02 // PREP</span>
+          <h4>Telemetry Preparation</h4>
+          <ul><li>Normalizes PDFs &amp; scans</li><li>Identifies category &amp; loads APH checklist</li></ul>
+        </div>
+        <div class="flow-node">
+          <span class="flow-idx">03 // EXTRACT</span>
+          <h4>Feature &amp; Context Analysis</h4>
+          <ul><li>OCR field extraction</li><li>Cross-record consistency</li><li>QR, signature &amp; metadata parse</li></ul>
+        </div>
+        <div class="flow-node active-flow">
+          <span class="flow-idx">04 // ENGINE</span>
+          <h4>Modeling &amp; Prediction</h4>
+          <ul><li>Detect image/text tampering</li><li>Authority APIs &amp; QR</li><li>CV infra verification</li></ul>
+        </div>
+        <div class="flow-node">
+          <span class="flow-idx">05 // EXPLAIN</span>
+          <h4>Forecast &amp; Interpretation</h4>
+          <ul><li>Compliance &amp; deficiency scoring</li><li>Evidence-linked XAI &amp; routing</li></ul>
+        </div>
+        <div class="flow-node">
+          <span class="flow-idx">06 // NOTARY</span>
+          <h4>Alerts &amp; Reporting</h4>
+          <ul><li>Record checks in audit trail</li><li>Generate report &amp; flag pending items</li></ul>
+        </div>
+        <div class="flow-node">
+          <span class="flow-idx">07 // OFFICER</span>
+          <h4>Dashboard &amp; Results</h4>
+          <ul><li>Displays deficiencies &amp; audit history</li><li>Reports &amp; alerts feedback to Official</li></ul>
+        </div>
+      </div>
+
+      <div class="stack-grid rv" aria-label="Slide 3 Technical Stack">
+        <div class="stack-box">
+          <h4>Frontend Architecture</h4>
+          <div class="stack-chips">
+            <span>React</span><span>Vite</span><span>Tailwind CSS</span><span>React Router</span><span>Chart.js</span><span>Axios</span>
+          </div>
+          <p style="margin:10px 0 0; font-size:0.78rem; color:var(--muted);">Static deployment also ships a zero-build HTML/Three.js client sandbox on GitHub Pages.</p>
+        </div>
+        <div class="stack-box">
+          <h4>Backend &amp; Ledger</h4>
+          <div class="stack-chips">
+            <span>Python 3.12</span><span>FastAPI</span><span>Uvicorn</span><span>SQLite</span>
+          </div>
+          <p style="margin:10px 0 0; font-size:0.78rem; color:var(--muted);">Offline mode automatically uses the in-browser SHA-256 chain &amp; binary PDF parser.</p>
+        </div>
+        <div class="stack-box">
+          <h4>Document &amp; Forensic Analysis</h4>
+          <div class="stack-chips">
+            <span>Tesseract OCR</span><span>OpenCV</span><span>Scapy</span><span>Python Cryptography</span><span>OpenSSL</span>
+          </div>
+          <p style="margin:10px 0 0; font-size:0.78rem; color:var(--muted);">Live portal inspects magic headers, <code>/ByteRange</code>, <code>/EOF</code> &amp; ELA overlays in-browser.</p>
+        </div>
+        <div class="stack-box">
+          <h4>AI-ML &amp; Intelligence</h4>
+          <div class="stack-chips">
+            <span>Gemini API</span><span>ChromaDB</span><span>RAG / ML Anomaly</span><span>APH Compliance Rules</span>
+          </div>
+          <p style="margin:10px 0 0; font-size:0.78rem; color:var(--muted);">Advisory explanations always cite page regions and require manual officer sign-off.</p>
+        </div>
+      </div>
+
+      <div class="phase-track rv" aria-label="SIH 4-Phase Progress Status">
+        <div class="phase-card done">
+          <span class="phase-status">● Phase 1 // Completed</span>
+          <h4>Initiation</h4>
+          <p>APH 2024–27 rules mapping &amp; modular verification architecture.</p>
+        </div>
+        <div class="phase-card done">
+          <span class="phase-status">● Phase 2 // Completed</span>
+          <h4>Core Development</h4>
+          <p>Document upload, schema checklist &amp; field validation engine.</p>
+        </div>
+        <div class="phase-card current">
+          <span class="phase-status">◉ Phase 3 // Current Active Phase</span>
+          <h4>Intelligence &amp; Hardening</h4>
+          <p>Forensic tamper inspection, authority adapters &amp; audit hardening.</p>
+        </div>
+        <div class="phase-card next">
+          <span class="phase-status">○ Phase 4 // Upcoming</span>
+          <h4>Deployment &amp; Scale</h4>
+          <p>Production portal integration, gateway scaling &amp; compliance rollout.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- APH SECTION 2.1: THE SIX MANDATORY EOA DOCUMENTS (DRIVES 3D SCENE) -->
+  <section class="sec sec-bordered" id="documents" data-layout="grid" data-x="1" data-s=".8" data-o="1">
     <div class="wrap docs">
       <div>
-        <div class="sec-head rv" style="margin-bottom:28px">
-          <p class="eyebrow">APH Section 2.1</p>
-          <h2>The six mandatory EoA documents.</h2>
-          <p>Hover a document to bring its sheet forward in the scene.</p>
+        <div class="sec-head rv" style="margin-bottom:24px;">
+          <p class="sec-kicker">APH Section 2.1 // Mandatory Corpus</p>
+          <h2>The six core EoA documents.</h2>
+          <p>Hover or focus any statutory filing below to bring its document sheet forward inside the live 3D scrutiny stage.</p>
         </div>
         <ol class="dlist" id="dlist">
-          <li class="card rv" tabindex="0" data-i="0">
+          <li tabindex="0" data-i="0">
             <span class="n">01</span>
             <div>
               <strong>Fire Safety Certificate (NOC)</strong>
-              <span>State Fire &amp; Emergency Services issued NOC verified for institutional building height, sprinkler coverage, fire hydrants, and annual renewal validity. Direct adapter check confirms active status in state registry.</span>
-              <div class="tags" style="margin-top:6px;"><span style="font-size:0.68rem;">APH Section 2.1.1</span><span style="font-size:0.68rem;">Annual Renewal Check</span><span style="font-size:0.68rem;">Registry Verified</span></div>
+              <span>State Fire &amp; Emergency Services NOC validated for building height, hydrant coverage, and annual renewal validity via registry adapter check.</span>
+              <div class="doc-tags"><span>APH 2.1.1</span><span>Annual Renewal</span><span>Registry Matched</span></div>
             </div>
           </li>
-          <li class="card rv" tabindex="0" data-i="1">
+          <li tabindex="0" data-i="1">
             <span class="n">02</span>
             <div>
               <strong>Land Ownership Deed &amp; Encumbrance</strong>
-              <span>Registered 30-year lease or freehold sale deed proving contiguous land area. Cross-validated against DigiLocker State Revenue CTS property cards; ELA detects survey number and acreage discrepancies.</span>
-              <div class="tags" style="margin-top:6px;"><span style="font-size:0.68rem;">APH Section 2.1.2</span><span style="font-size:0.68rem;">Min Contiguous 2.50 / 5.00 Acres</span><span style="font-size:0.68rem;">DigiLocker CTS Match</span></div>
+              <span>Registered lease/sale deed cross-validated against DigiLocker State Revenue CTS cards; ELA + ByteRange checks detect altered survey numbers.</span>
+              <div class="doc-tags"><span>APH 2.1.2</span><span>Contiguous Land Check</span><span>ELA Forensics</span></div>
             </div>
           </li>
-          <li class="card rv" tabindex="0" data-i="2">
+          <li tabindex="0" data-i="2">
             <span class="n">03</span>
             <div>
               <strong>University Affiliation Letter</strong>
-              <span>Annual permanent or provisional affiliation order from affiliating State Technical University validating approved intake capacity, sanctioned branches, and curriculum compliance.</span>
-              <div class="tags" style="margin-top:6px;"><span style="font-size:0.68rem;">APH Section 2.1.3</span><span style="font-size:0.68rem;">Annual Renewal Order</span><span style="font-size:0.68rem;">Affiliation Registry</span></div>
+              <span>Affiliating Technical University renewal order checked to ensure sanctioned branch intake matches institutional EoA claims.</span>
+              <div class="doc-tags"><span>APH 2.1.3</span><span>Intake Reconciliation</span><span>SPPU / State Portal</span></div>
             </div>
           </li>
-          <li class="card rv" tabindex="0" data-i="3">
+          <li tabindex="0" data-i="3">
             <span class="n">04</span>
             <div>
-              <strong>Faculty Roster &amp; Form 16 / PAN List</strong>
-              <span>Certified cadre-wise teaching faculty roster with Principal/Director appointment. Cross-referenced for 1:20 faculty-to-student ratio, AICTE qualification norms, and duplicate PAN fraud across multiple colleges.</span>
-              <div class="tags" style="margin-top:6px;"><span style="font-size:0.68rem;">APH Section 2.1.4</span><span style="font-size:0.68rem;">Cadre Ratio 1:2:6</span><span style="font-size:0.68rem;">PAN Duplication Filter</span></div>
+              <strong>Faculty Roster &amp; PAN List</strong>
+              <span>Cadre-wise faculty roster evaluated for 1:20 faculty-student ratio and cross-institution duplicate PAN detection.</span>
+              <div class="doc-tags"><span>APH 2.1.4</span><span>1:20 FSR Check</span><span>Duplicate PAN Filter</span></div>
             </div>
           </li>
-          <li class="card rv" tabindex="0" data-i="4">
+          <li tabindex="0" data-i="4">
             <span class="n">05</span>
             <div>
               <strong>Municipal Approved Building Plan</strong>
-              <span>Competent town planning / municipal corporation sanctioned floor blueprints. Audited against instructional, administrative, and amenities carpet area norms; verified for barrier-free access ramps and safety exits.</span>
-              <div class="tags" style="margin-top:6px;"><span style="font-size:0.68rem;">APH Section 2.1.5</span><span style="font-size:0.68rem;">Instructional Area ≥ 4,200 sq.m</span><span style="font-size:0.68rem;">Municipal Sanction</span></div>
+              <span>Sanctioned floor plans audited for instructional carpet area norms, workstation counts, and barrier-free ramp standards.</span>
+              <div class="doc-tags"><span>APH 2.1.5</span><span>Carpet Area Norms</span><span>CV Lab Audit</span></div>
             </div>
           </li>
-          <li class="card rv" tabindex="0" data-i="5">
+          <li tabindex="0" data-i="5">
             <span class="n">06</span>
             <div>
               <strong>Fee Payment Receipt (TER Charges)</strong>
-              <span>AICTE Technical Education Regulatory (TER) scrutiny and processing fee receipt. Transaction reference, bank UTR number, and institutional PAN cross-checked against AICTE payment gateway reconciliation.</span>
-              <div class="tags" style="margin-top:6px;"><span style="font-size:0.68rem;">APH Section 2.1.6</span><span style="font-size:0.68rem;">Payment Gateway UTR</span><span style="font-size:0.68rem;">Consortium Ledger Notarized</span></div>
+              <span>AICTE TER scrutiny fee receipt verified by transaction UTR number and institutional PAN payment reconciliation.</span>
+              <div class="doc-tags"><span>APH 2.1.6</span><span>UTR Settlement</span><span>SHA-256 Logged</span></div>
             </div>
           </li>
         </ol>
@@ -731,72 +1961,188 @@ footer{position:relative;z-index:1;background:var(--bg-2);border-top:1px solid v
     </div>
   </section>
 
-  <section class="sec" id="preview" data-layout="row" data-x="0" data-s=".7" data-o=".25">
+  <!-- INTERACTIVE EVIDENCE LEDGER & SAMPLE SCRUTINY MATRIX (PHOENIX LEDGER LOOK) -->
+  <section class="sec sec-bordered" id="preview" data-layout="row" data-x="0" data-s=".7" data-o=".22">
     <div class="wrap">
       <div class="sec-head rv">
-        <h2>Every application, with its flags in plain sight.</h2>
-        <p>Filter by outcome, open an application and inspect the document checklist, OCR consistency, authority checks and infrastructure checks.</p>
+        <p class="sec-kicker">Interactive Client Sandbox // Live Sample Data</p>
+        <h2>Every application flag &amp; audit hash in plain sight.</h2>
+        <p>Filter live sample dossiers, launch side-by-side ELA / CV inspection modals right here, or enter the full officer scrutiny workbench.</p>
       </div>
-      <div class="mock-wrap">
-        <div class="card mock" id="mock">
-          <div class="mock-bar"><i></i><i></i><i></i><span>Applications &middot; sample data</span></div>
-          <div class="mock-body">
-            <div class="tiles">
-              <div class="tile"><b>6</b><span>Total</span></div>
-              <div class="tile ok"><b>3</b><span>Verified</span></div>
-              <div class="tile warn"><b>2</b><span>Needs Review</span></div>
-              <div class="tile flag"><b>1</b><span>Incomplete</span></div>
-            </div>
+
+      <div class="ledger-shell rv">
+        <div class="ledger-bar">
+          <span>CLIENT SANDBOX LEDGER · SAMPLE EOA QUEUE (APH 2024–27)</span>
+          <span class="chain-ok">✓ SHA-256 HASH CHAIN VERIFIED</span>
+        </div>
+        <div class="ledger-body">
+          <div class="tiles">
+            <div class="tile"><b>6</b><span>Total Applications</span></div>
+            <div class="tile ok"><b>3</b><span>Verified</span></div>
+            <div class="tile warn"><b>2</b><span>Needs Review</span></div>
+            <div class="tile flag"><b>1</b><span>Incomplete</span></div>
+          </div>
+
+          <div class="tabs-bar">
             <div class="tabs" id="tabs" role="group" aria-label="Filter applications">
-              <button class="tab" type="button" data-f="all" aria-pressed="true">All</button>
+              <button class="tab" type="button" data-f="all" aria-pressed="true">All (6)</button>
               <button class="tab" type="button" data-f="ok" aria-pressed="false">Verified</button>
               <button class="tab" type="button" data-f="warn" aria-pressed="false">Needs Review</button>
               <button class="tab" type="button" data-f="flag" aria-pressed="false">Incomplete</button>
             </div>
-            <div class="tbl-wrap">
-              <table>
-                <thead><tr><th>Institution</th><th>Documents</th><th>Flags</th><th>Status</th></tr></thead>
-                <tbody id="rows">
-                  <tr data-s="ok"><td>Veermata Technical Campus, Mumbai (APP-2026-102)</td><td>6 / 6</td><td>0</td><td><span class="pill ok">Verified</span></td></tr>
-                  <tr data-s="warn"><td>Apex Institute of Technology, Pune (APP-2026-101)</td><td>6 / 6</td><td>9</td><td><span class="pill warn">Needs Review</span></td></tr>
-                  <tr data-s="ok"><td>Konkan Coastal Polytechnic, Ratnagiri (APP-2026-105)</td><td>6 / 6</td><td>0</td><td><span class="pill ok">Verified</span></td></tr>
-                  <tr data-s="flag"><td>Sahyadri Institute of Management, Nashik (APP-2026-104)</td><td>5 / 6</td><td>3</td><td><span class="pill flag">Incomplete</span></td></tr>
-                  <tr data-s="warn"><td>Deccan College of Engineering, Nagpur (APP-2026-103)</td><td>6 / 6</td><td>4</td><td><span class="pill warn">Needs Review</span></td></tr>
-                  <tr data-s="ok"><td>Government College of Engineering, Karad (APP-2026-106)</td><td>6 / 6</td><td>0</td><td><span class="pill ok">Verified</span></td></tr>
-                </tbody>
-              </table>
+            <div style="display:flex; flex-wrap:wrap; gap:8px;">
+              <button type="button" class="btn btn-sm" onclick="window.openForensicDiffModal('APP-2026-101', 'Land Ownership Deed')">Inspect Forensic Diff</button>
+              <button type="button" class="btn btn-sm" onclick="window.openCvEvidenceModal('APP-2026-101', 'Computer Center / Lab')">View CV Evidence</button>
+              <a class="btn btn-sm btn-primary-cta portal" href="portal.html">Open Full Workbench →</a>
             </div>
+          </div>
+
+          <div class="tbl-wrap">
+            <table class="data-tbl">
+              <thead>
+                <tr>
+                  <th>Institution</th>
+                  <th>Filings</th>
+                  <th>Flags</th>
+                  <th>Primary Signal</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody id="rows">
+                <tr data-s="ok"><td>Veermata Technical Campus, Mumbai (APP-2026-102)</td><td>6 / 6</td><td>0</td><td>All 6 APH checks matched</td><td><span class="status-dot ok">Verified</span></td></tr>
+                <tr data-s="warn"><td>Apex Institute of Technology, Pune (APP-2026-101)</td><td>6 / 6</td><td>9</td><td>Land ELA overlay + Lab deficit (-8)</td><td><span class="status-dot warn">Needs Review</span></td></tr>
+                <tr data-s="ok"><td>Konkan Coastal Polytechnic, Ratnagiri (APP-2026-105)</td><td>6 / 6</td><td>0</td><td>All 6 APH checks matched</td><td><span class="status-dot ok">Verified</span></td></tr>
+                <tr data-s="flag"><td>Sahyadri Institute of Management, Nashik (APP-2026-104)</td><td>5 / 6</td><td>3</td><td>Missing approved building blueprint</td><td><span class="status-dot flag">Incomplete</span></td></tr>
+                <tr data-s="warn"><td>Deccan College of Engineering, Nagpur (APP-2026-103)</td><td>6 / 6</td><td>4</td><td>Duplicate PAN &amp; intake variance</td><td><span class="status-dot warn">Needs Review</span></td></tr>
+                <tr data-s="ok"><td>Government College of Engineering, Karad (APP-2026-106)</td><td>6 / 6</td><td>0</td><td>All 6 APH checks matched</td><td><span class="status-dot ok">Verified</span></td></tr>
+              </tbody>
+            </table>
           </div>
         </div>
       </div>
     </div>
   </section>
 
-  <section class="sec" id="safeguard" data-layout="seal" data-x="1" data-s="1.05" data-o="1">
-    <div class="wrap guard">
-      <div class="rv">
-        <h2 style="margin-top:14px">AI flags are advisory. A person signs.</h2>
-        <p class="lede" style="margin-top:16px">No auto-rejections without human review.</p>
-        <ul>
-          <li class="card"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l4.5 4.5L19 7"/></svg><div><b>Flags are preliminary</b>They support a decision. They are not proof of forgery or non-compliance.</div></li>
-          <li class="card"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l4.5 4.5L19 7"/></svg><div><b>Officers decide</b>Approvals, show-cause notices and deficiency orders need an authorised officer's digital signature.</div></li>
-          <li class="card"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l4.5 4.5L19 7"/></svg><div><b>Everything is logged</b>Each action lands in an audit ledger built on SHA-256 hashes.</div></li>
-        </ul>
+  <!-- SLIDE 4 & 5: FEASIBILITY, RISK -> MITIGATION, IMPACT & BENEFITS -->
+  <section class="sec sec-bordered" id="feasibility" data-layout="seal" data-x="1" data-s="1.05" data-o=".9">
+    <div class="wrap">
+      <div class="sec-head rv">
+        <p class="sec-kicker">SIH Slides 04 &amp; 05 // Viability &amp; Governance Safeguards</p>
+        <h2>Engineered for noisy scans, shifting norms, and strict human accountability.</h2>
+        <p>Every automation risk identified during feasibility design maps to an explicit engineering mitigation and institutional governance safeguard.</p>
+      </div>
+
+      <div class="risk-list rv" aria-label="Challenges and Risk Mitigations">
+        <div class="risk-row">
+          <div><strong style="color:var(--flag); font-size:0.85rem;">Risk 01 · Noisy or Low-Quality Scans</strong><br><span style="font-size:0.88rem; color:var(--muted);">Skewed, faded, or handwritten uploads reduce automated OCR accuracy.</span></div>
+          <span class="risk-arrow" aria-hidden="true">⟶</span>
+          <div><strong style="color:var(--ok); font-size:0.85rem;">Mitigation · Adaptive Preprocessing</strong><br><span style="font-size:0.88rem; color:var(--muted);">OpenCV deskewing, adaptive thresholding, and confidence-based manual review routing.</span></div>
+        </div>
+        <div class="risk-row">
+          <div><strong style="color:var(--flag); font-size:0.85rem;">Risk 02 · False Forgery Alerts</strong><br><span style="font-size:0.85rem; color:var(--muted);">Benign JPEG compression artifacts can trigger false tamper alarms.</span></div>
+          <span class="risk-arrow" aria-hidden="true">⟶</span>
+          <div><strong style="color:var(--ok); font-size:0.85rem;">Mitigation · Advisory-Only Flags</strong><br><span style="font-size:0.88rem; color:var(--muted);">Evidence-linked advisory outputs with mandatory human verification before any action.</span></div>
+        </div>
+        <div class="risk-row">
+          <div><strong style="color:var(--flag); font-size:0.85rem;">Risk 03 · Changing Regulatory Norms</strong><br><span style="font-size:0.85rem; color:var(--muted);">Annual updates to AICTE APH rules break hard-coded validation logic.</span></div>
+          <span class="risk-arrow" aria-hidden="true">⟶</span>
+          <div><strong style="color:var(--ok); font-size:0.85rem;">Mitigation · Dynamic JSON Checklists</strong><br><span style="font-size:0.88rem; color:var(--muted);">Configurable JSON rule packs updated dynamically without modifying application code.</span></div>
+        </div>
+        <div class="risk-row">
+          <div><strong style="color:var(--flag); font-size:0.85rem;">Risk 04 · External API Downtime &amp; Privacy</strong><br><span style="font-size:0.85rem; color:var(--muted);">Issuing portals may go offline; dossiers hold sensitive PAN and land records.</span></div>
+          <span class="risk-arrow" aria-hidden="true">⟶</span>
+          <div><strong style="color:var(--ok); font-size:0.85rem;">Mitigation · Fallback Queues &amp; RBAC</strong><br><span style="font-size:0.88rem; color:var(--muted);">Offline manual-review queues, role-based access control, encryption, and access logging.</span></div>
+        </div>
+      </div>
+
+      <div class="benefits-grid rv" aria-label="Target Sectors and Impact Dimensions">
+        <div class="sharp-card">
+          <span class="usp-num">BUSINESS POTENTIAL</span>
+          <h3 style="margin:6px 0; font-family:var(--font-display); font-size:1.05rem;">AICTE, MoE, Universities &amp; NAAC/NBA</h3>
+          <p style="margin:0; font-size:0.85rem; color:var(--muted);">Reusable compliance engine for AICTE EoA approvals, affiliating university NOC checks, and state/national accreditation audits.</p>
+        </div>
+        <div class="sharp-card">
+          <span class="usp-num">TARGET AUDIENCE</span>
+          <h3 style="margin:6px 0; font-family:var(--font-display); font-size:1.05rem;">Scrutiny, EVC &amp; Nodal Officers</h3>
+          <p style="margin:0; font-size:0.85rem; color:var(--muted);">Serves AICTE Scrutiny Teams, Approval Bureaus, EVC Inspection Committees, Compliance Auditors, College Admins &amp; Nodal Officers.</p>
+        </div>
+        <div class="sharp-card">
+          <span class="usp-num">SIX BENEFIT DIMENSIONS</span>
+          <h3 style="margin:6px 0; font-family:var(--font-display); font-size:1.05rem;">Social, Economic &amp; Forensic Value</h3>
+          <p style="margin:0; font-size:0.85rem; color:var(--muted);">Protects students from unapproved intakes, cuts manual EoA turnaround, enables paperless scrutiny, and preserves region-linked evidence.</p>
+        </div>
       </div>
     </div>
   </section>
 
-  <section class="sec" id="start" data-layout="fan" data-x="1" data-s="1.1" data-o=".9">
-    <div class="wrap cta">
-      <div class="rv">
-        <h2 style="margin-top:14px">Run a dossier through the portal.</h2>
-        <p class="lede" style="margin-top:16px">Sign in as an officer or an institution, load the demo data and watch the checks run.</p>
-        <div class="cta-row l">
-          <a class="btn portal" href="portal.html">Enter Verification Portal
-            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
-          <a class="btn ghost" href="#engines">Review the engines</a>
+  <!-- SLIDE 6: COMPARISON MATRIX & ACADEMIC REFERENCES -->
+  <section class="sec sec-bordered" id="references" data-layout="fan" data-x="1" data-s="1.05" data-o=".85">
+    <div class="wrap">
+      <div class="sec-head rv">
+        <p class="sec-kicker">SIH Slide 06 // Benchmark &amp; Research Basis</p>
+        <h2>Comparison with existing scrutiny workflows &amp; academic foundation.</h2>
+      </div>
+
+      <div class="ledger-shell rv" style="margin-bottom:32px;">
+        <div class="tbl-wrap">
+          <table class="data-tbl">
+            <thead>
+              <tr>
+                <th>Evaluation Metric</th>
+                <th>Manual Scrutiny</th>
+                <th>Generic OCR Tools</th>
+                <th class="cmp-our">CipherCore-verify</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>OCR &amp; Completeness Check</td><td class="cmp-yes">✓ Manual</td><td class="cmp-yes">✓ Basic</td><td class="cmp-our cmp-yes">✓ APH Schema-Aware</td></tr>
+              <tr><td>Cross-Record Consistency</td><td class="cmp-yes">✓ Slow</td><td class="cmp-no">✗ None</td><td class="cmp-our cmp-yes">✓ Multi-Doc Linking</td></tr>
+              <tr><td>Forgery &amp; Tamper Detection</td><td class="cmp-no">✗ Visual only</td><td class="cmp-no">✗ None</td><td class="cmp-our cmp-yes">✓ ELA + Hash + ByteRange</td></tr>
+              <tr><td>Issuing-Authority API / QR</td><td class="cmp-yes">✓ Out-of-band</td><td class="cmp-no">✗ None</td><td class="cmp-our cmp-yes">✓ Direct Adapter &amp; QR</td></tr>
+              <tr><td>Decision Workflow</td><td>Manual</td><td>Automated only</td><td class="cmp-our" style="color:var(--accent-hi);">Human-in-the-Loop Gate</td></tr>
+              <tr><td>CV Infrastructure Check</td><td class="cmp-no">✗ Site visit only</td><td class="cmp-yes">✓ Unlinked</td><td class="cmp-our cmp-yes">✓ Geotagged Lab Audit</td></tr>
+              <tr><td>Explainability &amp; Audit</td><td>Limited</td><td>Rule-based</td><td class="cmp-our" style="color:var(--ok);">Evidence-Linked + Audit Log</td></tr>
+            </tbody>
+          </table>
         </div>
       </div>
+
+      <ol class="cite-list rv" aria-label="Research and Statutory References">
+        <li class="cite-item">
+          <span class="cite-num">[01]</span>
+          <div>
+            <strong>All India Council for Technical Education (AICTE)</strong>, <em>"Approval Process Handbook (APH) 2024–2027"</em>, Ministry of Education, Government of India, New Delhi, 2024.
+          </div>
+        </li>
+        <li class="cite-item">
+          <span class="cite-num">[02]</span>
+          <div>
+            <strong>Y. Xu, M. Li, L. Cui, S. Huang, F. Wei, and M. Zhou</strong>, <em>"LayoutLM: Pre-training of text and layout for document image understanding"</em>, Proc. 26th ACM SIGKDD, 2020, pp. 1192–1200.
+            <a href="https://doi.org/10.1145/3394486.3403172" target="_blank" rel="noopener">doi:10.1145/3394486.3403172 ↗</a>
+          </div>
+        </li>
+        <li class="cite-item">
+          <span class="cite-num">[03]</span>
+          <div>
+            <strong>L. Verdoliva</strong>, <em>"Media forensics and deepfakes: An overview"</em>, IEEE Journal of Selected Topics in Signal Processing, vol. 14, no. 5, Aug. 2020, pp. 910–932.
+            <a href="https://doi.org/10.1109/JSTSP.2020.3002101" target="_blank" rel="noopener">doi:10.1109/JSTSP.2020.3002101 ↗</a>
+          </div>
+        </li>
+        <li class="cite-item">
+          <span class="cite-num">[04]</span>
+          <div>
+            <strong>A. Adadi and M. Berrada</strong>, <em>"Peeking inside the black-box: A survey on explainable artificial intelligence (XAI)"</em>, IEEE Access, vol. 6, 2018, pp. 52138–52160.
+            <a href="https://doi.org/10.1109/ACCESS.2018.2870052" target="_blank" rel="noopener">doi:10.1109/ACCESS.2018.2870052 ↗</a>
+          </div>
+        </li>
+        <li class="cite-item">
+          <span class="cite-num">[05]</span>
+          <div>
+            <strong>M. Mathew, D. Karatzas, and C. V. Jawahar</strong>, <em>"DocVQA: A dataset for VQA on document images"</em>, Proc. IEEE/CVF WACV, 2021, pp. 2200–2209.
+            <a href="https://doi.org/10.1109/WACV48630.2021.00225" target="_blank" rel="noopener">doi:10.1109/WACV48630.2021.00225 ↗</a>
+          </div>
+        </li>
+      </ol>
     </div>
   </section>
 </main>
@@ -804,17 +2150,39 @@ footer{position:relative;z-index:1;background:var(--bg-2);border-top:1px solid v
 <footer>
   <div class="wrap foot">
     <div>
-      <a class="brand" href="#top"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M16 3l11 6.5v13L16 29 5 22.5v-13z"/><path d="M10.5 16.5l4 4 7-8"/></svg><span>CipherCore <b>Verify</b></span></a>
-      <p>A prototype built in response to a Smart India Hackathon problem statement. Automated flags are preliminary decision-support outputs. Final approvals, deficiency notices and inspection orders remain with competent human authorities. This is not an official AICTE system.</p>
+      <a class="brand" href="#top">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><path d="M12 2l8.5 5v10L12 22l-8.5-5V7z"/><path d="M8.5 12.2l2.5 2.5 4.8-5"/></svg>
+        </span>
+        <span>CipherCore <b>SIH26261</b></span>
+      </a>
+      <p>
+        Built by <strong>Team CipherCore (Team ID 199022)</strong> for Smart India Hackathon 2026 — Smart Automation / Software. Automated flags are advisory decision-support outputs; final approvals and deficiency orders remain strictly with authorized human officers. This is an academic SIH prototype, not an official AICTE portal.
+      </p>
     </div>
-    <div><h4>Platform</h4><ul><li><a href="#engines">Engines</a></li><li><a href="#workflow">Workflow</a></li><li><a href="#documents">Documents</a></li></ul></div>
-    <div><h4>Portal</h4><ul><li><a class="portal" href="portal.html" target="_blank" rel="noopener">Enter portal</a></li><li><a href="#safeguard">Safeguard</a></li><li><a href="#preview">Dashboard</a></li></ul></div>
+    <div>
+      <h4>Sections</h4>
+      <ul>
+        <li><a href="#idea">Idea Approach &amp; USPs</a></li>
+        <li><a href="#methodology">Methodology Timeline</a></li>
+        <li><a href="#architecture">Technical Stack &amp; Phase 3</a></li>
+        <li><a href="#references">Comparison &amp; Citations</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Links</h4>
+      <ul>
+        <li><a class="portal" href="portal.html">Open Scrutiny Workbench</a></li>
+        <li><a href="#preview">Sample Evidence Ledger</a></li>
+        <li><a href="https://github.com/nonutsayan/CipherCore-verify" target="_blank" rel="noopener">GitHub Repository ↗</a></li>
+      </ul>
+    </div>
   </div>
 </footer>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
-/* CipherCore Verify - Scroll-Driven 3D Interactive Client Engine */
+/* CipherCore Verify - Interactive Obsidian 3D Engine & UI Logic */
 const PORTAL_URL = 'portal.html';
 
 (function(){
@@ -823,38 +2191,30 @@ const PORTAL_URL = 'portal.html';
   var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   var hasIO = 'IntersectionObserver' in window;
 
-  /* smooth transition to portal.html */
   document.querySelectorAll('.portal').forEach(function(a){
     a.href = PORTAL_URL;
     a.addEventListener('click', function(e){
       if (!e.metaKey && !e.ctrlKey) {
         e.preventDefault();
-        document.body.style.transition = 'opacity 0.22s ease-out, transform 0.22s ease-out';
+        document.body.style.transition = 'opacity 0.2s ease-out';
         document.body.style.opacity = '0';
-        document.body.style.transform = 'translateY(-6px)';
-        setTimeout(function(){ window.location.href = a.href; }, 200);
+        setTimeout(function(){ window.location.href = a.href; }, 180);
       }
     });
   });
 
-  /* Theme Switcher */
   var themeToggle = document.getElementById('themeToggle');
-  var currentTheme = localStorage.getItem('cc-theme') || (matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
-  if (currentTheme) {
-    root.setAttribute('data-theme', currentTheme);
-  }
+  var currentTheme = localStorage.getItem('cc-theme') || 'dark';
+  root.setAttribute('data-theme', currentTheme);
 
   if (themeToggle) {
     themeToggle.addEventListener('click', function(){
-      var isLight = root.getAttribute('data-theme') === 'light' || 
-        (!root.getAttribute('data-theme') && matchMedia('(prefers-color-scheme: light)').matches);
-      var nextTheme = isLight ? 'dark' : 'light';
+      var nextTheme = root.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
       root.setAttribute('data-theme', nextTheme);
       localStorage.setItem('cc-theme', nextTheme);
     });
   }
 
-  /* reveal on scroll */
   var rv = [].slice.call(document.querySelectorAll('.rv'));
   if(hasIO){
     var io = new IntersectionObserver(function(es){
@@ -864,13 +2224,12 @@ const PORTAL_URL = 'portal.html';
           io.unobserve(e.target);
         }
       });
-    }, {rootMargin:'0px 0px -6% 0px', threshold:.06});
+    }, {rootMargin:'0px 0px -6% 0px', threshold:.05});
     rv.forEach(function(el){ io.observe(el); });
   } else {
     rv.forEach(function(el){ el.classList.add('in'); });
   }
 
-  /* pinned stages: engines and workflow */
   [].forEach.call(document.querySelectorAll('[data-pin]'), function(pin){
     var steps = [].slice.call(pin.querySelectorAll('.step'));
     var num = pin.querySelector('.big');
@@ -898,37 +2257,11 @@ const PORTAL_URL = 'portal.html';
         es.forEach(function(e){
           if(e.isIntersecting) setStep(steps.indexOf(e.target));
         });
-      }, {rootMargin:'-46% 0px -46% 0px'});
+      }, {rootMargin:'-42% 0px -42% 0px'});
       steps.forEach(function(s){ sio.observe(s); });
     }
   });
 
-  /* marquee: duplicate for seamless loop */
-  var track = document.getElementById('track');
-  if(track){
-    [].slice.call(track.children).forEach(function(k){
-      var c = k.cloneNode(true);
-      c.setAttribute('aria-hidden', 'true');
-      track.appendChild(c);
-    });
-  }
-
-  /* card tilt (mouse pointer only) */
-  if(matchMedia('(hover: hover) and (pointer: fine)').matches && !reduce){
-    [].forEach.call(document.querySelectorAll('.tilt'), function(el){
-      el.addEventListener('pointermove', function(e){
-        var r = el.getBoundingClientRect();
-        var px = (e.clientX - r.left) / r.width;
-        var py = (e.clientY - r.top) / r.height;
-        el.style.transform = 'perspective(900px) rotateX(' + ((.5 - py) * 7).toFixed(2) + 'deg) rotateY(' + ((px - .5) * 9).toFixed(2) + 'deg)';
-      });
-      el.addEventListener('pointerleave', function(){
-        el.style.transform = '';
-      });
-    });
-  }
-
-  /* document list drives the 3D scene */
   window.__hot = -1;
   [].forEach.call(document.querySelectorAll('#dlist li'), function(li){
     var i = +li.getAttribute('data-i');
@@ -940,7 +2273,6 @@ const PORTAL_URL = 'portal.html';
     li.addEventListener('blur', off);
   });
 
-  /* dashboard filter */
   var tabs = [].slice.call(document.querySelectorAll('.tab'));
   var rows = [].slice.call(document.querySelectorAll('#rows tr'));
   tabs.forEach(function(t){
@@ -952,45 +2284,22 @@ const PORTAL_URL = 'portal.html';
       });
     });
   });
-
-  /* dashboard flattens as it scrolls into view */
-  var mock = document.getElementById('mock');
-  if(mock && !reduce){
-    var ticking = false;
-    function tilt(){
-      ticking = false;
-      var r = mock.getBoundingClientRect();
-      var vh = window.innerHeight;
-      var p = Math.max(0, Math.min(1, (vh - r.top) / (vh * .85)));
-      mock.style.setProperty('--tx', ((1 - p) * 16).toFixed(2) + 'deg');
-      mock.style.setProperty('--sc', (.94 + .06 * p).toFixed(3));
-    }
-    window.addEventListener('scroll', function(){
-      if(!ticking){
-        ticking = true;
-        requestAnimationFrame(tilt);
-      }
-    }, {passive:true});
-    window.addEventListener('resize', tilt);
-    tilt();
-  }
 })();
 
-/* 3D document scene */
+/* 3D Document Mesh Scene */
 (function(){
   var canvas = document.getElementById('gl');
   if(!canvas || !window.THREE) return;
   var T = window.THREE;
   var root = document.documentElement;
   var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var paused = false;
   var renderer;
 
   var isMobileInit = window.innerWidth < 860;
   try {
     renderer = new T.WebGLRenderer({canvas:canvas, antialias:!isMobileInit, alpha:true, powerPreference:'low-power'});
-  } catch(e) {
-    return;
-  }
+  } catch(e) { return; }
   renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, isMobileInit ? 1.25 : 1.75));
   renderer.setClearColor(0x000000, 0);
 
@@ -1015,296 +2324,124 @@ const PORTAL_URL = 'portal.html';
     seed = (seed * 16807) % 2147483647;
     return (seed - 1) / 2147483646;
   }
-  var hashes = [
-    'e3b0c44298fc1c',
-    '9b8769a4a74295',
-    '4a2d81f0872658',
-    '8c43aa2cfd991b',
-    '81fa023e981bc8',
-    '12a4b8890cb1e2'
-  ];
+  var hashes = ['e3b0c44298fc1c', '9b8769a4a74295', '4a2d81f0872658', '8c43aa2cfd991b', '81fa023e981bc8', '12a4b8890cb1e2'];
 
   var DOC_SPECS = [
-    {
-      code: 'EoA APH 2.1 DOC 01',
-      title: 'Fire Safety Certificate (NOC)',
-      normLabel: 'STATUTORY NORM',
-      normValue: 'Valid clearance from Competent State Fire Authority covering AY 2026-27.',
-      gwLabel: 'GATEWAY VERIFICATION',
-      gwValue: 'State Fire Directorate API Schema (DEMO_SIMULATED Sandbox Gateway).',
-      checkLabel: 'CHECKS PERFORMED',
-      checkValue: 'Synthetic DSC structure analyzed; NBC Part IV egress norms evaluated.',
-      statusTitle: '● VERIFIED',
-      statusSub: 'Compliant with NBC Part IV Norms',
-      statusType: 'ok',
-      footerBadge: '[Verified]'
-    },
-    {
-      code: 'EoA APH 2.1 DOC 02',
-      title: 'Land Ownership Deed',
-      normLabel: 'STATUTORY NORM',
-      normValue: 'Registered sale deed / 30-year uninterrupted contiguous land lease.',
-      gwLabel: 'GATEWAY VERIFICATION',
-      gwValue: 'DigiLocker State Land Registry (RoR / 7/12 CTS Property Card).',
-      checkLabel: 'FORENSIC ALERT',
-      checkValue: 'ELA Score 88.4%: Survey 42/B digital raster overlay detected over 42/A scan.',
-      statusTitle: '■ Anomaly FLAGGED',
-      statusSub: 'Acreage Mismatch 2.10 vs 5.20 Acres',
-      statusType: 'flag',
-      footerBadge: '[Flagged]'
-    },
-    {
-      code: 'EoA APH 2.1 DOC 03',
-      title: 'University Affiliation Letter',
-      normLabel: 'STATUTORY NORM',
-      normValue: 'Valid affiliation issued by affiliating State/Central University for all branches.',
-      gwLabel: 'GATEWAY VERIFICATION',
-      gwValue: 'University Affiliation Registry Database (SPPU Portal).',
-      checkLabel: 'CHECKS PERFORMED',
-      checkValue: 'Cross-reconciliation of sanctioned course intake against AICTE quota.',
-      statusTitle: '▲ DISCREPANCY',
-      statusSub: '120 Affiliated vs 180 Claimed Intake',
-      statusType: 'warn',
-      footerBadge: '[Mismatch]'
-    },
-    {
-      code: 'EoA APH 2.1 DOC 04',
-      title: 'Faculty Roster & PAN List',
-      normLabel: 'STATUTORY NORM',
-      normValue: 'Minimum 1:20 Faculty-to-Student Ratio (FSR) with 1:2:6 cadre distribution.',
-      gwLabel: 'GATEWAY VERIFICATION',
-      gwValue: 'Central Income Tax PAN & AICTE National Faculty Database.',
-      checkLabel: 'CHECKS PERFORMED',
-      checkValue: 'Automated collision detection against nationwide technical faculty rosters.',
-      statusTitle: '■ FLAGGED',
-      statusSub: '2 Duplicate PANs at Neighbor Institute',
-      statusType: 'flag',
-      footerBadge: '[Flagged]'
-    },
-    {
-      code: 'EoA APH 2.1 DOC 05',
-      title: 'Approved Building Plan',
-      normLabel: 'STATUTORY NORM',
-      normValue: 'Sanctioned municipal master plan with built-up carpet area breakdown.',
-      gwLabel: 'VISION AUDIT',
-      gwValue: 'YOLOv8 Computer Vision scan of Central Computing Lab-03.',
-      checkLabel: 'CHECKS PERFORMED',
-      checkValue: '142 terminals detected (150 required); ramp gradient 1:10 (1:12 norm).',
-      statusTitle: '▲ DEFICIENCY',
-      statusSub: '-8 Terminal Deficit & Ramp Violation',
-      statusType: 'warn',
-      footerBadge: '[Deficient]'
-    },
-    {
-      code: 'EoA APH 2.1 DOC 06',
-      title: 'Fee Payment Receipt (TER)',
-      normLabel: 'STATUTORY NORM',
-      normValue: 'Proof of statutory Technical Education Regulatory (TER) fee payment.',
-      gwLabel: 'GATEWAY VERIFICATION',
-      gwValue: 'Bharatkosh Central Treasury / PFMS Payment Reconciliation.',
-      checkLabel: 'CHECKS PERFORMED',
-      checkValue: 'Challan UTR AICTE2026998124 settled; institutional PAN matched.',
-      statusTitle: '● VERIFIED',
-      statusSub: 'Treasury Settlement Confirmed',
-      statusType: 'ok',
-      footerBadge: '[Verified]'
-    }
+    { code: 'APH 2.1 DOC 01', normLabel: 'STATUTORY NORM', normValue: 'Valid Fire NOC for AY 2026-27.', gwLabel: 'AUTHORITY GATEWAY', gwValue: 'State Fire Directorate API Schema.', checkLabel: 'CHECKS', checkValue: 'DSC structure & NBC Part IV checked.', statusTitle: '● VERIFIED', statusSub: 'Registry Active', statusType: 'ok' },
+    { code: 'APH 2.1 DOC 02', normLabel: 'STATUTORY NORM', normValue: 'Registered contiguous land deed.', gwLabel: 'AUTHORITY GATEWAY', gwValue: 'DigiLocker CTS Property Card.', checkLabel: 'FORENSIC ALERT', checkValue: 'ELA 88.4%: Survey 42/B raster overlay.', statusTitle: '■ FLAGGED', statusSub: '2.10 vs 5.20 Acres', statusType: 'flag' },
+    { code: 'APH 2.1 DOC 03', normLabel: 'STATUTORY NORM', normValue: 'Valid State University affiliation.', gwLabel: 'AUTHORITY GATEWAY', gwValue: 'Affiliating University Registry.', checkLabel: 'CHECKS', checkValue: '120 Affiliated vs 180 Claimed Intake.', statusTitle: '▲ REVIEW', statusSub: 'Intake Variance', statusType: 'warn' },
+    { code: 'APH 2.1 DOC 04', normLabel: 'STATUTORY NORM', normValue: 'Min 1:20 Faculty-Student Ratio.', gwLabel: 'AUTHORITY GATEWAY', gwValue: 'Central PAN & Faculty Registry.', checkLabel: 'FORENSIC ALERT', checkValue: '2 Duplicate PANs across colleges.', statusTitle: '■ FLAGGED', statusSub: 'Duplicate PANs', statusType: 'flag' },
+    { code: 'APH 2.1 DOC 05', normLabel: 'STATUTORY NORM', normValue: 'Sanctioned municipal blueprint.', gwLabel: 'CV INFRA AUDIT', gwValue: 'Computing Lab-03 terminal count.', checkLabel: 'CHECKS', checkValue: '142 detected vs 150 claimed units.', statusTitle: '▲ REVIEW', statusSub: '-8 Lab Deficit', statusType: 'warn' },
+    { code: 'APH 2.1 DOC 06', normLabel: 'STATUTORY NORM', normValue: 'TER processing fee proof.', gwLabel: 'AUTHORITY GATEWAY', gwValue: 'PFMS / Bharatkosh UTR Check.', checkLabel: 'CHECKS', checkValue: 'UTR settled; institutional PAN matched.', statusTitle: '● VERIFIED', statusSub: 'UTR Settled', statusType: 'ok' }
   ];
 
   function wrapText(ctx, text, x, y, maxWidth, lineHeight, maxLines) {
-    var words = text.split(' ');
-    var line = '';
-    var lines = [];
+    var words = text.split(' '), line = '', lines = [];
     for (var n = 0; n < words.length; n++) {
       var testLine = line + (line ? ' ' : '') + words[n];
-      var metrics = ctx.measureText(testLine);
-      if (metrics.width > maxWidth && n > 0) {
+      if (ctx.measureText(testLine).width > maxWidth && n > 0) {
         lines.push(line);
         line = words[n];
-      } else {
-        line = testLine;
-      }
+      } else { line = testLine; }
     }
     lines.push(line);
-    if (maxLines && lines.length > maxLines) {
-      lines = lines.slice(0, maxLines);
-      if (lines[maxLines - 1].length > 3) {
-        var last = lines[maxLines - 1];
-        while (ctx.measureText(last + '...').width > maxWidth && last.length > 0) {
-          last = last.slice(0, -1);
-        }
-        lines[maxLines - 1] = last + '...';
-      }
-    }
-    for (var k = 0; k < lines.length; k++) {
-      ctx.fillText(lines[k], x, y + (k * lineHeight));
-    }
-    return y + (lines.length * lineHeight);
+    if (maxLines && lines.length > maxLines) lines = lines.slice(0, maxLines);
+    for (var k = 0; k < lines.length; k++) ctx.fillText(lines[k], x, y + k * lineHeight);
   }
 
   function paint(cv, title, idx){
     var c = cv.getContext('2d'), w = cv.width, h = cv.height;
     var doc = DOC_SPECS[idx] || DOC_SPECS[0];
 
-    // Card background (exact original color)
-    c.fillStyle = '#F4F6FA';
+    c.fillStyle = '#0d0d10';
     c.fillRect(0, 0, w, h);
 
-    // Dark Header (exact original geometry)
-    c.fillStyle = '#0E1622';
-    c.fillRect(0, 0, w, 76);
-    c.fillStyle = '#9FB2C8';
-    c.font = '500 11px "JetBrains Mono", Menlo, monospace';
-    c.fillText('EoA  APH 2.1  DOC 0' + (idx + 1), 18, 22);
+    c.fillStyle = '#16161b';
+    c.fillRect(0, 0, w, 74);
+    c.fillStyle = '#ff7b00';
+    c.fillRect(0, 0, w, 4);
 
-    c.fillStyle = '#FFFFFF';
-    c.font = '700 18px "Familjen Grotesk", "Public Sans", Arial, sans-serif';
-    var words = title.split(' '), line = '', ly = 46, lines = [];
-    words.forEach(function(wd){
-      var t = line ? line + ' ' + wd : wd;
-      if(c.measureText(t).width > w - 36 && line){
-        lines.push(line);
-        line = wd;
-      } else {
-        line = t;
-      }
-    });
-    lines.push(line);
-    lines.slice(0, 2).forEach(function(l, k){ c.fillText(l, 18, ly + k * 20); });
+    c.fillStyle = '#ff9e44';
+    c.font = '600 10.5px "JetBrains Mono", monospace';
+    c.fillText(doc.code, 18, 24);
 
-    // Body Regulatory Info (replaces dummy horizontal gray bars)
-    // 1. STATUTORY NORM
-    c.fillStyle = '#64748B';
+    c.fillStyle = '#f4eee2';
+    c.font = '700 17px "Space Grotesk", sans-serif';
+    wrapText(c, title, 18, 46, w - 36, 20, 2);
+
+    c.fillStyle = '#71717a';
     c.font = '700 8.5px "JetBrains Mono", monospace';
-    c.fillText(doc.normLabel, 18, 96);
-    c.fillStyle = '#0F172A';
-    c.font = '500 10px "Public Sans", sans-serif';
-    wrapText(c, doc.normValue, 18, 108, w - 36, 13, 2);
+    c.fillText(doc.normLabel, 18, 98);
+    c.fillStyle = '#e4e4e7';
+    c.font = '500 10px "Inter", sans-serif';
+    wrapText(c, doc.normValue, 18, 112, w - 36, 13, 2);
 
-    // 2. GATEWAY VERIFICATION / VISION AUDIT
-    c.fillStyle = '#64748B';
+    c.fillStyle = '#71717a';
     c.font = '700 8.5px "JetBrains Mono", monospace';
-    c.fillText(doc.gwLabel, 18, 142);
-    c.fillStyle = '#0F172A';
-    c.font = '500 10px "Public Sans", sans-serif';
-    wrapText(c, doc.gwValue, 18, 154, w - 36, 13, 2);
+    c.fillText(doc.gwLabel, 18, 146);
+    c.fillStyle = '#e4e4e7';
+    c.font = '500 10px "Inter", sans-serif';
+    wrapText(c, doc.gwValue, 18, 160, w - 36, 13, 2);
 
-    // 3. CHECKS PERFORMED / FORENSIC ALERT
-    c.fillStyle = (doc.checkLabel.indexOf('ALERT') !== -1 || doc.checkLabel.indexOf('FLAG') !== -1) ? '#DC2626' : '#64748B';
+    c.fillStyle = doc.checkLabel.indexOf('ALERT') !== -1 ? '#e53935' : '#ffb000';
     c.font = '700 8.5px "JetBrains Mono", monospace';
-    c.fillText(doc.checkLabel, 18, 188);
-    c.fillStyle = '#0F172A';
-    c.font = '500 10px "Public Sans", sans-serif';
-    wrapText(c, doc.checkValue, 18, 200, w - 36, 13, 2);
+    c.fillText(doc.checkLabel, 18, 194);
+    c.fillStyle = '#e4e4e7';
+    c.font = '500 10px "Inter", sans-serif';
+    wrapText(c, doc.checkValue, 18, 208, w - 36, 13, 2);
 
-    // 4. Metric / Status Badge (beside the seal)
-    var badgeBg = (doc.statusType === 'flag' ? '#FEF2F2' : (doc.statusType === 'warn' ? '#FFFBEB' : '#ECFDF5'));
-    var badgeBorder = (doc.statusType === 'flag' ? '#EF4444' : (doc.statusType === 'warn' ? '#F59E0B' : '#10B981'));
-    var badgeText = (doc.statusType === 'flag' ? '#B91C1C' : (doc.statusType === 'warn' ? '#B45309' : '#047857'));
+    var bCol = doc.statusType === 'flag' ? '#e53935' : (doc.statusType === 'warn' ? '#ffb000' : '#10b981');
+    c.fillStyle = '#141418';
+    c.fillRect(18, 254, w - 36, 44);
+    c.strokeStyle = bCol;
+    c.lineWidth = 1.4;
+    c.strokeRect(18, 254, w - 36, 44);
+    c.fillStyle = bCol;
+    c.font = '700 9.5px "JetBrains Mono", monospace';
+    c.fillText(doc.statusTitle, 26, 271);
+    c.fillStyle = '#d4d4d8';
+    c.font = '500 8.5px "Inter", sans-serif';
+    c.fillText(doc.statusSub, 26, 287);
 
-    c.fillStyle = badgeBg;
-    c.fillRect(18, 252, 155, 46);
-    c.strokeStyle = badgeBorder;
-    c.lineWidth = 1.2;
-    c.strokeRect(18, 252, 155, 46);
-
-    c.fillStyle = badgeText;
-    c.font = '700 9px "JetBrains Mono", monospace';
-    c.fillText(doc.statusTitle, 24, 268);
-
-    c.fillStyle = '#0F172A';
-    c.font = '500 8px "Public Sans", sans-serif';
-    wrapText(c, doc.statusSub, 24, 283, 143, 10, 1);
-
-    // Exact original circular official seal stamp
-    c.strokeStyle = '#4B6584';
-    c.lineWidth = 2.2;
-    c.beginPath();
-    c.arc(w - 58, 284, 30, 0, Math.PI * 2);
-    c.stroke();
-    c.beginPath();
-    c.arc(w - 58, 284, 23, 0, Math.PI * 2);
-    c.stroke();
-    c.fillStyle = '#4B6584';
-    c.font = '700 9px "JetBrains Mono", monospace';
-    c.textAlign = 'center';
-    c.fillText('SEAL', w - 58, 288);
-    c.textAlign = 'left';
-
-    // Exact original footer divider line & sha256 hash
-    c.fillStyle = '#CBD5E1';
-    c.fillRect(18, h - 38, w - 36, 1.5);
-    c.fillStyle = '#64748B';
-    c.font = '400 10px "JetBrains Mono", Menlo, monospace';
+    c.fillStyle = 'rgba(255,255,255,0.12)';
+    c.fillRect(18, h - 36, w - 36, 1);
+    c.fillStyle = '#71717a';
+    c.font = '400 9.5px "JetBrains Mono", monospace';
     c.fillText('sha256 ' + hashes[idx] + '...', 18, h - 16);
-
-    // Status indicator on right of footer
-    c.fillStyle = badgeText;
-    c.font = '700 10px "JetBrains Mono", monospace';
-    c.textAlign = 'right';
-    c.fillText(doc.footerBadge, w - 18, h - 16);
-    c.textAlign = 'left';
   }
 
-  var colA = new T.Color(), colOk = new T.Color(), colWarn = new T.Color(), colFlag = new T.Color(), colV = new T.Color(), dust = new T.Color(), addBlend = true;
-
-  function readTheme(){
-    var cs = getComputedStyle(root);
-    function g(n, f){ return (cs.getPropertyValue(n) || f).trim() || f; }
-    colA.set(g('--accent', '#5B8FD9'));
-    colOk.set(g('--ok', '#5EA87A'));
-    colWarn.set(g('--warn', '#D4A14C'));
-    colFlag.set(g('--flag', '#D66B6B'));
-    colV.set(g('--violet', '#8A99AD'));
-    dust.set(g('--gl-dust', '#7C8FA8'));
-    var nb = parseFloat(g('--gl-add', '1')) > .5;
-    if(nb !== addBlend || !readTheme.done){
-      addBlend = nb;
-      applyBlend();
-    }
-    readTheme.done = true;
-    if (typeof sheets !== 'undefined' && sheets.length) {
-      sheets.forEach(function(sh, k){
-        paint(sh.cv, DOCS[k], k);
-        sh.tex.needsUpdate = true;
-      });
-    }
-  }
-
-  var sheets = [], i;
-  var edgePts = new Float32Array([-W/2, -H/2, .002, W/2, -H/2, .002, W/2, H/2, .002, -W/2, H/2, .002]);
-
-  for(i = 0; i < 6; i++){
+  var geo = new T.PlaneGeometry(W, H), edgeGeo = new T.EdgesGeometry(geo);
+  var sheets = DOCS.map(function(title, idx){
     var cv = document.createElement('canvas');
-    cv.width = 300; cv.height = 396;
-    paint(cv, DOCS[i], i);
+    cv.width = 280;
+    cv.height = 368;
+    paint(cv, title, idx);
     var tex = new T.CanvasTexture(cv);
     tex.anisotropy = 4;
-    var mat = new T.MeshBasicMaterial({map:tex, transparent:true, side:T.DoubleSide, depthWrite:false});
-    var mesh = new T.Mesh(new T.PlaneGeometry(W, H), mat);
-    var eg = new T.BufferGeometry();
-    eg.setAttribute('position', new T.BufferAttribute(edgePts, 3));
-    var edge = new T.LineLoop(eg, new T.LineBasicMaterial({color:0xffffff, transparent:true}));
+    var mat = new T.MeshBasicMaterial({map:tex, transparent:true, opacity:1});
+    var mesh = new T.Mesh(geo, mat);
+    var edge = new T.LineSegments(edgeGeo, new T.LineBasicMaterial({transparent:true, opacity:.75}));
+    edge.position.z = .003;
     mesh.add(edge);
     group.add(mesh);
-    sheets.push({mesh:mesh, mat:mat, edge:edge, tex:tex, cv:cv, p:{x:0, y:0, z:0, rx:0, ry:0, rz:0, s:1, op:1}});
+    return {mesh:mesh, mat:mat, edge:edge, p:{x:0, y:0, z:0, rx:0, ry:0, rz:0, s:1, op:1}};
+  });
+
+  var colA = new T.Color('#ff7b00'), colOk = new T.Color('#10b981'), colWarn = new T.Color('#ffb000'),
+      colFlag = new T.Color('#e53935'), colV = new T.Color('#f2a65a'), dust = new T.Color('#ffb000'), addBlend = true;
+
+  function readTheme(){
+    var s = getComputedStyle(root);
+    colA.set(s.getPropertyValue('--accent').trim() || '#ff7b00');
+    colOk.set(s.getPropertyValue('--ok').trim() || '#10b981');
+    colWarn.set(s.getPropertyValue('--warn').trim() || '#ffb000');
+    colFlag.set(s.getPropertyValue('--flag').trim() || '#e53935');
+    colV.set(s.getPropertyValue('--violet').trim() || '#f2a65a');
+    dust.set(s.getPropertyValue('--gl-dust').trim() || '#ffb000');
+    addBlend = root.getAttribute('data-theme') !== 'light';
+    applyBlend();
   }
 
-  if(document.fonts && document.fonts.ready){
-    document.fonts.ready.then(function(){
-      var idxPaint = 0;
-      function paintNext(){
-        if(idxPaint >= sheets.length) return;
-        var k = idxPaint++;
-        paint(sheets[k].cv, DOCS[k], k);
-        sheets[k].tex.needsUpdate = true;
-        requestAnimationFrame(paintNext);
-      }
-      requestAnimationFrame(paintNext);
-    });
-  }
-
-  /* scan beam */
   var gc = document.createElement('canvas');
   gc.width = 4; gc.height = 128;
   var gx = gc.getContext('2d');
@@ -1318,117 +2455,58 @@ const PORTAL_URL = 'portal.html';
   var glowMat = new T.MeshBasicMaterial({map:new T.CanvasTexture(gc), transparent:true, depthWrite:false, side:T.DoubleSide});
   var lineMat = new T.MeshBasicMaterial({transparent:true, depthWrite:false, side:T.DoubleSide});
   var beam = new T.Group();
-  var glow = new T.Mesh(new T.PlaneGeometry(1, .7), glowMat);
-  var bl = new T.Mesh(new T.PlaneGeometry(1, .028), lineMat);
-  beam.add(glow);
-  beam.add(bl);
+  beam.add(new T.Mesh(new T.PlaneGeometry(1, .7), glowMat));
+  beam.add(new T.Mesh(new T.PlaneGeometry(1, .028), lineMat));
   beam.position.z = .5;
   group.add(beam);
 
-  /* signed seal */
   var seal = new T.Group(), sealMats = [];
-  function sm(){
-    var m = new T.LineBasicMaterial({transparent:true, opacity:0});
-    sealMats.push(m);
-    return m;
-  }
+  function sm(){ var m = new T.LineBasicMaterial({transparent:true, opacity:0}); sealMats.push(m); return m; }
   function circle(r, n){
     var a = [];
-    for(var k = 0; k <= n; k++){
-      var t = k / n * Math.PI * 2;
-      a.push(Math.cos(t) * r, Math.sin(t) * r, 0);
-    }
+    for(var k = 0; k <= n; k++){ var t = k / n * Math.PI * 2; a.push(Math.cos(t) * r, Math.sin(t) * r, 0); }
     var g = new T.BufferGeometry();
     g.setAttribute('position', new T.BufferAttribute(new Float32Array(a), 3));
     return g;
   }
   seal.add(new T.Line(circle(1.3, 96), sm()));
   seal.add(new T.Line(circle(1.18, 96), sm()));
-
   var hexA = [];
-  for(i = 0; i <= 6; i++){
-    var ta = i / 6 * Math.PI * 2 + Math.PI / 6;
-    hexA.push(Math.cos(ta) * 1.55, Math.sin(ta) * 1.55, 0);
-  }
-  var hg = new T.BufferGeometry();
-  hg.setAttribute('position', new T.BufferAttribute(new Float32Array(hexA), 3));
+  for(var i = 0; i <= 6; i++){ var ta = i / 6 * Math.PI * 2 + Math.PI / 6; hexA.push(Math.cos(ta) * 1.55, Math.sin(ta) * 1.55, 0); }
+  var hg = new T.BufferGeometry(); hg.setAttribute('position', new T.BufferAttribute(new Float32Array(hexA), 3));
   seal.add(new T.Line(hg, sm()));
-
-  var ck = new T.BufferGeometry();
-  ck.setAttribute('position', new T.BufferAttribute(new Float32Array([-.42, -.02, 0, -.12, -.34, 0, .46, .34, 0]), 3));
-  seal.add(new T.Line(ck, sm()));
   seal.position.z = .7;
   group.add(seal);
 
-  /* dust particles */
-  var dp = new Float32Array(180 * 3);
-  for(i = 0; i < 180; i++){
-    dp[i * 3] = (rnd() - .5) * 11;
-    dp[i * 3 + 1] = (rnd() - .5) * 7;
-    dp[i * 3 + 2] = (rnd() - .5) * 5 - 1;
-  }
-  var dg = new T.BufferGeometry();
-  dg.setAttribute('position', new T.BufferAttribute(dp, 3));
-  var dm = new T.PointsMaterial({size:.035, transparent:true, opacity:.55, sizeAttenuation:true, depthWrite:false});
+  var dp = new Float32Array(160 * 3);
+  for(i = 0; i < 160; i++){ dp[i * 3] = (rnd() - .5) * 11; dp[i * 3 + 1] = (rnd() - .5) * 7; dp[i * 3 + 2] = (rnd() - .5) * 5 - 1; }
+  var dg = new T.BufferGeometry(); dg.setAttribute('position', new T.BufferAttribute(dp, 3));
+  var dm = new T.PointsMaterial({size:.032, transparent:true, opacity:.45, sizeAttenuation:true, depthWrite:false});
   var dots = new T.Points(dg, dm);
   scene.add(dots);
 
   function applyBlend(){
     var b = addBlend ? T.AdditiveBlending : T.NormalBlending;
-    glowMat.blending = b;
-    lineMat.blending = b;
-    glowMat.needsUpdate = true;
-    lineMat.needsUpdate = true;
+    glowMat.blending = b; lineMat.blending = b;
+    glowMat.needsUpdate = true; lineMat.needsUpdate = true;
     glowMat.opacity = addBlend ? 1 : .55;
   }
   readTheme();
+  try { new MutationObserver(readTheme).observe(root, {attributes:true, attributeFilter:['data-theme']}); } catch(e){}
 
-  try {
-    matchMedia('(prefers-color-scheme: dark)').addEventListener('change', readTheme);
-  } catch(e){}
-  try {
-    new MutationObserver(readTheme).observe(root, {attributes:true, attributeFilter:['data-theme']});
-  } catch(e){}
-
-  /* layouts: where each sheet goes in each story beat */
   var L = {
-    fan: function(k){
-      return {x:(k - 2.5) * .17, y:(k - 2.5) * .12, z:.9 - k * .3, rx:.1, ry:-.5, rz:.05 * (2.5 - k), s:1, op:1, e:'a'};
-    },
-    stack: function(k){
-      return {x:k * .025, y:k * .025, z:-k * .05, rx:.08, ry:-.35, rz:0, s:1.05, op:k === 5 ? 1 : .9, e:'a'};
-    },
-    row: function(k){
-      return {x:(k - 2.5) * .82, y:0, z:0, rx:0, ry:-.12, rz:0, s:.56, op:1, e:'a'};
-    },
-    grid: function(k){
-      return {x:((k % 3) - 1) * 1.42, y:(.5 - Math.floor(k / 3)) * 1.95, z:0, rx:0, ry:-.18, rz:0, s:.98, op:1, e:'ok'};
-    },
-    flag: function(k){
-      var f = k === FLAG;
-      return {x:f ? 0 : (k - 2.5) * .8, y:f ? .15 : -.35, z:f ? 1.4 : -.2, rx:0, ry:f ? 0 : -.2, rz:0, s:f ? 1.15 : .5, op:f ? 1 : .42, e:f ? 'flag' : 'ok'};
-    },
-    seal: function(k){
-      return {x:0, y:0, z:-k * .04, rx:0, ry:0, rz:0, s:.8, op:k === 5 ? 1 : .55, e:'ok'};
-    }
+    fan: function(k){ return {x:(k - 2.5) * .17, y:(k - 2.5) * .12, z:.9 - k * .3, rx:.1, ry:-.5, rz:.05 * (2.5 - k), s:1, op:1, e:'a'}; },
+    stack: function(k){ return {x:k * .025, y:k * .025, z:-k * .05, rx:.08, ry:-.35, rz:0, s:1.05, op:k === 5 ? 1 : .9, e:'a'}; },
+    row: function(k){ return {x:(k - 2.5) * .82, y:0, z:0, rx:0, ry:-.12, rz:0, s:.56, op:1, e:'a'}; },
+    grid: function(k){ return {x:((k % 3) - 1) * 1.42, y:(.5 - Math.floor(k / 3)) * 1.95, z:0, rx:0, ry:-.18, rz:0, s:.98, op:1, e:'ok'}; },
+    flag: function(k){ var f = k === FLAG; return {x:f ? 0 : (k - 2.5) * .8, y:f ? .15 : -.35, z:f ? 1.4 : -.2, rx:0, ry:f ? 0 : -.2, rz:0, s:f ? 1.15 : .5, op:f ? 1 : .42, e:f ? 'flag' : 'ok'}; },
+    seal: function(k){ return {x:0, y:0, z:-k * .04, rx:0, ry:0, rz:0, s:.8, op:k === 5 ? 1 : .55, e:'ok'}; }
   };
-  var BM = {
-    fan: {w:2.4, a:1.25, o:.9},
-    stack: {w:1.9, a:1, o:.85},
-    row: {w:4.6, a:.62, o:1},
-    grid: {w:4.6, a:2, o:.7},
-    flag: {w:0, a:0, o:0},
-    seal: {w:0, a:0, o:0}
-  };
+  var BM = { fan:{w:2.4,a:.78,o:.9}, stack:{w:1.9,a:.75,o:.85}, row:{w:4.6,a:.55,o:1}, grid:{w:4.6,a:1.7,o:.7}, flag:{w:0,a:0,o:0}, seal:{w:0,a:0,o:0} };
 
   var secs = [].slice.call(document.querySelectorAll('[data-layout]')).filter(function(s){ return s.hasAttribute('data-x'); });
-  var active = secs[0];
-  var cur = {x:1, s:1, o:1, bw:2.4, bo:0, sealOp:0};
-  var tgt = {x:1, s:1, o:1};
-  var halfW = 4, mobile = false;
-  var beamCol = new T.Color();
-  var cachedLayout = 'fan', cachedBeam = 'a', lastOpacityStr = '';
-  var pickScheduled = false;
+  var active = secs[0], cur = {x:1, s:1, o:1, bw:2.4, bo:0, sealOp:0}, tgt = {x:1, s:1, o:1};
+  var halfW = 4, mobile = false, beamCol = new T.Color(), cachedLayout = 'fan', cachedBeam = 'a', lastOpacityStr = '', pickScheduled = false;
 
   function syncActiveStep(){
     var st = active ? active.querySelector('.step.on') : null;
@@ -1436,47 +2514,31 @@ const PORTAL_URL = 'portal.html';
     if(!L[cachedLayout]) cachedLayout = 'fan';
     cachedBeam = (st && st.dataset.beam) || 'a';
   }
-
   function pick(){
     pickScheduled = false;
     var mid = window.innerHeight * .5;
     for(var q = 0; q < secs.length; q++){
       var b = secs[q].getBoundingClientRect();
-      if(b.top <= mid && b.bottom > mid){
-        active = secs[q];
-        break;
-      }
+      if(b.top <= mid && b.bottom > mid){ active = secs[q]; break; }
     }
     var d = active.dataset;
-    tgt.x = +d.x;
-    tgt.s = +d.s;
-    tgt.o = +d.o;
+    tgt.x = +d.x; tgt.s = +d.s; tgt.o = +d.o;
     syncActiveStep();
   }
-
-  function schedulePick(){
-    if(!pickScheduled){
-      pickScheduled = true;
-      requestAnimationFrame(pick);
-    }
-  }
-
+  function schedulePick(){ if(!pickScheduled){ pickScheduled = true; requestAnimationFrame(pick); } }
   function size(){
     var w = window.innerWidth, h = window.innerHeight;
     mobile = w < 860;
     renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, mobile ? 1.25 : 1.75));
     renderer.setSize(w, h, false);
-    cam.aspect = w / h;
-    cam.updateProjectionMatrix();
+    cam.aspect = w / h; cam.updateProjectionMatrix();
     halfW = Math.tan(cam.fov * Math.PI / 360) * cam.position.z * cam.aspect;
     pick();
   }
   size();
   window.addEventListener('resize', size, {passive:true});
   window.addEventListener('scroll', schedulePick, {passive:true});
-  try {
-    new MutationObserver(syncActiveStep).observe(document.body, {subtree:true, attributes:true, attributeFilter:['class']});
-  } catch(e){}
+  try { new MutationObserver(syncActiveStep).observe(document.body, {subtree:true, attributes:true, attributeFilter:['class']}); } catch(e){}
 
   var mx = 0, my = 0;
   window.addEventListener('pointermove', function(e){
@@ -1484,107 +2546,77 @@ const PORTAL_URL = 'portal.html';
     my = e.clientY / window.innerHeight - .5;
   }, {passive:true});
 
+  var pauseBtn = document.getElementById('glPauseBtn');
+  var resetBtn = document.getElementById('glResetBtn');
+  if (pauseBtn) {
+    pauseBtn.addEventListener('click', function(){
+      paused = !paused;
+      pauseBtn.textContent = paused ? 'Resume Scene' : 'Pause Scene';
+    });
+  }
+  if (resetBtn) {
+    resetBtn.addEventListener('click', function(){
+      mx = 0; my = 0; paused = false;
+      if (pauseBtn) pauseBtn.textContent = 'Pause Scene';
+    });
+  }
+
   function lerp(a, b, k){ return a + (b - a) * k; }
-  var t0 = performance.now();
-  var modalOpenCheckTimer = 0, isModalOpenCached = false;
+  var t0 = performance.now(), modalOpenCheckTimer = 0, isModalOpenCached = false;
 
   function frame(now){
-    if(document.hidden){
-      requestAnimationFrame(frame);
-      return;
-    }
+    requestAnimationFrame(frame);
+    if(document.hidden || paused) return;
     if(now - modalOpenCheckTimer > 200){
       modalOpenCheckTimer = now;
       isModalOpenCached = !!document.querySelector('.modal-backdrop.active');
     }
-    if(isModalOpenCached){
-      requestAnimationFrame(frame);
-      return;
-    }
-    var t = (now - t0) / 1000;
-    var k = reduce ? 1 : .07;
-    var sy = window.scrollY || 0;
-    var layout = cachedLayout;
-    var beamKey = cachedBeam;
-    var hot = window.__hot;
+    if(isModalOpenCached) return;
 
-    cur.x = lerp(cur.x, tgt.x, k);
-    cur.s = lerp(cur.s, tgt.s, k);
-    cur.o = lerp(cur.o, tgt.o, k);
+    var t = (now - t0) / 1000, k = reduce ? 1 : .07, sy = window.scrollY || 0;
+    var layout = cachedLayout, beamKey = cachedBeam, hot = window.__hot;
+
+    cur.x = lerp(cur.x, tgt.x, k); cur.s = lerp(cur.s, tgt.s, k); cur.o = lerp(cur.o, tgt.o, k);
     group.position.x = mobile ? 0 : cur.x * halfW * .5;
     var sc = cur.s * (mobile ? .78 : 1);
     group.scale.set(sc, sc, sc);
-    var nextOp = (cur.o * (mobile ? .5 : 1)).toFixed(3);
-    if(nextOp !== lastOpacityStr){
-      lastOpacityStr = nextOp;
-      canvas.style.opacity = nextOp;
-    }
+    var nextOp = (cur.o * (mobile ? .18 : .92)).toFixed(3);
+    if(nextOp !== lastOpacityStr){ lastOpacityStr = nextOp; canvas.style.opacity = nextOp; }
     group.rotation.y = (reduce ? 0 : mx * .25) + Math.sin(sy * .0006) * .1;
     group.rotation.x = reduce ? 0 : my * .15;
     dots.rotation.y = reduce ? 0 : t * .015;
 
     for(var q = 0; q < sheets.length; q++){
-      var s = sheets[q];
-      var tg = L[layout](q);
-      var pp = s.p;
-      var kk = k;
-
-      if(layout === 'grid' && hot === q){
-        tg.z = .7;
-        tg.s *= 1.12;
-        tg.ry = 0;
-        tg.e = 'a';
-      }
-      if(layout === 'flag' && q === FLAG && !reduce){
-        tg.s *= 1 + .025 * Math.sin(t * 3);
-      }
-
-      pp.x = lerp(pp.x, tg.x, kk);
-      pp.y = lerp(pp.y, tg.y, kk);
-      pp.z = lerp(pp.z, tg.z, kk);
-      pp.rx = lerp(pp.rx, tg.rx, kk);
-      pp.ry = lerp(pp.ry, tg.ry, kk);
-      pp.rz = lerp(pp.rz, tg.rz, kk);
-      pp.s = lerp(pp.s, tg.s, kk);
-      pp.op = lerp(pp.op, tg.op, kk);
-
-      s.mesh.position.set(pp.x, pp.y, pp.z);
-      s.mesh.rotation.set(pp.rx, pp.ry, pp.rz);
-      s.mesh.scale.set(pp.s, pp.s, pp.s);
-      s.mat.opacity = pp.op;
-
+      var s = sheets[q], tg = L[layout](q), pp = s.p;
+      if(layout === 'grid' && hot === q){ tg.z = .7; tg.s *= 1.12; tg.ry = 0; tg.e = 'a'; }
+      if(layout === 'flag' && q === FLAG && !reduce){ tg.s *= 1 + .025 * Math.sin(t * 3); }
+      pp.x = lerp(pp.x, tg.x, k); pp.y = lerp(pp.y, tg.y, k); pp.z = lerp(pp.z, tg.z, k);
+      pp.rx = lerp(pp.rx, tg.rx, k); pp.ry = lerp(pp.ry, tg.ry, k); pp.rz = lerp(pp.rz, tg.rz, k);
+      pp.s = lerp(pp.s, tg.s, k); pp.op = lerp(pp.op, tg.op, k);
+      s.mesh.position.set(pp.x, pp.y, pp.z); s.mesh.rotation.set(pp.rx, pp.ry, pp.rz);
+      s.mesh.scale.set(pp.s, pp.s, pp.s); s.mat.opacity = pp.op;
       var ec = tg.e === 'ok' ? colOk : (tg.e === 'flag' ? colFlag : colA);
-      s.edge.material.color.lerp(ec, .12);
-      s.edge.material.opacity = Math.min(1, pp.op + .1);
+      s.edge.material.color.lerp(ec, .12); s.edge.material.opacity = Math.min(1, pp.op + .1);
     }
 
     var bm = BM[layout] || BM.fan;
-    cur.bw = lerp(cur.bw, bm.w, k);
-    cur.bo = lerp(cur.bo, bm.o, k);
-    var by = reduce ? 0 : Math.sin(t * 1.15) * bm.a;
-    beam.position.y = by;
+    cur.bw = lerp(cur.bw, bm.w, k); cur.bo = lerp(cur.bo, bm.o, k);
+    beam.position.y = reduce ? 0 : Math.sin(t * 1.15) * bm.a;
     beam.scale.x = Math.max(.001, cur.bw);
     beamCol.copy(beamKey === 'warn' ? colWarn : (beamKey === 'violet' ? colV : (beamKey === 'ok' ? colOk : colA)));
-    glowMat.color.lerp(beamCol, .15);
-    lineMat.color.lerp(beamCol, .15);
-
+    glowMat.color.lerp(beamCol, .15); lineMat.color.lerp(beamCol, .15);
     var bo = cur.bo * (addBlend ? 1 : .8);
-    lineMat.opacity = bo;
-    glowMat.opacity = bo * (addBlend ? .55 : .3);
+    lineMat.opacity = bo; glowMat.opacity = bo * (addBlend ? .55 : .3);
     beam.visible = cur.bo > .01;
 
     cur.sealOp = lerp(cur.sealOp, layout === 'seal' ? 1 : 0, k);
     seal.visible = cur.sealOp > .01;
     seal.scale.setScalar(.6 + .4 * cur.sealOp);
     seal.rotation.z = reduce ? 0 : t * .12;
-    for(q = 0; q < sealMats.length; q++){
-      sealMats[q].color.copy(colOk);
-      sealMats[q].opacity = cur.sealOp;
-    }
+    for(q = 0; q < sealMats.length; q++){ sealMats[q].color.copy(colOk); sealMats[q].opacity = cur.sealOp; }
     dm.color.copy(dust);
 
     renderer.render(scene, cam);
-    requestAnimationFrame(frame);
   }
   requestAnimationFrame(frame);
 })();
@@ -1596,7 +2628,7 @@ const PORTAL_URL = 'portal.html';
       <!-- Header -->
       <div class="flex items-center justify-between border-b border-line pb-3">
         <div class="flex items-center gap-2">
-          <span role="status" class="px-2 py-0.5 rounded text-[10px] font-bold font-mono bg-sky-500/10 text-sky-600 border border-sky-500/30">YOLOv8 Edge CV</span>
+          <span role="status" class="px-2 py-0.5 rounded text-[10px] font-bold font-mono badge-amber">YOLOv8 Edge CV</span>
           <h3 class="text-sm font-bold text-main">AI Computer Vision Infrastructure Audit | APH 2024-27 Norm Validation</h3>
         </div>
         <div class="flex items-center gap-2">
@@ -1653,15 +2685,15 @@ const PORTAL_URL = 'portal.html';
           <div class="flex flex-wrap items-center justify-between gap-3 p-2.5 rounded subtle-surface border border-line text-xs">
             <div class="flex flex-wrap items-center gap-3">
               <label class="inline-flex items-center gap-1.5 cursor-pointer font-medium text-main text-xs">
-                <input type="checkbox" id="cvBoxesCheckbox" checked onchange="window.toggleCvBoundingBoxes(this.checked)" class="rounded text-sky-600">
+                <input type="checkbox" id="cvBoxesCheckbox" checked onchange="window.toggleCvBoundingBoxes(this.checked)" class="rounded text-[#ffb000]">
                 <span>YOLOv8 Bounding Boxes</span>
               </label>
               <label class="inline-flex items-center gap-1.5 cursor-pointer font-medium text-main text-xs">
-                <input type="checkbox" id="cvHeatmapCheckbox" onchange="window.toggleCvHeatmap(this.checked)" class="rounded text-sky-600">
+                <input type="checkbox" id="cvHeatmapCheckbox" onchange="window.toggleCvHeatmap(this.checked)" class="rounded text-[#ffb000]">
                 <span>Thermal Heatmap</span>
               </label>
               <label class="inline-flex items-center gap-1.5 cursor-pointer font-medium text-main text-xs">
-                <input type="checkbox" id="cvGeofenceCheckbox" checked onchange="window.toggleCvGeofence(this.checked)" class="rounded text-sky-600">
+                <input type="checkbox" id="cvGeofenceCheckbox" checked onchange="window.toggleCvGeofence(this.checked)" class="rounded text-[#ffb000]">
                 <span>Campus Geofence (18.5204 N, 73.8567 E)</span>
               </label>
             </div>
@@ -1682,7 +2714,7 @@ const PORTAL_URL = 'portal.html';
           <div class="p-3 rounded border border-line subtle-surface space-y-2.5">
             <div class="flex items-center justify-between border-b border-line pb-1.5">
               <span class="text-[10px]  font-bold text-sub ">AICTE APH 2024-27 norm Disambiguation</span>
-              <span class="px-1.5 py-0.5 text-[9px] font-mono font-bold bg-sky-100 text-sky-800 rounded">3-Tier Audit</span>
+              <span class="px-1.5 py-0.5 text-[9px] font-mono font-bold badge-amber rounded">3-Tier Audit</span>
             </div>
 
             <div class="space-y-2 text-xs font-mono">
@@ -1784,7 +2816,7 @@ const PORTAL_URL = 'portal.html';
         <div class="flex items-center gap-2">
           <!-- View Switcher -->
           <div class="flex items-center rounded border border-line p-0.5 bg-subtle text-xs font-medium">
-            <button id="forensicModeBtnSplit" onclick="window.setForensicDiffViewMode('split')" class="px-2.5 py-1 rounded text-[11px] font-semibold bg-sky-600 text-slate-50">Split Diff</button>
+            <button id="forensicModeBtnSplit" onclick="window.setForensicDiffViewMode('split')" class="px-2.5 py-1 rounded text-[11px] font-semibold bg-[#ff7b00] text-slate-50">Split Diff</button>
             <button id="forensicModeBtnEla" onclick="window.setForensicDiffViewMode('ela')" class="px-2.5 py-1 rounded text-[11px] font-semibold text-slate-700 dark:text-slate-300">ELA 88.4% Heatmap</button>
             <button id="forensicModeBtnHash" onclick="window.setForensicDiffViewMode('hash')" class="px-2.5 py-1 rounded text-[11px] font-semibold text-slate-700 dark:text-slate-300">SHA-256 Byte Delta</button>
           </div>
@@ -2143,7 +3175,7 @@ const PORTAL_URL = 'portal.html';
     const viewEla = document.getElementById('forensicViewEla');
     const viewHash = document.getElementById('forensicViewHash');
 
-    const activeClasses = ['bg-[#0284c7]', 'text-white'];
+    const activeClasses = ['bg-[#ff7b00]', 'text-white'];
     const inactiveClasses = ['bg-slate-100', 'dark:bg-slate-800', 'text-slate-700', 'dark:text-slate-300'];
 
     [btnSplit, btnEla, btnHash].forEach(b => {
@@ -2311,7 +3343,7 @@ const PORTAL_URL = 'portal.html';
 
     // 4. CAMPUS GEOFENCE OVERLAY
     if (window.cvGeofenceVisible) {
-      ctx.strokeStyle = '#0284c7';
+      ctx.strokeStyle = '#ff7b00';
       ctx.lineWidth = 1.8;
       if (ctx.setLineDash) ctx.setLineDash([6, 4]);
       ctx.beginPath();
@@ -2323,11 +3355,11 @@ const PORTAL_URL = 'portal.html';
       ctx.stroke();
       if (ctx.setLineDash) ctx.setLineDash([]);
 
-      ctx.fillStyle = 'rgba(2, 132, 199, 0.05)';
+      ctx.fillStyle = 'rgba(255, 123, 0, 0.06)';
       ctx.fill();
 
       // Geofence Coordinate Tags
-      ctx.fillStyle = '#0284c7';
+      ctx.fillStyle = '#ff7b00';
       ctx.fillRect(18, h - 42, 340, 18);
       ctx.fillStyle = '#ffffff';
       ctx.font = 'bold 9.5px monospace';
@@ -2419,21 +3451,21 @@ const PORTAL_URL = 'portal.html';
       // --- LIFE SAFETY & FACILITY OBJECTS ---
       if (showSafety) {
         // Fire Extinguisher 1 (Right Wall)
-        ctx.strokeStyle = '#0284c7';
+        ctx.strokeStyle = '#ff7b00';
         ctx.lineWidth = 2;
         if (ctx.setLineDash) ctx.setLineDash([]);
         ctx.strokeRect(w - 48, 160, 26, 55);
-        ctx.fillStyle = '#0284c7';
+        ctx.fillStyle = '#ff7b00';
         ctx.fillRect(w - 48, 145, 120, 14);
         ctx.fillStyle = '#ffffff';
         ctx.font = 'bold 8.5px monospace';
         ctx.fillText('fire_extinguisher: 0.99', w - 46, 155);
 
         // Fire Extinguisher 2 (Left Front Entrance)
-        ctx.strokeStyle = '#0284c7';
+        ctx.strokeStyle = '#ff7b00';
         ctx.lineWidth = 2;
         ctx.strokeRect(22, 195, 24, 50);
-        ctx.fillStyle = '#0284c7';
+        ctx.fillStyle = '#ff7b00';
         ctx.fillRect(22, 180, 115, 14);
         ctx.fillStyle = '#ffffff';
         ctx.font = 'bold 8.5px monospace';
@@ -2515,7 +3547,7 @@ const PORTAL_URL = 'portal.html';
     ctx.lineWidth = 2;
     ctx.strokeRect(180, 20, 400, 90);
 
-    ctx.fillStyle = '#0284c7';
+    ctx.fillStyle = '#ff7b00';
     ctx.font = 'bold 12px monospace';
     ctx.fillText('AICTE CCF LAB-03 | 180 INTAKE B.TECH CSE', 205, 55);
     ctx.fillStyle = '#64748b';
@@ -2641,8 +3673,8 @@ try {
   <div class="modal-container card-surface max-w-[960px] w-[95%] p-5 space-y-4 shadow-2xl border border-line rounded-[8px] flex flex-col" onclick="event.stopPropagation()">
     <div class="flex items-center justify-between border-b border-line pb-3">
       <div class="flex items-center gap-2">
-        <span class="px-2 py-0.5 rounded text-[10px] font-bold font-mono bg-sky-500/10 text-sky-500 border border-sky-500/30">AICTE SIH 26261</span>
-        <h3 class="text-sm font-bold text-main" style="color:var(--fg,#f8fafc);">CipherCore Verify — Official Launch Video (42s)</h3>
+        <span class="px-2 py-0.5 rounded text-[10px] font-bold font-mono badge-amber">AICTE SIH 26261</span>
+        <h3 class="text-sm font-bold text-main" >CipherCore Verify — Official Launch Video (42s)</h3>
       </div>
       <button onclick="window.closeLaunchVideoModal()" class="btn-close" title="Close Modal">&times;</button>
     </div>
